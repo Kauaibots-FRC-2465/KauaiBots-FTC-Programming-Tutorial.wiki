@@ -17,3 +17,5 @@ We will be using a library called PedroPathing.  (There is also RoadRunner and o
 1. Change the directory to point at the 2025-Decode-Tutorial folder you made earlier.  (This is where the clone will be saved.)
 1. If necessary (the clone button is greyed out), click the blue "Download and Install" button to get a copy of Git.
 1. Click 'Clone'
+1. Check the "Trust all projects in 'FTC' folder" box, and then click the blue "Trust 'FTC' Folder" button.
+
