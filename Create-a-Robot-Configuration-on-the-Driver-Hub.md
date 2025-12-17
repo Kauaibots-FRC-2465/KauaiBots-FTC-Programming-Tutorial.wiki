@@ -9,7 +9,8 @@ You can learn how to modify or create a robot configuration by reading [Configur
 
 # TBD - copy device names from existing driver station, along with device types
 
-## Create a new robot configuration called yourname_Tutorial_Robot and add the following devices:
+Create a new robot configuration called yourname_Tutorial_Robot and add the following devices:
+
  ### To the ControlHub:
 * Port ?: DCMotor? "rightFront"
 * Port ?: DCMotor? "leftFront
