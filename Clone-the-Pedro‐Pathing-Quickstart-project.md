@@ -14,6 +14,6 @@ We will be using a library called PedroPathing.  (There is also RoadRunner and o
 1. Start android studio.  If you get the wizard, hit next, and select "Custom".  Then, deselect the Performance and Android Virtual Device options and finish installing the software.
 1. Click Clone Repository on the "Welcome to Android Studio" screen.  (Alternatively, go to file->new->from version control)
 1. With version control set to Git (the default), enter the URL of the repository you wish to clone, in this case https://github.com/Pedro-Pathing/Quickstart
-1. Change the directory to point at the 2025-Decode-Tutorial folder you made earlier.  This is where the clone will go.
+1. Change the directory to point at the 2025-Decode-Tutorial folder you made earlier.  (This is where the clone will be saved.)
 1. If necessary (the clone button is greyed out), click the blue "Download and Install" button to get a copy of Git.
 1. Click 'Clone'
