@@ -21,3 +21,5 @@ _Note_:   There's no reason not to use the PedroPathing version of FtcRobotContr
 1. Click 'Clone'
 1. Check the "Trust all projects in 'FTC' folder" box, and then click the blue "Trust 'FTC' Folder" button.
 
+_Advanced note_: Did you want to add Pedro-Pathing to an already existing project?  Follow the manual installation instructions on their website.
+
