@@ -6,7 +6,7 @@ To "clone" a repository means to make a copy someone else's repository that you 
 
 The name of the program that makes the FTC robot run is "FtcRobotController", a "template" program written by FIRST that is updated every year for that year's game.  You must use the right version of FtcRobotController for the year you are competing in!  Every robot in FTC runs a _**modified**_ copy of this FtcRobotController.  Normally you get your copy of FtcRobotController from FIRST (it's the official template) by "cloning" their template and then modifying it for your own robot.
 
-But FIRST is not the only place to get a copy of this template.  There are many libraries available that offer extra functionality to robots, and most of them offer a copy of the official FtcRobotController, but that has their library _already installed_.
+But FIRST is not the only place to get a copy of this template.  There are many libraries available that offer extra functionality to robots, and most of them offer a modified version of the official FtcRobotController, that has their library _preinstalled_.
 
 We will be using a library called PedroPathing.  (There is also RoadRunner and other software, but we prefer PedroPathing because it is easy to use and fast to set up.)  PedroPathing is a library that makes it easy to write autonomous path following programs (where the robot moves on its own) using odometry.  In the world of software, it is best not to reinvent the wheel, but to use what other people have already written as much as you can, so we will clone their copy of FtcRobotController instead of the FIRST version.
 
