@@ -1,1 +1,3 @@
-android
+Follow the instructions for [installing Android Studio](https://ftc-docs.firstinspires.org/en/latest/programming_resources/tutorial_specific/android_studio/installing_android_studio/Installing-Android-Studio.html) on the FirstInspires.org website.  Do not go on to the next page.
+
+This website has everything you need to know to build and program a basic robot, even though it may not look like it at first.  It is FIRST's tutorial on how to build and program a robot.  The left side menu hides a wealth of information, hundreds of pages worth, behind a collapsed menu which looks much smaller than it really is.  This guide will constantly refer this website.
