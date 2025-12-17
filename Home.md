@@ -1,6 +1,6 @@
 # KauaiBot's FTC Programming Tutorial
 
-## From know-nothing to advanced robot as fast as humanly possible
+## From non-coder to advanced robot as fast as humanly possible
 
 This guide will teach you how to program an advanced FTC robot.
 
