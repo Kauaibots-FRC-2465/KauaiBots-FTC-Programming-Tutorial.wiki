@@ -1,3 +1,3 @@
 [Home](Home)
 1. [Installing Android Studio](Installing-Android-Studio)
-1. x
+1. [Fork the Pedropathing Quickstart project](Fork-the-Pedropathing=Quickstart-project)
