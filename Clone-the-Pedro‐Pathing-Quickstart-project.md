@@ -4,7 +4,7 @@ Software projects are usually worked on by teams of people.  They all need acces
 
 To "clone" a repository means to make a copy someone else's repository that you can modify.  This is necessary because you can't modify someone else's repository without their permission.
 
-The name of the program that makes the FTC robot run is "FtcRobotController", a "template" program written by FIRST that is updated every year for that year's game.  You must use the right version of FtcRobotController for the year you are competing in!  Every robot in FTC runs a _**modified**_ copy of this FtcRobotController.  Normally you get your copy of FtcRobotController from FIRST (it's the official template) by "cloning" their template and then modifying it by adding new files (first calls these files "teamcode") that contain the code for your own robot.
+The name of the program that makes the FTC robot run is "FTC Driver Station", and the FIRST project that builds this program is called "FtcRobotController", a "template" project written by FIRST that is updated every year for that year's game.  You must use the right version of the FtcRobotController project for the year you are competing in!  Every robot in FTC runs a _**modified**_ copy of this FtcRobotController.  Normally you get your copy of FtcRobotController from FIRST (it's the official template) by "cloning" their template and then modifying it by adding new files (first calls these files "teamcode") that contain the code for your own robot.
 
 But FIRST is not the only place to get a copy of this template.  There are many libraries available that offer extra functionality to robots, and most of them offer a modified version of the official FtcRobotController, that has their library _preinstalled_.
 
