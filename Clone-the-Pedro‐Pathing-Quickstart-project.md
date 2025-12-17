@@ -11,8 +11,7 @@ But FIRST is not the only place to get a copy of this template.  There are many 
 We will be using a library called PedroPathing.  (There is also RoadRunner and other software, but we prefer PedroPathing because it is easy to use and fast to set up.)  PedroPathing is a library that makes it easy to write autonomous path following programs (where the robot moves on its own) using odometry.  In the world of software, it is best not to reinvent the wheel, but to use what other people have already written as much as you can, so we will clone their copy of FtcRobotController instead of the FIRST version.
 
 1. Create a folder in your documents folder called FTC, and inside that a folder named 2025-Decode-Tutorial.
-1. Start android studio
-  a. If you get the wizard, hit next, and select "Custom".  Then, deselect the Performance and Android Virtual Device options and finish installing the software.
+1. Start android studio.  If you get the wizard, hit next, and select "Custom".  Then, deselect the Performance and Android Virtual Device options and finish installing the software.
 1. Click Clone Repository on the "Welcome to Android Studio" screen.  (Alternatively, go to file->new->from version control)
 1. With version control set to Git (the default), enter the URL of the repository you wish to clone, in this case https://github.com/Pedro-Pathing/Quickstart
 1. Change the directory to point at the 2025-Decode-Tutorial folder you made earlier.  This is where the clone will go.
