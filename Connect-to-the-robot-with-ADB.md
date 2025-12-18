@@ -17,4 +17,6 @@ Since we will want to use the internet at the same time we are working with the 
 * * 192.168.43.1 is the internet IP address of the robot.  Each device on the internet (usually) has one IP address.
 * * 5555 is the port to connect to.  Different programs use different ports.  5555 is the port number for ADB.
 
+In the future you can just press up-arrow in the terminal window to "remember" the adb connect line without having to retype it.  Each time you press up-arrow you will go back one command.
+
 Note: if adb cannot connect, or if you when you are deploying Android Studio says you cannot connect to the robot, you may need to turn the robot off, on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working.
