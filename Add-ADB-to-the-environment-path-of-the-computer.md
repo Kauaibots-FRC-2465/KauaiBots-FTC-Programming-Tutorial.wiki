@@ -9,10 +9,10 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * Click the windows icon ("start" icon) and type the word `cmd`.
 * Click the menu item that says "Command prompt"
 * You should see something that looks like...
-* * `Microsoft Windows [Version 10.0.26200.7462]`
-* * `(c) Microsoft Corporation. All rights reserved.`
-* *
-* * `C:\Users\_**some username here**_>`
+  * `Microsoft Windows [Version 10.0.26200.7462]`
+  * `(c) Microsoft Corporation. All rights reserved.`
+  *
+  * `C:\Users\_**some username here**_>`
 * Write down the username you see, you will need it later
 * Close the window
 * Click the windows icon ("start" icon) and type the word `path`.
@@ -29,6 +29,6 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * Click the menu item that says "Command prompt"
 * Type `adb` and press enter
 * You should see a bunch of text print out, and the last line should look something like:
-* * `Online documentation: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md`
+  * `Online documentation: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md`
 
 If adb is not accessible, talk to a mentor about it.
