@@ -21,7 +21,7 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * In the _upper_ **User variables for <your username>** box (_not_ the lower System variables window which also contains the same variable), click on the variable named **Path**
 * Click **Edit...**
 * Click **New...**
-* Add this folder: `C:\Users\`_**the username you wrote down**_`\AppData\Local\Android\Sdk\platform-tools\`
+* Add this folder: `C:\Users\` _**the username you wrote down** _`\AppData\Local\Android\Sdk\platform-tools\`
 * Click **OK**
 * Click **OK** again
 * Click **OK** again
