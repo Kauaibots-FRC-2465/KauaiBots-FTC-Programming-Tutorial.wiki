@@ -14,7 +14,7 @@ _Note_:   There's no reason not to use the PedroPathing version of FtcRobotContr
 
 1. Create a folder in your **Documents** folder called `FTC`, and inside that a folder named `2025-Decode-Tutorial`.
 1. Start **Android Studio**.
-* * If the setup wizard appears, click **Next**, choose _Custom_, deselect **Performance** and **Android Virtual Device**, then finish the installation.
+  * If the setup wizard appears, click **Next**, choose _Custom_, deselect **Performance** and **Android Virtual Device**, then finish the installation.
 1. Click **Clone Repository** on the _Welcome to Android Studio_ screen.  Alternatively, click the **hamburger** (the four horizontal lines in the upper left corner), go to File → New → Project from Version Control...
 1. With version control set to **Git** (the default), enter the URL of the repository you wish to clone, in this case `https://github.com/Pedro-Pathing/Quickstart`
 1. Change the directory to point at the `2025-Decode-Tutorial` folder you made earlier.  (This is where the clone will be saved.)
