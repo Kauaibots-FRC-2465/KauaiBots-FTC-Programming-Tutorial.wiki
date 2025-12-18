@@ -12,7 +12,7 @@ Since we will want to use the internet at the same time we are working with the 
 * After connecting, you will get an **Internet unavailable** message for the connection.  This is normal.
 * In the bottom left corner of Android Studio, click the **terminal** (console) button.  It looks like <img width="34" height="39" alt="image" src="https://github.com/user-attachments/assets/545ad623-bf23-4d2f-b65b-95537bb5ebf3" />
 * In the terminal window, type: `adb connect 192.168.43.1:5555`
-* * adb is the name of the program Android Debug Bridge
+* * `adb` is the filename for the program **Android Debug Bridge**
 * * connect is a command given to Android Debug Bridge to connect to your robot
 * * 192.168.43.1 is the internet IP address of the robot.  Each device on the internet (usually) has one IP address.
 * * 5555 is the port to connect to.  Different programs use different ports.  5555 is the port number for ADB.
