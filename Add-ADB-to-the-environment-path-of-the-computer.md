@@ -20,11 +20,11 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * Click **Environment Variables...** at the bottom right.
 * In the _upper_ **User variables for <your username>** box (_not_ the lower System variables window which also contains the same variable), click on the variable named **Path**
 * Click **Edit...**
-* Click **New...*
+* Click **New...**
 * Add this folder: `C:\Users\`_**the username you wrote down**_`\AppData\Local\Android\Sdk\platform-tools\`
-* Click **OK*
-* Click **OK* again
-* Click **OK* again
+* Click **OK**
+* Click **OK** again
+* Click **OK** again
 * Click the windows icon ("start" icon) and type the word `cmd`.
 * Click the menu item that says "Command prompt"
 * Type `adb` and press enter
