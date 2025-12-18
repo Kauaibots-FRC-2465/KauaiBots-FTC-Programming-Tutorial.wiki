@@ -30,5 +30,4 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * Type `adb` and press enter
 * You should see a bunch of text print out, and the last line should look something like:
   * `Online documentation: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md`
-
-If adb is not accessible, talk to a mentor about it.
+* If you don't see that line, but instead see an error, talk to a mentor about it.
