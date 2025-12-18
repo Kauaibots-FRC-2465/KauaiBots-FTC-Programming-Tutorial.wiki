@@ -5,3 +5,4 @@
 1. [Create a Robot Configuration on the Driver Hub](Create-a-Robot-Configuration-on-the-Driver-Hub)
 1. [Clone the Pedro-Pathing Quickstart project](Clone-the-Pedro‐Pathing-Quickstart-project)
 1. [Sync the project with the Gradle files](Sync-the-project-with-the-Gradle-files)
+1. [Connect to the robot with ADB](Connect-to-the-robot-with-ADB)
