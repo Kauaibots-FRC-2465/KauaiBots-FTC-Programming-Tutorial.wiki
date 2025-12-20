@@ -19,7 +19,6 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 * This file contains information on where to download the library and its dependencies, as well as the name of java class that stores the Fast Load plugin for use inside the Gradle program.
 * Click the blue **Add** button when asked if you want to add the new file to Git (this way it will be stored in our repository.)
 * Add these lines to the file:
-
      repositories {
          mavenCentral()
          maven {
@@ -35,7 +34,6 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 * This adds the actual plugin into Gradle using the class we loaded in the prior file and makes the library available to our robot code (which will be used by the plugin.)
 * Click the blue **Add** button when asked if you want to add the new file to Git (this way it will be stored in our repository.)
 * Add these lines to the file:
-
      apply plugin: 'org.team11260.fast-load-plugin'
 
      repositories {
@@ -50,7 +48,6 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 
 * Open the file `Gradle Scripts\build.gradle (Module :TeamCode)` in Andriod Studio
 * Just below the line `apply from: '../build.dependencies.gradle'`, add these lines
-
      // Add Fastload library to Gradle JVM so it is available in Gradle
      buildscript {
          apply from: 'ftc-fast-load-classpath.gradle', to: buildscript
