@@ -11,3 +11,4 @@
 1. [Learn what a class is](Learn-what-a-class-is)
 1. [Set up PedroPathing to use a Mecanum drive](Set-up-PedroPathing-to-use-a-Mecanum-drive)
 1. [Set up PedroPathing to use the GoBilda Pinpoint Odometry Computer](Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer)
+1. [Perform the Automatic Tuning steps for PedroPathing](Perform-the-Automatic-Tuning-steps-for-PedroPathing)
