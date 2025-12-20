@@ -17,7 +17,7 @@ WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the ro
 
 The next step it verify that the localizer is set up properly.  We can't afford for these tests to have any "weirdness" to them, so do a full deploy of the code.  As a reminder, you set the configuration to "TeamCode", make sure the robot is selected, and press the play button.
 
-The instructions for running the localization tester can be found at the bottom of the [localization instruction page] under the heading **Localization Test** (https://pedropathing.com/docs/pathing/tuning/localization).
+The instructions for running the localization tester can be found at the bottom of the [localization instruction page] under the heading **Localization Test** (https://pedropathing.com/docs/pathing/tuning/localization).  You can push the robot by hand or use the controller to drive it during the test.  If the robot does not drive as expected, make sure you named the motors correctly.
 
 During this testing, you should discover that one of the two 4-bar odometry pod encoders needs to be reversed.  Modify the code to reverse it.
 
