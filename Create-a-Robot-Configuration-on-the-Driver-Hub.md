@@ -7,7 +7,7 @@ A special note about the **GoBilda PinPoint Localization Computer**: don't attac
 You can learn how to modify or create a Robot Configuration by reading [Configuring Your Hardware](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/getting_started/getting-started.html).  The Tutorial Robot should already be properly configured, but we'll create a new configuration anyway just to get experience doing it.
 
 
-# TBD - copy device names from existing driver station, along with device types
+# TBD - copy device names from existing driver hub, along with device types
 
 Create a new Robot Configuration called yourname_Tutorial_Robot on the _Tutorial_ Driver hub and add the following devices:
 
@@ -25,6 +25,6 @@ Create a new Robot Configuration called yourname_Tutorial_Robot on the _Tutorial
 * Port ?: DCMotor? `shooter1`
 * Port ?: DCMotor? `shooter2`
 
-One potentially confusing detail is that the types of hardware that the Driver Station knows about can be updated by the FtcRobotController app.  (Remember, FtcRobotController is modified with YOUR code for YOUR robot!)  If you happen to have some piece of hardware that the Control Hub doesn't know about --- like the **GoBilda PinPoint Localization Computer**, for instance --- then that hardware type will not show up in the list of available hardware types when editing the Robot Configuration.  You must install and run, at least once, a copy of your FtcRobotController app that has that hardware's "driver" installed before the device type will be available in the configuration screen.  Exactly how to add the driver to the FtcRobotController project for a given device can be found on that device's manufacturer's website.  If you can't find the device you are trying to install on the list of hardware types, this is probably why.
+One potentially confusing detail is that the types of hardware that the Driver Hub knows about can be updated by the FtcRobotController app running on the Control Hub.  (Remember, FtcRobotController is modified with YOUR code for YOUR robot!)  If you happen to have some piece of hardware that the Control Hub doesn't know about --- like the **GoBilda PinPoint Localization Computer**, for instance --- then that hardware type will not show up in the list of available hardware types when editing the Robot Configuration.  You must install and run, at least once, a copy of your FtcRobotController app that has that hardware's "driver" installed before the device type will be available in the configuration screen.  Exactly how to add the driver to the FtcRobotController project for a given device can be found on that device's manufacturer's website.  If you can't find the device you are trying to install on the list of hardware types, this is probably why.
 
 If for some reason this happens to you during this tutorial, just don't add the problem device for now and continue on.  Once you get to a point where you deploy the app for the first time, come back and add the device then.
