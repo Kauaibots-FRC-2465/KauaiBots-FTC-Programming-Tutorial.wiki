@@ -1,4 +1,4 @@
-PedroPathing can be used with [several localizers.](https://pedropathing.com/docs/pathing/tuning/localization).  Our tutorial robot uses the best available odometry solution we know of as of 2025, which is the GoBilda Pinpoint Odometry Computer.
+PedroPathing can be used with [several localizers](https://pedropathing.com/docs/pathing/tuning/localization) (methods to know where the robot is).  Our tutorial robot uses the best available odometry solution we know of as of 2025, which is the GoBilda Pinpoint Odometry Computer.
 
 Except for changing the name of the hardware from "pinpoint" to "odo1" that was used in the Robot Configuration, follow [PedroPathing's pinpoint localizer setup.](https://pedropathing.com/docs/pathing/tuning/localization/pinpoint).
 
