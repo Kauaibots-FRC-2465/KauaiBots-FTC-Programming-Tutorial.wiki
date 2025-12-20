@@ -60,3 +60,9 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
       apply from: "ftc-fast-load-plugin.gradle"
 
 * Click the Sync Project with Gradle Files button and look for the "BUILD SUCCESSFUL" message in the Build window (bottom right window with the "hammer" icon selected at the far left of the bottom half of Android Studio.)
+
+* Connect the robot and run ADB
+* Set the configuration to TeamCode, and select the Robot as the device
+* Perform a FULL Deploy of the code by pressing play (with TeamCode selected)
+* Switch the configuration to Fast Deploy
+* Click Play.  After about 15 seconds, you should see a message that says "1 file pushed" followed by a success message.  Congrats, you have Fast Load working!
