@@ -34,9 +34,3 @@ If you or someone else updates the Tutorial robot, it must be downgraded to use:
 * v11.0 of `Driver Station App` on the Driver Hub
 * v1.1.6 of `Control Hub Operating System` on the Control Hub
 * v1.8.2 of `Expansion/Control Hub Firmware` on the Control Hub and the Expansion Hub
-
-
-
-(.  To follow the tutorial without trouble, you must use these same versions.  They will _not_ be compatible with the current season of FTC.  The Control Hub and Expansion Hub should already have the correct versions installed, but if you or someone else upgraded them, you must first downgrade them to version 1.8.2 before you follow this tutorial.
-
-You can use the same procedure to downgrade the tutorial robot, if necessary, by selecting version 1.8.2 during the procedure.
