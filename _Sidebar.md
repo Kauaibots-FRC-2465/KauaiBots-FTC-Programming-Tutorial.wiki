@@ -1,7 +1,7 @@
 [Home](Home)
 1. [Installing Android Studio](Installing-Android-Studio)
 1. [Add ADB to the environment path of the computer](Add-ADB-to-the-environment-path-of-the-computer)
-1. [Update the Control Hub and Expansion Hub firmware on your (but not the tutorial)-robot](Update-the-Control-Hub-and-Expansion-Hub-firmware-on-your-(but-not-the-tutorial)-robot)
+1. [Update the Components of the Robot's Control System](Update-the-Components-of-the-Robot's-Control-System)
 1. [Create a Robot Configuration on the Driver Hub](Create-a-Robot-Configuration-on-the-Driver-Hub)
 1. [Clone the Pedro-Pathing Quickstart project](Clone-the-Pedro‐Pathing-Quickstart-project)
 1. [Sync the project with the Gradle files](Sync-the-project-with-the-Gradle-files)
