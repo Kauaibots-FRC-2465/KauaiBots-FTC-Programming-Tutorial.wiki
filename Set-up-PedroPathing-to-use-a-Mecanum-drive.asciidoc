@@ -1,6 +1,6 @@
 PedroPathing must be set up for your specific robot before it can be used.  The information PedroPathing needs all goes into a single file.
 
-Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` in Android Studio and, except for the changing the motor names to match what we used in our Robot Configuration as shown below, follow the instructions at https://[pedropathing.com/docs/pathing/tuning/setup](https://pedropathing.com/docs/pathing/tuning/setup)
+Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` in Android Studio and, except for the changing the motor names to match what we used in our Robot Configuration as shown below, follow the instructions at Pedropathing.com[https://pedropathing.com/docs/pathing/tuning/setup]
 
 * "rf" -> "rightFront"
 * "rr" -> "rightBack"
