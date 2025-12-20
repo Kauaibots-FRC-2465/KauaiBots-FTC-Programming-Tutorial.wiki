@@ -22,7 +22,7 @@ You do *not* need to update the:
   * Provides a robot-served website where you can configure the robot and program it using Blockly or OnBot Java
   * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
 
-* For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to upgrade the **REV Hub Firmware**.
+For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to upgrade the **REV Hub Firmware**.
 
 IMPORTANT:
 
