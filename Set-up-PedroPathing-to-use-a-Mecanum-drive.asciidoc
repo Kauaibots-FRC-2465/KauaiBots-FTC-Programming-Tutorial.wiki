@@ -22,7 +22,7 @@ In PedroPathing...
 
 Check:
 
-* Did you stand on a scale to measure the mass of the robot in kg and enter it?
+* Did you stand on a scale to measure the mass of the robot in kg and add it to the constants file as shown in the instructions?
 * Did you set the motor names correctly?
 
 https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Add-MecanumConstants-to-the-PedroPathing-constants.java-file/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java[Your file should look something like this.]
