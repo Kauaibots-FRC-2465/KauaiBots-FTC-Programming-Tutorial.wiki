@@ -4,7 +4,7 @@ Software projects are usually worked on by teams of people.  They all need acces
 
 To **clone** a repository means to make a local copy of a repository.  You can modify your own copy of a repository, but you need permission to send changes back to someone else's repository.
 
-The program that runs on the Control Hub and controls the robot is called **FtcRobotController**.  This project contains both the code you write (which FIRST calls **TeamCode**) and the core code provided by FIRST.  The "standard" way of creating a robot program is to clone FIRST's FtcRobotController project as a template, then modify it by adding custom code specific to your robot. FIRST updates this template every year, and you must use the version that matches the season in which you are competing.
+The app that runs on the Control Hub and controls the robot is called **Robot Control App**, and it is generated from an Android Studio projected named **FtcRobotController**.  This project contains both the code you write (which FIRST calls **TeamCode**) and the core code provided by FIRST.  The "standard" way of creating a robot program is to clone FIRST's FtcRobotController project as a template, then modify it by adding custom code specific to your robot. FIRST updates this template every year, and you must use the version that matches the season in which you are competing.
 
 But FIRST is not the only place to get a copy of this template project.  There are many libraries available that offer extra functionality to robots, and most of them offer a modified version of the official FtcRobotController that has their library _preinstalled_.
 
