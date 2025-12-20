@@ -8,3 +8,4 @@
 1. [Connect to the robot with ADB](Connect-to-the-robot-with-ADB)
 1. [Deploy FtcRobotController app to the robot for the first time](Deploy-FtcRobotController-app-to-the-robot-for-the-first-time)
 1. [Adding the FTC Fast Load library (optional, but well worth the effort!)](Adding-the-FTC-Fast-Load-library-(optional,-but-well-worth-the-effort!))
+1. [Learn-what-a-class-is](Learn what a class is)
