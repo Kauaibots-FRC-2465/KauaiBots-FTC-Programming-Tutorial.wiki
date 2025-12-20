@@ -11,7 +11,7 @@ WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the ro
 * how far left the _left_ (+) or _right_ (-) the forward/backward (forward) odometry pod is from center matters
 * how far _forward_ (+) or _backward_ (-) the left/right (strafing) odometry pod is from center matters
 
-[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/2-Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 
 ### Test localization
 
@@ -21,5 +21,4 @@ The instructions for running the localization tester can be found at the bottom 
 
 During this testing, you should discover that one of the two 4-bar odometry pod encoders needs to be reversed.  Modify the code to reverse it.
 
-Once you are done, check your code against this.
-
+[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/3-Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
