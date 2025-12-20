@@ -6,4 +6,4 @@
 1. [Clone the Pedro-Pathing Quickstart project](Clone-the-Pedro‐Pathing-Quickstart-project)
 1. [Sync the project with the Gradle files](Sync-the-project-with-the-Gradle-files)
 1. [Connect to the robot with ADB](Connect-to-the-robot-with-ADB)
-1. [Deploy FtcRobotController app to the robot for the first time](Deploy_FtcRobotController_app_to_the_robot_for_the_first_time)
+1. [Deploy FtcRobotController app to the robot for the first time](Deploy-FtcRobotController-app-to-the-robot-for-the-first-time)
