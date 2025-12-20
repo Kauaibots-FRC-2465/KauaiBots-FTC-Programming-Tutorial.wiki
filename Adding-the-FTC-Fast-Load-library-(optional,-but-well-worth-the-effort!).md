@@ -60,3 +60,5 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 
 
 By adding the information into separate files, the addition of fastload can be kept separated from the other files.
+
+* Click the Sync Project with Gradle Files button
