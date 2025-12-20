@@ -64,7 +64,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * Sometimes the F value is multiplied by the velocity of the setpoint
   * Sometimes the F value is simply added to the output
 
-*** Try it yourself
+### Try it yourself
 * Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.
   * In this example, kV is the F term for this PID.  In this example, kV is multiplied by the velocity of the setpoint.  We almost never write robot PIDs using kV, so just leave it set to 0.
   * In this demo, the circle has a discontinuity on the left side.  If you move past 180, the setpoint jumps from 180 degrees to -180 degrees.
