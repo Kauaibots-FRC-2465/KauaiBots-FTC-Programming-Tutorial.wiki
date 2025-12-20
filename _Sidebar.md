@@ -10,3 +10,4 @@
 1. [Adding the FTC Fast Load library (optional, but well worth the effort!)](Adding-the-FTC-Fast-Load-library-(optional,-but-well-worth-the-effort!))
 1. [Learn what a class is](Learn-what-a-class-is)
 1. [Set up PedroPathing to use a Mecanum drive](Set-up-PedroPathing-to-use-a-Mecanum-drive)
+1. [Set up PedroPathing to use the GoBilda Pinpoint Odometry Computer](Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer)
