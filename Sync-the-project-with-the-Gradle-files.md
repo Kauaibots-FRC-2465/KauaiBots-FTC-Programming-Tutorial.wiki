@@ -14,6 +14,6 @@ Any time these *.gradle files are changed, **Gradle** must be run again in order
 
 * Click the Sync Project with Gradle files button in the upper right corner of Android Studio.  The icon looks like <img width="32" height="37" alt="image" src="https://github.com/user-attachments/assets/aa914e0f-2687-4245-9f53-8cfcd768441b" />
 
-If you are asked to upgrade the Gradle files to a newer version (see below), DON'T do it.  This can cause severe problems.  Click the blue "more" button, and then select "Don't show again"
-<img width="351" height="124" alt="image" src="https://github.com/user-attachments/assets/21e1218d-44a4-45db-bcaa-6ea52dbe4e53" />
+If you are asked to upgrade the Gradle files to a newer version (see below), DON'T do it.  This can cause severe problems.  Click the blue "more" button, and then select **Don't show again**.
+
 <img width="385" height="195" alt="image" src="https://github.com/user-attachments/assets/4ce8d37e-a168-4c4f-99d3-ebdf99e4fbd0" />
