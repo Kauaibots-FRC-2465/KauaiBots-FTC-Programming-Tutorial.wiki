@@ -1,3 +1,11 @@
 PedroPathing can be used with [several localizers.](https://pedropathing.com/docs/pathing/tuning/localization).  Our tutorial robot uses the best available odometry solution we know of as of 2025, which is the GoBilda Pinpoint Odometry Computer.
 
-Follow [PedroPathing's pinpoint localizer setup.](https://pedropathing.com/docs/pathing/tuning/localization/pinpoint)
+Except for changing the name of the hardware from "pinpoint" to "odo1" that was used in the Robot Configuration, follow [PedroPathing's pinpoint localizer setup.](https://pedropathing.com/docs/pathing/tuning/localization/pinpoint).
+
+Remember to import the missing classes.
+
+Figure out a way to measure the distance from the center of the drive base (that is, the center only considering the four drive wheels) to each odometry pod and change .forwardPodY (the Y location of the forward/backward odometry pod) and strafePodX the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM.
+
+WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.  Only how far left the _left_ (+) or right (-) the forward/backward (forward) odometry pod is from center matters, and only how far _forward_ (+) or backward (-) the left/right (strafing) odometry pod is from center matters.
+
+[Your file should look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
