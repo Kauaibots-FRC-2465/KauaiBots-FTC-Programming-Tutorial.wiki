@@ -13,7 +13,7 @@ WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the ro
 
 [Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/2-Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 
-### Test localization
+### Test localization and Update Code
 
 The next step it verify that the localizer is set up properly.  We can't afford for these tests to have any "weirdness" to the, so do a full deploy of the code.  As a reminder, you set the configuration to "TeamCode", make sure the robot is selected, and press the play button.
 
