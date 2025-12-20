@@ -12,7 +12,7 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
 * Import MecanumConstants by clicking `Import class`
 * Import DcMotorSimple the same way.
 
-### In PedroPathing...
+## In PedroPathing...
 
 * the mass of the robot is needed to perform some physics calculations (did you add it?)
 * follower is the object responsible for deciding how much power to send to each drive motor to follow a path or stay at a point.  It uses...
@@ -20,7 +20,7 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
   * `driveConstants` tells the follower what motors it should be controlling.
   * `followerConstants` gives the follower extra information it needs for the physics calculations it performs
 
-### Check:
+## Check:
 
 * Did you stand on a scale to measure the mass of the robot in kg and add it to the constants file as shown in the instructions?
 * Did you set the motor names correctly?
