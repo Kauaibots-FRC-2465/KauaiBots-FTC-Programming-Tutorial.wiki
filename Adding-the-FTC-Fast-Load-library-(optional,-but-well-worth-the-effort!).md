@@ -17,6 +17,7 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 * Click the four-line hamburger in the upper left corner of Android Studio, select File -> New -> File, and use the name `ftc-fast-load.gradle`
 * Click the blue **Add** button when asked if you want to add the new file to Git (this way it will be stored in our repository.)
 * Add these lines to the file:
+
     buildscript {
         repositories {
             mavenCentral()
