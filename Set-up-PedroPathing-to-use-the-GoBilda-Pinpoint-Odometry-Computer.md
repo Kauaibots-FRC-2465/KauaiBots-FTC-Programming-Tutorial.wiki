@@ -8,4 +8,4 @@ Figure out a way to measure the distance from the center of the drive base (that
 
 WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.  Only how far left the _left_ (+) or right (-) the forward/backward (forward) odometry pod is from center matters, and only how far _forward_ (+) or backward (-) the left/right (strafing) odometry pod is from center matters.
 
-[Your file should look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
