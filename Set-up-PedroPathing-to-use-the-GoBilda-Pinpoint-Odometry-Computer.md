@@ -6,6 +6,9 @@ Remember to import the missing classes.
 
 Figure out a way to measure the distance from the center of the drive base (that is, the center only considering the four drive wheels) to the center of each odometry pod wheel and change .forwardPodY (the Y location of the forward/backward odometry pod) and strafePodX the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM (we did).
 
-WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.  Only how far left the _left_ (+) or right (-) the forward/backward (forward) odometry pod is from center matters, and only how far _forward_ (+) or backward (-) the left/right (strafing) odometry pod is from center matters.
+WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.  Only...
+
+* how far left the _left_ (+) or _right_ (-) the forward/backward (forward) odometry pod is from center matters
+* how far _forward_ (+) or _backward_ (-) the left/right (strafing) odometry pod is from center matters
 
 [Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
