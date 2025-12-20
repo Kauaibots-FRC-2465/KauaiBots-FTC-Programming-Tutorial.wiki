@@ -14,6 +14,7 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
 
 In PedroPathing...
 
+* the mass of the robot is needed to perform some physics calculations (did you add it?)
 * follower is the object responsible for deciding how much power to send to each drive motor to follow a path or stay at a point.  It uses...
   * `pathConstraints` to decide when each (single segment) path in a (multi-segment) pathchain should be considered complete before moving on to the next path
   * `driveConstants` tells the follower what motors it should be controlling.
