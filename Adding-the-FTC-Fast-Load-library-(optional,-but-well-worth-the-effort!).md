@@ -1,10 +1,10 @@
 You may have noticed that it takes a pretty long time to deploy the software to the robot.  The old version has to be stopped, the new version has to be sent, and then the program has to be restarted, sometimes _twice_, before it is ready to be used.
 
-If you are lucky and the library has been updated for the year in which you are completing, there is a special library we can add to our project called "FTC Fast Load" that allows you to send only your _teamcode_ code to the robot.  It reduces time needed to send your code from several minutes down to 4 seconds.
+If you are lucky and the library has been updated for the year in which you are completing, there is a special library we can add to our project called "FTC Fast Load" that allows you to send only your _teamcode_ code to the robot.  It reduces time needed to send your code from one to two minutes down to 4 seconds.
 
 There are some problems with the library that you must be aware of:
 * It's _been_ updated every year for a while, but not always at the _beginning_ of each year, so while you can use it for the tutorial, you might not be lucky enough to use it on your own robot
-* Changes made sent to the robot using Fast Load are NOT permanent.  Rebooting the robot (changing the battery) will remove the changes.
+* Changes made sent to the robot using Fast Load are NOT permanent.  Power cycling the robot (changing the battery) will remove the changes.
   * This is actually great, because you can try code, and if it's bad, you can instantly get rid of it just by rebooting the robot!
 * Fast Load is NOT compatible with OnBotJava (but we don't care because we don't use it).
 * Sometimes Fast Load can cause bizarre robot behavior and/or cause program crashes.  If you use Fast Load and the robot doesn't behave as expected, try doing a full deploy to see if the problem goes away.
@@ -15,7 +15,7 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 
 * In the folder window of Android Studio, click on the bold **TeamCode** folder in the root of the project (_not _the org.inspires.ftc.teamcode folder inside TeamCode\java)
 
-* Click the four-line hamburger in the upper left corner of Android Studio, select File -> New -> File, and use the name `ftc-fast-load-clsaspath.gradle`
+* Click the four-line hamburger in the upper left corner of Android Studio, select File -> New -> File, and use the name `ftc-fast-load-classpath.gradle`
 * This file contains information on where to download the library and its dependencies, as well as the name of java class that stores the Fast Load plugin for use inside the Gradle program.
 * Click the blue **Add** button when asked if you want to add the new file to Git (this way it will be stored in our repository.)
 * Add these lines to the file:
