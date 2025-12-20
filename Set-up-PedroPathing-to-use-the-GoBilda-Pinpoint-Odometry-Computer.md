@@ -4,7 +4,7 @@ Except for changing the name of the hardware from "pinpoint" to "odo1" that was 
 
 Remember to import the missing classes.
 
-Figure out a way to measure the distance from the center of the drive base (that is, the center only considering the four drive wheels) to the center of each odometry pod wheel and change .forwardPodY (the Y location of the forward/backward odometry pod) and strafePodX the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM.
+Figure out a way to measure the distance from the center of the drive base (that is, the center only considering the four drive wheels) to the center of each odometry pod wheel and change .forwardPodY (the Y location of the forward/backward odometry pod) and strafePodX the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM (we did).
 
 WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.  Only how far left the _left_ (+) or right (-) the forward/backward (forward) odometry pod is from center matters, and only how far _forward_ (+) or backward (-) the left/right (strafing) odometry pod is from center matters.
 
