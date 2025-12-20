@@ -12,3 +12,14 @@ WARNING: Look carefuly at the diagram.  The "+x" direction is forward for the ro
 * how far _forward_ (+) or _backward_ (-) the left/right (strafing) odometry pod is from center matters
 
 [Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+
+### Test localization
+
+The next step it verify that the localizer is set up properly.  We can't afford for these tests to have any "weirdness" to the, so do a full deploy of the code.  As a reminder, you set the configuration to "TeamCode", make sure the robot is selected, and press the play button.
+
+The instructions for running the localization tester can be found at the bottom of the [localization instruction page] under the heading **Localization Test** (https://pedropathing.com/docs/pathing/tuning/localization).
+
+During this testing, you should discover that one of the two 4-bar odometry pod encoders needs to be reversed.  Modify the code to reverse it.
+
+Once you are done, check your code against this.
+
