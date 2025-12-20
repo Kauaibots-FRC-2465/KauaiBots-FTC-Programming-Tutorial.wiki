@@ -21,4 +21,4 @@ The instructions for running the localization tester can be found at the bottom 
 
 During this testing, you should discover that one of the two 4-bar odometry pod encoders needs to be reversed.  Modify the code to reverse it.
 
-[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/3-Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+[Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/3-Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer-after-localization-test/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
