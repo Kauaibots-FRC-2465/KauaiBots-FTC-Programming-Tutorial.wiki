@@ -1,4 +1,4 @@
-[Home](Home)
+[[Home](Home)
 1. [Installing Android Studio](Installing-Android-Studio)
 1. [Add ADB to the environment path of the computer](Add-ADB-to-the-environment-path-of-the-computer)
 1. [Update the Components of the Robot's Control System](Update-the-Components-of-the-Robot's-Control-System)
@@ -9,3 +9,4 @@
 1. [Deploy FtcRobotController app to the robot for the first time](Deploy-FtcRobotController-app-to-the-robot-for-the-first-time)
 1. [Adding the FTC Fast Load library (optional, but well worth the effort!)](Adding-the-FTC-Fast-Load-library-(optional,-but-well-worth-the-effort!))
 1. [Learn what a class is](Learn-what-a-class-is)
+1. [Add MechanumConstants to the PedroPthing constants.java file](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/wiki/Add-MecanumConstants-to-the-PedroPathing-constants.java-file)
