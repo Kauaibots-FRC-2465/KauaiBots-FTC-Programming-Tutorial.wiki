@@ -18,26 +18,26 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 * Click the blue **Add** button when asked if you want to add the new file to Git (this way it will be stored in our repository.)
 * Add these lines to the file:
 
-        buildscript {
-            repositories {
-                mavenCentral()
-                maven {
-                    url = 'https://www.matthewo.tech/maven/'
-                }
-            }
-            dependencies {
-                classpath 'org.team11260:fast-load-plugin:0.1.4b'
-            }
-        }
-    
-        apply plugin: 'org.team11260.fast-load-plugin'
-    
-        repositories {
-            maven {
-                url = 'https://www.matthewo.tech/maven/'
-            }
-        }
-    
-        dependencies {
-            implementation 'org.team11260:fast-load:0.1.4b'
-        }
+     buildscript {
+         repositories {
+             mavenCentral()
+             maven {
+                 url = 'https://www.matthewo.tech/maven/'
+             }
+         }
+         dependencies {
+             classpath 'org.team11260:fast-load-plugin:0.1.4b'
+         }
+     }
+     
+     apply plugin: 'org.team11260.fast-load-plugin'
+     
+     repositories {
+         maven {
+             url = 'https://www.matthewo.tech/maven/'
+         }
+     }
+     
+     dependencies {
+         implementation 'org.team11260:fast-load:0.1.4b'
+     }
