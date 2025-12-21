@@ -11,6 +11,8 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
 
 * Import MecanumConstants by clicking `Import class`
 * Import DcMotorSimple the same way.
+  * Note: you can also press Alt+Enter with the cursor on the class name
+
 
 # In PedroPathing...
 
