@@ -1,4 +1,4 @@
-[[Home](Home)
+[Home](Home)
 1. [Installing Android Studio](Installing-Android-Studio)
 1. [Add ADB to the environment path of the computer](Add-ADB-to-the-environment-path-of-the-computer)
 1. [Update the Components of the Robot's Control System](Update-the-Components-of-the-Robot's-Control-System)
