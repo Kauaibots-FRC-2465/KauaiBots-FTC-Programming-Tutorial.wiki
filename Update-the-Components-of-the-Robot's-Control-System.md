@@ -32,7 +32,7 @@ IMPORTANT:
 
 This tutorial was written for our 2025 FTC Decode competition robot, and it must not be updated from the 2025 firmware.
 
-If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it must be downgraded using the `REV Hardware Client` to use:
+If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it must be downgraded using the current version of `REV Hardware Client` to:
 
 * v1.2.0 of `Driver Hub Operating System` on the Driver Hub
 * v11.0 of `Driver Station App` on the Driver Hub
