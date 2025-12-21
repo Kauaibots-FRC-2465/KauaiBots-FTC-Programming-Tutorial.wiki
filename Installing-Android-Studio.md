@@ -1,7 +1,9 @@
-Follow the instructions for [installing Android Studio](https://ftc-docs.firstinspires.org/en/latest/programming_resources/tutorial_specific/android_studio/installing_android_studio/Installing-Android-Studio.html) on the FirstInspires.org website but stop at (and don't follow) the "Downloading the Android Studio Project Folder" step.
+Android Studio is the **IDE** (Integrated Development Environment) used to program FTC robots.  (FRC uses a different IDE, Microsoft Visual Code.)   Each year you should check the FIRST website to find out if you should use the latest Android Studio or keep the previous year's IDE.
 
-Each year, you may need to update to the latest Android Studio, but it isn't always required.
+This tutorial was written using the Otter version of Android Studio.  There's a good chance that if FIRST wants you to use a newer version of the IDE for the current competition year that everything will still work correctly in the tutorial.  Because having only one IDE makes it easy to do the tutorial and at the same time work on your own robot, I recommend you start with whatever the current version of Android Studio is and downgrade to Otter only if you run into a problem that stops you from completing the tutorial.
 
-This website has everything you need to know to build and program a basic robot, even though it may not look like it at first.  It is FIRST's tutorial on how to build and program a robot.  The left side menu hides a wealth of information, hundreds of pages worth, behind a collapsed menu which looks much smaller than it really is.  This guide will constantly refer to that website.
+### Learn about ftc-docs.firstinspires.org
+[ftc-docs.firstinspires.org](https://ftc-docs.firstinspires.org/en/latest/programming_resources/android_studio_java/Android-Studio-Tutorial.html) has _everything_ you need to know to build and program a basic robot, even though it may not look like it at first.  The left side menu hides a wealth of information, hundreds of pages worth, behind a collapsed menu which looks much smaller than it really is.  This guide frequently refer you to this and other websites.
 
-NOTE: If you later run into problems loading the Pedro-Pathing project, it may be necessary for you to downgrade android studio to the Otter version, which is the version that was available when this guide was written.
+### Install Android Studio
+* Follow FIRST's instructions for [installing Android Studio](https://ftc-docs.firstinspires.org/en/latest/programming_resources/tutorial_specific/android_studio/installing_android_studio/Installing-Android-Studio.html) but stop before the _Downloading the Android Studio Project Folder_ step.
