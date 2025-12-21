@@ -34,4 +34,6 @@ Since we will want to use the internet at the same time we are working with the 
 
 In the future you can just press up-arrow in the terminal window to "remember" the adb connect line without having to retype it.  Each time you press up-arrow you will go back one command.
 
-_Note_: if adb cannot connect, or if later Android Studio says it cannot connect to the robot, you may need to turn the robot off and on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working.
+_Note_: if adb cannot connect, or if later Android Studio says it cannot connect to the robot, you may need to turn the robot off and on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working
+
+<img width="1381" height="120" alt="image" src="https://github.com/user-attachments/assets/e66941d5-62b4-45c8-9a19-5a55e65dc3cb" />
