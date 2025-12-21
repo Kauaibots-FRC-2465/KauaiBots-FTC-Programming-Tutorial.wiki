@@ -10,7 +10,7 @@ Since we will want to use the internet at the same time we are working with the 
 <img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
 
 * Click the drop box and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
-<img width="367" height="134" alt="image" src="https://github.com/user-attachments/assets/c5cf20f4-23fd-4bb4-b8c5-929e38818752" />
+<img width="365" height="114" alt="image" src="https://github.com/user-attachments/assets/31ef5ad8-3ad7-4b30-a0f0-7e0406c3fdee" />
 <img width="373" height="116" alt="image" src="https://github.com/user-attachments/assets/42452663-3feb-462c-bb42-2f081c5df323" />
 
 * Select the Wi-Fi for the robot you are connecting to, in this case `20311-RC`
