@@ -28,10 +28,7 @@ You do *not* need to update the:
 ### Update your competition robot
 For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the above upgrades.
 
-IMPORTANT:
-
-This tutorial was written for our 2025 FTC Decode competition robot, and it must not be updated from the 2025 firmware.
-
+### Downgrade the tutorial robot (only if someone upgraded it accidentally)
 If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it must be downgraded using the current version of `REV Hardware Client` to:
 
 * v1.2.0 of `Driver Hub Operating System` on the Driver Hub
