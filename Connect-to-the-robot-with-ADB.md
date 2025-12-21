@@ -4,6 +4,7 @@ Since we will want to use the internet at the same time we are working with the 
 
 * Make sure your USB Wi-Fi adapter is installed.
 * In the bottom right corner, click the Wi-Fi icon.
+<img width="30" height="47" alt="image" src="https://github.com/user-attachments/assets/68375144-4424-4935-b855-c41da2136ae2" />
 * Click the blue right arrow next to the Wi-Fi name.
 * Click the drop box and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2.
 * Select the Wi-Fi for the robot you are connecting to, in this case `20311-RC`
