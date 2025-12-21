@@ -12,7 +12,7 @@ Follow the instructions for tuning the [Translation PID](https://pedropathing.co
 
      .translationalPIDFSwitch(/*at what distance to switch to the secondary PID*/)
 
-When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/4-Perform-the-Automatic-Tuning-steps-for-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)  There are many acceptable values for the two PIDFs and the switch distance, so don't worry if your numbers don't match mine, so long as your robot is able to accurately maintain its lateral position.
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 
 ### TBD
 
