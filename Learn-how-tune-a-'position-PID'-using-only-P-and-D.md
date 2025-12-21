@@ -81,7 +81,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
 * Learn the effects of P and D.  For each, think about what the purple dot does, and why:
   * Move the red dot with all terms set to 0.
   * With D at 0, set P to .05 and move the red dot.
-  * With D at 0, set P to 1 and move the red dot.
+  * With D at 0, set P to .5 and move the red dot.
   * With D at 0, set P to 2 and move the red dot.
   * Set P back to 0 and change D to 0.01
     * Move the red dot clockwise slowly
