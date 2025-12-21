@@ -15,3 +15,4 @@
 1. [Learn how tune a 'position PID' using only P and D](Learn-how-tune-a-'position-PID'-using-only-P-and-D)
 1. [Enable dual PID tuning in PedroPathing](Enable-dual-PID-tuning-in-PedroPathing)
 1. [Tune the Translational PID of PedroPathing](Tune-the-Translational-PID-of-PedroPathing)
+1. [Tune the Heading PID of PedroPathing](Tune-the-Heading-PID-of-PedroPathing)
