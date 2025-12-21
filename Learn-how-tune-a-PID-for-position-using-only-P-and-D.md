@@ -65,9 +65,9 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * Sometimes the F value is simply added to the output
 
 ### Try it yourself
-* Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.
-  * In this example, kV is the F term for this PID.  In this example, kV is multiplied by the velocity of the setpoint.  We almost never write robot PIDs using kV, so just leave it set to 0.
-  * In this demo, the circle has a discontinuity on the left side.  If you move past 180, the setpoint jumps from 180 degrees to -180 degrees.
+* Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.  Drag the red dot with the mouse to adjust the set point and watch the purple dot (output) see how the system responds.
+  * In this demo, kV is the F term for this PID.  The V in kV stands for velocity (of the setpoint).  kV is multiplied by the velocity of the setpoint and added to the effort.  For many reasons, we almost never write robot PIDs using kV, so just leave it set to 0.
+  * The circle has a discontinuity on the left side.  If you move past 180, the setpoint jumps from 180 degrees to -180 degrees.
   * Every time you click on the circle, the position of the purple dot resets.
   * You can drag the red dot wherever you want.  The purple dot shows the response of the system as driven by the PID.
 * Learn the effects of P and D.  For each, think about what the purple dot does, and why:
