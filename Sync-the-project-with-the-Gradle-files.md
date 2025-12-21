@@ -12,6 +12,8 @@ These *.gradle files are not a part of Java, and are not understood by the Java 
 
 Any time these *.gradle files are changed, **Gradle** must be run again in order to **sync** the project with the modified Gradle files.
 
+### Sync the project with the Gradle files
+
 * Click the Sync Project with Gradle files button in the upper right corner of Android Studio.  The icon looks like <img width="32" height="37" alt="image" src="https://github.com/user-attachments/assets/aa914e0f-2687-4245-9f53-8cfcd768441b" />
 
 If you are asked to upgrade the Gradle plugin to a newer version (see below), DON'T do it.  This can cause severe problems.  Click the blue "more" button, and then select **Don't show again**.
