@@ -2,7 +2,7 @@ Follow the instructions for tuning the [Heading](https://[pedropathing.com/docs/
 
      .headingPIDFSwitch(/*radians from setpoint at which to switch to the secondary PID*/)
 
-When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/4-Perform-the-Automatic-Tuning-steps-for-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/7-Tune-the-Heading-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 ### TBD
 
 ### HINTS
