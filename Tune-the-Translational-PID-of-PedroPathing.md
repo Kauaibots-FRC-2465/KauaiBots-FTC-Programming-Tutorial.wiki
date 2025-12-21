@@ -6,12 +6,12 @@ There are two major differences you will encounter while tuning this PID vs the 
 
 The first is that the PIDs used in PedroPathing have an F term that didn't exist in the demo you just completed.  This F term adds a fixed amount of voltage to the motor, multiplied by -1 if the error is negative, in order to overcome friction in the motor.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome friction in the motor and start the robot moving.  The F term lets us overcome this.  You want F to be just big enough that the robot almost starts moving, but doesn't actually start moving, with all other constants set to 0.  Tune this before you tune anything else.
 
-The second difference is that PedroPathing supports **dual PIDs**.  You can have one PID active when the robot is far away from a set point, and another PID active when you are near to the set point.
+The second difference is that PedroPathing supports **dual PIDs**.  The main PID is active when the robot farther from the set point, and the secondary PID is active when the robot gets closer to the set point.  You can set the distance at which this switch takes place.
 
-Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational#update-tuned-values-into-your-code)
+Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational#update-tuned-values-into-your-code), except also tune and, also to followerConstants, add:
 
+     .translationalPIDFSwitch(/*at what distance to switch to the secondary PID*/)
 
-
-
+HINTS:
 
 
