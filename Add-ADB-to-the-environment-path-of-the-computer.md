@@ -20,6 +20,5 @@ We will need to use a program called **Android Debug Bridge**, named `adb.exe`. 
 * Click the windows icon ("start" icon) and type the word `cmd`.
 * Click the menu item that says "Command prompt"
 * Type `adb` and press enter
-* You should see a bunch of text print out that looks something like this:
+* You should see a bunch of text print out that looks something the image below.  If not, speak with a mentor.
 <img width="987" height="241" alt="image" src="https://github.com/user-attachments/assets/24a4e899-af6a-4fc7-a26f-0fe9c0604e64" />
-* If you don't see that, talk to a mentor.
