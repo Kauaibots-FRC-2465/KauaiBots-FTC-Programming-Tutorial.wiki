@@ -1,1 +1,1 @@
-Follow the instructions to enable the [Dual PID System](pedropathing.com/docs/pathing/tuning/pids) for all of the PIDs.
+Follow the instructions to enable the [Dual PID System](https://pedropathing.com/docs/pathing/tuning/pids) for all of the PIDs.
