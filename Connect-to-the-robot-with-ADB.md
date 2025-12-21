@@ -22,7 +22,10 @@ Since we will want to use the internet at the same time we are working with the 
 
 * Enter the Wi-Fi password `Voyagers`
 * After connecting, you will get an **Internet unavailable** message for the connection.  This is normal.
-* In the bottom left corner of Android Studio, click the **Terminal** (console) button.  It looks like <img width="34" height="39" alt="image" src="https://github.com/user-attachments/assets/545ad623-bf23-4d2f-b65b-95537bb5ebf3" />
+* In the bottom left corner of Android Studio, click the **Terminal** (console) button.
+
+<img width="34" height="39" alt="image" src="https://github.com/user-attachments/assets/545ad623-bf23-4d2f-b65b-95537bb5ebf3" />
+
 * In the terminal window, type: `adb connect 192.168.43.1:5555`
   * `adb` is the filename for the program **Android Debug Bridge**
   * `connect` is a command given to Android Debug Bridge to connect to your robot
