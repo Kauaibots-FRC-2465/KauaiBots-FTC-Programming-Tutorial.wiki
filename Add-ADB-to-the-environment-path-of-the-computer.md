@@ -6,28 +6,20 @@ The console itself is a program that comes with the operating system.  When you 
 
 We will need to use a program called **Android Debug Bridge**, named `adb.exe`.  This executable file will not be in our console's default directory, so to make it easy to access, we will add `adb.exe`'s folder to the **path** environment variable.
 
-* Click the windows icon ("start" icon) and type the word `cmd`.
-* Click the menu item that says **Command Prompt**
-* You should see something that looks like...
-  * `Microsoft Windows [Version 10.0.26200.7462]`
-  * `(c) Microsoft Corporation. All rights reserved.`
-  *
-  * `C:\Users\_**some username here**_>`
-* Write down the username you see between `Users\` and `>`, you will need it later
-* Close the window
+### Add adb.exe's folder to the path
 * Click the windows icon ("start" icon) and type the word `path`.
 * Click the menu item that says "Edit the system environment variables (control panel)"
 * Click **Environment Variables...** at the bottom right.
 * In the _upper_ **User variables for <your username>** box (_not_ the lower System variables window which also contains the same variable), click on the variable named **Path**
 * Click **Edit...**
 * Click **New...**
-* Add this folder: `C:\Users\` _**the username you wrote down** _`\AppData\Local\Android\Sdk\platform-tools\`
+* Add this folder (use copy and paste for accuracy): `%USERPROFILE%\AppData\Local\Android\Sdk\platform-tools\`
 * Click **OK**
 * Click **OK** again
 * Click **OK** again
 * Click the windows icon ("start" icon) and type the word `cmd`.
 * Click the menu item that says "Command prompt"
 * Type `adb` and press enter
-* You should see a bunch of text print out, and the last line should look something like:
-  * `Online documentation: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md`
-* If you don't see that line, but instead see an error, talk to a mentor about it.
+* You should see a bunch of text print out that looks something like this:
+<img width="987" height="241" alt="image" src="https://github.com/user-attachments/assets/24a4e899-af6a-4fc7-a26f-0fe9c0604e64" />
+* If you don't see that, talk to a mentor.
