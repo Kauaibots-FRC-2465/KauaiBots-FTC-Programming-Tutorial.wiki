@@ -13,3 +13,4 @@
 1. [Set up PedroPathing to use the GoBilda Pinpoint Odometry Computer](Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer)
 1. [Perform the Automatic Tuning steps for PedroPathing](Perform-the-Automatic-Tuning-steps-for-PedroPathing)
 1. [Learn how tune a 'position PID' using only P and D](Learn-how-tune-a-'position-PID'-using-only-P-and-D)
+1. [Tune the Translational PID of PedroPathing](Tune-the-Translational-PID-of-PedroPathing)
