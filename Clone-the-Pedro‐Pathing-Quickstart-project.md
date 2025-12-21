@@ -12,6 +12,8 @@ We will be using a path-following library called **PedroPathing**.  There is als
 
 _Note_:   There's no reason not to use the PedroPathing version of FtcRobotController, because any TeamCode written for FIRST’s version of FtcRobotController will work unchanged with PedroPathing’s version, and vice versa, as long as the code does not explicitly use PedroPathing features.  Starting with PedroPathing preinstalled makes it much easier to use PedroPathing later because it doesn't need to be manually added.
 
+### Clone the `Pedro-Pathing Quickstart` project
+
 1. Create a folder in your **Documents** folder called `FTC`, and inside that a folder named `2025-Decode-Tutorial`.
 1. Start **Android Studio**.
   1. If the setup wizard appears, click **Next**, choose _Custom_, deselect **Performance** and **Android Virtual Device**, then finish the installation.
