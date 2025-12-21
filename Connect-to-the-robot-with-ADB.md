@@ -17,7 +17,7 @@ Since we will want to use the internet at the same time we are working with the 
 
 <img width="367" height="191" alt="image" src="https://github.com/user-attachments/assets/2873f6c5-7e62-449a-bbc0-eb582c47ed53" />
 
-* Click **Connect automatically** so the computer reconnects if the robot is power cycled, and then click **Connect*.
+* Click **Connect automatically** so the computer reconnects if the robot is power cycled, and then click **Connect**.
 <img width="298" height="81" alt="image" src="https://github.com/user-attachments/assets/eefde0ab-e016-4460-9261-512d8e1da351" />
 
 * Enter the Wi-Fi password `Voyagers`
