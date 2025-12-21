@@ -1,4 +1,4 @@
-Follow the instructions for tuning the [Heading](https://[pedropathing.com/docs/pathing/tuning/pids/heading](https://pedropathing.com/docs/pathing/tuning/pids/heading)), but also add to followerConstants:
+Follow the instructions for tuning the [Heading](https://pedropathing.com/docs/pathing/tuning/pids/heading), but also add to followerConstants:
 
      .headingPIDFSwitch(/*radians from setpoint at which to switch to the secondary PID*/)
 
