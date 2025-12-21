@@ -7,7 +7,13 @@ Robots have a:
 
 On your _competition robot_ (not the tutorial robot!), each of these needs to be updated for the current season every year. The Microsoft Windows program `REV Hardware Client` is used to perform these updates.
 
-You need to update the:
+You do *not* need to update the:
+* `Robot Controller App` on the **Control Hub** _**unless**_ you are going to program using Blockly or OnBot Java rather than Android Studio
+  * Provides a robot-served website where you can configure the robot and program it using Blockly or OnBot Java
+  * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
+
+### Update your competition robot
+For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the following upgrades:
 
 * `REV Hardware Client` on your **computer**
   * Allows your computer to send updates to the hubs
@@ -19,14 +25,6 @@ You need to update the:
   * The Android based operating system that runs on the Control Hub
 * `Hub Firmware` on _both_ the **Control Hub** and **Expansion Hub**
   * Low-level firmware used by the non-Android processors in the hubs that handle motor control and sensor I/O
-
-You do *not* need to update the:
-* `Robot Controller App` on the **Control Hub** _**unless**_ you are going to program using Blockly or OnBot Java rather than Android Studio
-  * Provides a robot-served website where you can configure the robot and program it using Blockly or OnBot Java
-  * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
-
-### Update your competition robot
-For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the above upgrades.
 
 ### Downgrade the tutorial robot (only if someone upgraded it accidentally)
 If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it must be downgraded using the current version of `REV Hardware Client` to:
