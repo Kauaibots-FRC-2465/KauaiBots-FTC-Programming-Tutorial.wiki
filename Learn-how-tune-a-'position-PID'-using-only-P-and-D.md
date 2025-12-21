@@ -39,15 +39,15 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * In our case, how much voltage to apply to the motor (or heat to add, or extra reagent to inject)
   * Also known as control output, actuator command, drive signal
 
-## The Most Important Position PID Parameters
+# The Most Important Position PID Parameters
 * In a position PID, the set point represents the position you want your device to be, the process variable represents the position your device actually is, and the error represents the distance between those two points.
 * One direction will be positive, the other negative.
 
-### P value
+## P value
 * The P term multiplies the **position error** (**difference** between the setpoint and the device's current position.)
 * The effort due to the P term will tend to push the device toward the setpoint proportionally to how far they are separated.
 
-### D value
+## D value
 * The D term multiplies the **derivative of position error** (**derivative of the difference** between the setpoint and the device's current position.)
 * ... huh?!
 * There's an analogous way to think about how it acts!
@@ -66,7 +66,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
 * The effort due to the D term will tend to **slow** the device proportionally to how fast it is moving, so long as the setpoint wasn't *just changed*.
 * The effort due to the D term will tend to "**kick**" the device for a single PID cycle proportionally to how much the setpoint changed if it was *just changed*.  This is a usually a hard, short kick (impulse) and is generally undesirable as it can lead to damaged gears and chains.  (Again, some PIDs avoid this by not including the derivative of the setpoint in the calculation.)
 
-### F value
+## F value
 * The F value behaves differently depending on who designed the PID, and you must figure out how it works!  Specifically for position PIDs, usually
   * Sometimes the F value is simply added to the effort no matter what
   * Sometimes the F value is added to the effort after multiplying by -1 if the error is negative
