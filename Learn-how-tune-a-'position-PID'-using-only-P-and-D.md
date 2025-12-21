@@ -67,7 +67,8 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
 
 ## F value
 * The F value behaves differently depending on who designed the PID, and you must figure out how it works!  Specifically for position PIDs, usually
-  * Sometimes the F value is simply added to the effort
+  * Sometimes the F value is simply added to the effort no matter what
+  * Sometimes the F value is added to the effort after multiplying by -1 if the error is negative.
   * Sometimes F isn't supported
 
 ### Experiment with PIDs
