@@ -12,7 +12,7 @@ You will often hear or read PID when the device is actually a PIDF, simply becau
 
 The PIDF controller obeys a simple formula that makes it possible for engineers to analyze systems mathematically, though in FTC and FRC most teams don't bother to do those calculations.  Instead, we just experiment until we get reasonable values.  Some advanced teams use a program called SysId to help determine some of these constants.
 
-There are two ways to come to understand the PID controller.  The first, traditional method, is to understand the PID through math.  Read, as best you are able, FIRST's [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) article.  Once you've read that page, stop and come back for more explanation.
+There are two ways to come to understand the PID controller.  The first, traditional method, is to understand the PID through math.  Read, as best you are able, FIRST's [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) article.  Don't worry if you don't understand everything.  Feel free to ask a mentor for help.  Once you've read that page, stop and come back for more explanation.
 
 ### Things to know about PIDs
 
