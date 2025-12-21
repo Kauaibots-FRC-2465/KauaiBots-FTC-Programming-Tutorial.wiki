@@ -6,6 +6,7 @@ Since we will want to use the internet at the same time we are working with the 
 * In the bottom right corner, click the Wi-Fi icon <img width="30" height="47" alt="image" src="https://github.com/user-attachments/assets/68375144-4424-4935-b855-c41da2136ae2" />
 * Click the blue right arrow next to the Wi-Fi name.  
 <img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
+
 * Click the drop box and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
 <img width="367" height="134" alt="image" src="https://github.com/user-attachments/assets/c5cf20f4-23fd-4bb4-b8c5-929e38818752" />
 <img width="373" height="116" alt="image" src="https://github.com/user-attachments/assets/42452663-3feb-462c-bb42-2f081c5df323" />
