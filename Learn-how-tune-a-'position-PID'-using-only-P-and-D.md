@@ -39,7 +39,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * In our case, how much voltage to apply to the motor (or heat to add, or extra reagent to inject)
   * Also known as control output, actuator command, drive signal
 
-## Position PIDs
+## The Most Important Position PID Parameters
 * In a position PID, the set point represents the position you want your device to be, the process variable represents the position your device actually is, and the error represents the distance between those two points.
 * One direction will be positive, the other negative.
 
