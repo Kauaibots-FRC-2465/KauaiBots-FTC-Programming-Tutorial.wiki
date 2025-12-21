@@ -1,6 +1,9 @@
-**STOP**: _These instructions are for updating your own robot ONLY.  The tutorial robot should not be updated.  If it is accidentally upgraded, it must be downgraded before following the tutorial.
+**STOP: These instructions are for updating your competition robot ONLY.  The tutorial robot _must not be updated_.  If it is accidentally upgraded, it must be _downgraded_ before you can successfully complete the tutorial.**
 
-Every robot has a **Control Hub** and (usually) an **Expansion Hub** that runs the robot and communicates with the driver via the display on the **Driver Hub**.
+Robots have a:
+* **Control Hub** that interfaces with motors and sensors and runs robot code
+* **Expansion Hub** (usually) that interfaces with additional motors and sensors
+* **Driver Hub** that communicates and controls the robot wirelessly, connects to controllers, and has a display for the drive team to interact with.
 
 On your _competition robot_ (not the tutorial robot!), each of these needs to be updated for the current season every year. The Microsoft Windows program `REV Hardware Client` is used to perform these updates.
 
@@ -22,7 +25,8 @@ You do *not* need to update the:
   * Provides a robot-served website where you can configure the robot and program it using Blockly or OnBot Java
   * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
 
-For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to upgrade the **REV Hub Firmware**.
+### Update your competition robot
+For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the above upgrades.
 
 IMPORTANT:
 
