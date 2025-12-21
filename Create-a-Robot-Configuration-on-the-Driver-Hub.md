@@ -9,19 +9,19 @@ Follow the instructions at [Configuring Your Hardware](https://ftc-docs.firstins
 
 Name your configuratoin <yourname>_Tutorial_Robot on the _Tutorial_ Driver hub and add the following devices:
 
- ### To the Control Hub:
-* Port ?: DCMotor? `rightFront`
-* Port ?: DCMotor? `leftFront`
-* Port ?: DCMotor? `rightBack`
-* Port ?: DCMotor? `leftBack`
-* I2C port 1: pinpoint? `pinpoint`
-* camera?
-* gate?
-### To the Expansion Hub:
-* Port ?: DCMotor? `intake`
-* Port ?: DCMotor? `transfer`
-* Port ?: DCMotor? `shooter1`
-* Port ?: DCMotor? `shooter2`
+* To the Control Hub:
+  * Port ?: DCMotor? `rightFront`
+  * Port ?: DCMotor? `leftFront`
+  * Port ?: DCMotor? `rightBack`
+  * Port ?: DCMotor? `leftBack`
+  * I2C port 1: pinpoint? `pinpoint`
+  * camera?
+  * gate?
+* To the Expansion Hub:
+  * Port ?: DCMotor? `intake`
+  * Port ?: DCMotor? `transfer`
+  * Port ?: DCMotor? `shooter1`
+  * Port ?: DCMotor? `shooter2`
 
 ### How to add a new device type to the Driver Hub so it shows up during Robot Configuration
 
