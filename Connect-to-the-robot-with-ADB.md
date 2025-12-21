@@ -3,7 +3,9 @@ In order to **build** the **FtcRobotController** program from its source files a
 Since we will want to use the internet at the same time we are working with the robot, it's best to use an external Wi-Fi adapter to connect to the robot.
 
 * Make sure your USB Wi-Fi adapter is installed.
-* In the bottom right corner, click the Wi-Fi icon <img width="30" height="47" alt="image" src="https://github.com/user-attachments/assets/68375144-4424-4935-b855-c41da2136ae2" />
+* In the bottom right corner, click the Wi-Fi icon
+<img width="30" height="47" alt="image" src="https://github.com/user-attachments/assets/68375144-4424-4935-b855-c41da2136ae2" />
+
 * Click the blue right arrow next to the Wi-Fi name.  
 <img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
 
