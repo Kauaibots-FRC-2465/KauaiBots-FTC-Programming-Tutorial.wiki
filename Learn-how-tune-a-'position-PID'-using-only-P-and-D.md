@@ -71,6 +71,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * Sometimes the F value is simply added to the effort no matter what
   * Sometimes the F value is added to the effort after multiplying by -1 if the error is negative
   * Sometimes F isn't supported
+* Used to overcome friction, counteract gravity, or drive the system predictively
 
 # Experiment with PIDs
 * Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.  Drag the red dot with the mouse to adjust the set point and watch the purple dot (process value) see how the system responds.
