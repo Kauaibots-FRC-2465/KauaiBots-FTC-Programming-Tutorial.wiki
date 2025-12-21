@@ -82,6 +82,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * Move the red dot with all terms set to 0.
   * With D at 0, set P to .05 and move the red dot.
   * With D at 0, set P to 1 and move the red dot.
+  * With D at 0, set P to 2 and move the red dot.
   * Set P back to 0 and change D to 0.01
     * Move the red dot clockwise slowly
     * Move the red dot clockwise abruptly
@@ -89,7 +90,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
     * Move the red dot counter clockwise abruptly
   * With P at 0, set D to 0.2 and move the red dot
   * With P at 0, set D to 0.3.  What's going on?!
-    * High P values are unstable!
+    * High P and high D values are both unstable!
 * Try fully tuning this PID
   * Find a P and D value that, when combined, make the purple dot move to the red dot as fast as possible.  A high P can cause overshoot because the purple dot is moving too fast when it reaches the red dot.  Increasing D slows the purple dot down when it gets moving at high speed, as long as there isn't too much.  How can these two things work together to make the response of the purple dot really fast but without dramatically overshooting the red dot?
 
