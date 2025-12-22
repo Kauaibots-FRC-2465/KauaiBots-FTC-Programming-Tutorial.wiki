@@ -1,6 +1,6 @@
 You may have noticed it takes a long time to deploy the software to the robot.
 
-If you are lucky and the library has been updated for the year in which you are completing, there is a library called "FTC Fast Load" that reduces the deployment time from 1+ minutes down to about 10+ seconds.
+If you are lucky and the library has been updated for the year in which you are completing, there is a library called "FTC Fast Load" that reduces the deployment time from 1+ minutes down to about 10+ seconds.  If you deploy 30 times per day this will save you about 25 minutes per day!
 
 There are some things you must know:
 * FTC Fast Load has _been_ updated every year for a while, but not always at the _beginning_ of each year.  You might not be lucky enough to use it on your own robot at the beginning of the season.
