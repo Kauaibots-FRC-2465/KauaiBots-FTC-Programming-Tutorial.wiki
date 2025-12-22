@@ -2,9 +2,9 @@ Now that you have an understanding of how to tune a Position PID using only P an
 
 PedroPathing works by calculating where the robot **should be** on the along path, then uses a PID to push the robot toward that position.  The Translational PID uses perpendicular distance from the closest point on the path to the robot's position as its error input.  By adjusting the P, D, and F terms of the PID, your goal is to make the robot correct its strafing position as quickly and accurately as possible.
 
-When you did the PID tutorial, you didn't try to tune F because that tutorial didn't have "the right kind of F".  Here, F term adds a fixed amount of voltage to the motor in the direction the robot needs to go, which is helpful.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome friction in the motor and start the robot moving, and the F term lets us overcome this.
+When you did the PID tutorial, you didn't try to tune F because that tutorial didn't have "the right kind of F".  Here, F term adds a fixed amount of voltage to the motor in the direction the robot needs to go, which is helpful.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome static friction in the motor and start the robot moving.  We can use feedfoward to overcome this.
 
-PedroPathing supports something called **gail scheduling**.  It has two separate PID values, a primary and secondary, that can be used at different distances.  You can set the distance at which this switch takes place.
+PedroPathing supports something called **gain scheduling**.  It has two separate PID values, a primary and secondary, that can be used at different distances.  You can set the distance at which this switch takes place.
 
 # Tune the Translational PID of Peropathing
 * Connected to the robot with Wi-Fi and ADB
@@ -14,12 +14,12 @@ PedroPathing supports something called **gail scheduling**.  It has two separate
 * The constants won't appear until you activate the tuning opmode
 * The Primary PID used when the robot is "far" from the setpoint is found at
   * Tuning -> follower -> constants -> coefficientsTranslationPIDF
-* The Secondary PID used when the robot is "far" from the setpoint is found at
+* The Secondary PID used when the robot is "near" to the setpoint is found at
   * Tuning -> follower -> constants -> coefficientsSecondaryTranslationPIDF
 * The PID switch distance is found at
   * Tuning -> follower -> constants -> translationalPIDFSwitch (a little lower in the list)
 
-Try follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational).  (The instructions don't talk about translationalPIDFSwitch, but you are free to adjust it.  See if you can figure out a way to make the robot quickly close on in the correct position, and have less than 0.1 inches of error!  Don't struggle too long with it...  Move on to the hints below if you get stuck.
+Try follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational).  (The instructions don't talk about translationalPIDFSwitch, but you are free to adjust it.  See if you can figure out a way to make the robot quickly close on in the correct position, and have less than 0.1 inches of error of from where odometry thinks we are!  Don't struggle too long with it...  Move on to the hints below if you get stuck.
 
 # HINTS PART ONE
 * Your goal is to get the robot to the correct position (controlled by P and D), without overshooting the destination, as quickly as possible
@@ -33,6 +33,7 @@ Try follow the instructions for tuning the [Translation PID](https://pedropathin
 
 # HINTS PART THREE
 * If F causes your robot to jitter when you get to your destination... turn it off once you get to your destination!
+* We are creating a region known as a "deadband"
 * With the switching distance set to 0, tune the primary PID (coefficientsTranslationPIDF) P and D values (with F set to 0)
 * Increase F slowly until the robot always manages to get to the correct position, even if it jitters after.
 * Set all the values of the secondary PID (coefficientsSecondaryTranslationPIDF) to 0
