@@ -8,11 +8,16 @@ The first is that the PIDs used in PedroPathing have an F term that didn't exist
 
 The second difference is that PedroPathing supports **dual PIDs**.  The main PID is active when the robot farther from the set point, and the secondary PID is active when the robot gets closer to the set point.  You can set the distance at which this switch takes place.
 
-During these steps, you will need to open Panels on your PC.  You must be connected to the robot with Wi-Fi, the you can visit [192.168.43.1:8001](http://192.168.43.1:8001/)
+# Tune the Translational PID of Peropathing
+* Connected to the robot with Wi-Fi
+* Open Panels on your PC by opening [192.168.43.1:8001](http://192.168.43.1:8001/) on your browser.  192.168.43.1 is the IP for the robot, 8001 is the port for Panels.
+* It will take a moment for Panels to load.  If you haven't previously loaded the default panel, then when it does, click the Templates button and then the default template.  If you don't see a Templates button or you want to restore the original default template, click the three broken lines icon (switch layouts) in the upper right corner, and click Templates, then choose the Default layout there.
 
-Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational), except also tune and, also to followerConstants, add:
+Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational), except tune and add:
 
      .translationalPIDFSwitch(/*at what distance to switch to the secondary PID*/)
+
+to followerConstants.
 
 When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 
