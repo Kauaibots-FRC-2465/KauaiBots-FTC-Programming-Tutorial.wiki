@@ -1,4 +1,4 @@
-Tune the gain scheduled [Heading PID](https://pedropathing.com/docs/pathing/tuning/pids/heading) with a deadband in the same way we tuned the translation PID.  Remember the angle is in radians, not degrees.
+Tune the gain scheduled [Heading PID](https://pedropathing.com/docs/pathing/tuning/pids/heading) with a deadband in the same way we tuned the translation PID.  Remember the angle is in radians, not degrees.  How small can you make the deadband and still eliminate most jitter?
 
 Remember to add the PID constants to the Constants.java file.  Since the instructions didn't say to do so, also add
 
