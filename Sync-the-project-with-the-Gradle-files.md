@@ -14,8 +14,9 @@ Any time these *.gradle files are changed, **Gradle** must be run again in order
 
 ### Sync the project with the Gradle files
 
-* Click the Sync Project with Gradle files button in the upper right corner of Android Studio.
+* Click the `Sync Project with Gradle files` elephant-with-arrow icon at the TOP of Android Studio.  Make sure you get the right one, there's another elephant-without-arrow icon on the RIGHT!
 
+<img width="385" height="42" alt="image" src="https://github.com/user-attachments/assets/ddf2461d-d9db-46e3-b126-49601110b418" />
 
 If you are asked to upgrade the Gradle plugin to a newer version (see below), DON'T do it.  This can cause severe problems.  Click the blue "more" button, and then select **Don't show again**.
 
