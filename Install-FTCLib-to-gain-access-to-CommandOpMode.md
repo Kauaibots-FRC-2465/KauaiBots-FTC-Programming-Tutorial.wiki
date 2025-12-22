@@ -2,7 +2,7 @@ Using the standard FTC library, your robot can be written using one of two opmod
 
 * LinearOpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
   * The easiest to understand and get started with, but the least powerful and results in messy code for all but the simplest robots
-  * A traditional program that starts at the top and runs to the bottom
+  * Has one method you implement that behaves like a traditional program that starts at the top and runs to the bottom
 * OpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
   * A more advanced opmode, but not the most advanced opmode
   * Runs a loop repeatedly, and you only run code that is necessary depending on the circumstances each loop
@@ -11,6 +11,7 @@ Using the standard FTC library, your robot can be written using one of two opmod
 We will be using FTCLib to gain access to an additional opmode type:
 * CommandOpMode (see https://docs.ftclib.org/ftclib/command-base/command-system/robot-and-commandopmode)
   * The most advanced opmode
+  * Has multiple methods you implement to provide different functionality at different opmode stages
   * Instead of using a "declarative" style of programming where you give step-by-step instructions to the robot
     * Set drive speed to .3
     * Run take motor at .8
