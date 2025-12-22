@@ -79,7 +79,7 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 
 <img width="587" height="300" alt="image" src="https://github.com/user-attachments/assets/03e7e55e-2f68-4c8c-93db-8c40ea685f3c" />
 
-* Click the Sync Project with Gradle Files button and look for the "BUILD SUCCESSFUL" message in the Build window (bottom right window with the "hammer" icon selected at the far left of the bottom half of Android Studio.)
+* Click the `Sync Project with Gradle Files` (elephant-with-arrow at TOP) icon and look for the "BUILD SUCCESSFUL" message in the Build window (bottom right window with the "hammer" icon selected at the far left of the bottom half of Android Studio.)
 
 
 * Connect the robot and run ADB
