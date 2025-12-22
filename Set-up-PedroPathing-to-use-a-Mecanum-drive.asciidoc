@@ -3,8 +3,8 @@ PedroPathing must be set up for your specific robot before it can be used.  The 
 Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` in Android Studio and, except for changing the motor names to match what we used in our Robot Configuration as shown below, follow the instructions at https://pedropathing.com/docs/pathing/tuning/setup[PedroPathing.com]
 
 * "rf" -> "rightFront"
-* "rr" -> "rightBack"
-* "lr" -> "leftBack"
+* "rr" -> "rightRear"
+* "lr" -> "leftRear"
 * "lf" -> "leftFront
 
 `MecanumConstants` will be in red because it has not yet **imported** into our file.  Hover over `MecanumConstants` for a moment with the mouse, and a message should pop up with the error, "Cannot resolve symbol **MechanumConstants**, with the blue text `Import class` below.
