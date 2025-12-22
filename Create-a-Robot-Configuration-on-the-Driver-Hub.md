@@ -37,25 +37,6 @@ Add or rename the following devices using the exact capitalization shown:
       * I2C Bus 1
         * 0 -> `goBILDA Pinpoint Odometry Compter` named `odo1`
 
-
-
-    
-
-
-* To the Control Hub:
-  * Port ?: DCMotor? `rightFront`
-  * Port ?: DCMotor? `leftFront`
-  * Port ?: DCMotor? `rightBack`
-  * Port ?: DCMotor? `leftBack`
-  * I2C port 1: pinpoint? `pinpoint`
-  * camera?
-  * gate?
-* To the Expansion Hub:
-  * Port ?: DCMotor? `intake`
-  * Port ?: DCMotor? `transfer`
-  * Port ?: DCMotor? `shooter1`
-  * Port ?: DCMotor? `shooter2`
-
 Then click Save and name your configuration <yourname>_Tutorial_Robot
 
 ### How to add a new device type to the Driver Hub so it shows up during Robot Configuration
