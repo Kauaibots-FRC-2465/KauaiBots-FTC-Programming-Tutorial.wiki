@@ -81,9 +81,25 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
 
 * Click the `Sync Project with Gradle Files` (elephant-with-arrow at TOP) icon and look for the "BUILD SUCCESSFUL" message in the Build window (bottom right window with the "hammer" icon selected at the far left of the bottom half of Android Studio.)
 
+* Connect the robot and run ADB and verify that `REV Robotics Control Hub v1.0` is the current device.
 
-* Connect the robot and run ADB
-* Set the configuration to TeamCode, and select the Robot as the device
-* Perform a FULL Deploy of the code by pressing play (with TeamCode selected)
-* Switch the configuration to Fast Deploy
-* Click Play.  After about 15 seconds, you should see a message that says "1 file pushed" followed by a success message.  Congrats, you have Fast Load working!
+* In the Gradle window, navigate to `2025-Decode-Tutorial\TeamCode\Tasks\install` and double-click `reloadFastLoad`
+
+<img width="507" height="578" alt="image" src="https://github.com/user-attachments/assets/e7eb1828-a7c0-434b-bbb1-f91cad18f945" />
+
+* After a few moments, with the Run icon (right arrow) selected at the left, you should see `1 file pushed` in red followed by "BUILD SUCCESSFUL"
+
+<img width="1183" height="248" alt="image" src="https://github.com/user-attachments/assets/54756754-aef9-49c1-94ae-959395d863f4" />
+
+* On the right side of the window, click the Gradle icon (Elephant _without_ an arrow) to close the Gradle window
+
+Congratulations, FTC-Fast-Load is now installed.
+
+At the top, you can now select a configuration before you deploy
+
+* TeamCode for a full deploy (when you want the code to stick around even after a power cycle or if the robot is being weird)
+* reloadFastLoad for a fast deploy (when you want fast and don't care if the code sticks aroud) 
+
+Note that if the robot isn't showing up with reloadFastLoad selected, you may need to briefly switch back to TeamCode to get it showing again.  Also, as a reminder, sometimes reloadFastLoad stops working correctly.  When that happens you can try powercycling the robot and doing another fast deploy, or you can try doing a full deply.
+
+<img width="535" height="157" alt="image" src="https://github.com/user-attachments/assets/054830c6-a7ff-4811-9f43-4303fb13a6b7" />
