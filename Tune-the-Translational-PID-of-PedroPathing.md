@@ -8,7 +8,7 @@ The first is that the PIDs used in PedroPathing have an F term that didn't exist
 
 The second difference is that PedroPathing supports **dual PIDs**.  The main PID is active when the robot farther from the set point, and the secondary PID is active when the robot gets closer to the set point.  You can set the distance at which this switch takes place.
 
-Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational#update-tuned-values-into-your-code), except also tune and, also to followerConstants, add:
+Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational), except also tune and, also to followerConstants, add:
 
      .translationalPIDFSwitch(/*at what distance to switch to the secondary PID*/)
 
