@@ -1,4 +1,4 @@
-Using the standard FTC library, your robot can be written using one of several "opmode" types:
+Using the standard FTC library, your robot can be written using one of two opmode types:
 
 * LinearOpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
   * The easiest to understand and get started with, but the least powerful and results in messy code for all but the simplest systems
