@@ -37,7 +37,7 @@ Add or rename the following devices using the exact capitalization shown:
       * I2C Bus 1
         * 0 -> `goBILDA Pinpoint Odometry Compter` named `odo1`
 
-Then click Save and name your configuration <yourname>_Tutorial_Robot
+Then click Save and name your configuration \<yourname\>_Tutorial_Robot
 
 ### How to add a new device type to the Driver Hub so it shows up during Robot Configuration
 
