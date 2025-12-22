@@ -1,44 +1,47 @@
 Now that you have an understanding of how to tune a Position PID using only P and D, it's time to tune PedroPathing.  The first PID we will tune is for translation --- the ability to move left and right ("strafing").
 
-PedroPathing works by calculating where it thinks the robot **should be** and then using a PID to push the robot toward that position.  The Translational PID uses the strafing position the robot should have as the set point, and the strafing position it actually has as the process variable.  By adjusting the P and D terms of the PID, your goal is to make the robot correct its strafing position as quickly and accurately as possible.
+PedroPathing works by calculating where the robot **should be** on the along path, then uses a PID to push the robot toward that position.  The Translational PID uses perpendicular distance from the closest point on the path to the robot's position as its error input.  By adjusting the P, D, and F terms of the PID, your goal is to make the robot correct its strafing position as quickly and accurately as possible.
 
-There are two major differences you will encounter while tuning this PID vs the example PID you tuned previously.
+When you did the PID tutorial, you didn't try to tune F because that tutorial didn't have "the right kind of F".  Here, F term adds a fixed amount of voltage to the motor in the direction the robot needs to go, which is helpful.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome friction in the motor and start the robot moving, and the F term lets us overcome this.
 
-The first is that the PIDs used in PedroPathing have an F term that didn't exist in the demo you just completed.  This F term adds a fixed amount of voltage to the motor, multiplied by -1 if the error is negative, in order to overcome friction in the motor.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome friction in the motor and start the robot moving.  The F term lets us overcome this.  You want F to be just big enough that the robot almost starts moving, but doesn't actually start moving, with all other constants set to 0.  Tune this before you tune anything else.
-
-The second difference is that PedroPathing supports **dual PIDs**.  The main PID is active when the robot farther from the set point, and the secondary PID is active when the robot gets closer to the set point.  You can set the distance at which this switch takes place.
+PedroPathing supports something called **gail scheduling**.  It has two separate PID values, a primary and secondary, that can be used at different distances.  You can set the distance at which this switch takes place.
 
 # Tune the Translational PID of Peropathing
 * Connected to the robot with Wi-Fi and ADB
 * Do a FULL TEAMCODE deploy of the app.  Panels does not play well with fast deploys and it can mess up the display completely.
 * Open Panels on your PC by opening [192.168.43.1:8001](http://192.168.43.1:8001/) on your browser.  192.168.43.1 is the IP for the robot, 8001 is the port for Panels.
 * It will take a moment for Panels to load.  If you haven't previously loaded the default panel, then when it does, click the Templates button and then the default template.  If you don't see a Templates button or you want to restore the original default template, click the three broken lines icon (switch layouts) in the upper right corner, and click Templates, then choose the Default layout there.
+* The constants won't appear until you activate the tuning opmode
+* The Primary PID used when the robot is "far" from the setpoint is found at
+  * Tuning -> follower -> constants -> coefficientsTranslationPIDF
+* The Secondary PID used when the robot is "far" from the setpoint is found at
+  * Tuning -> follower -> constants -> coefficientsSecondaryTranslationPIDF
+* The PID switch distance is found at
+  * Tuning -> follower -> constants -> translationalPIDFSwitch (a little lower in the list)
 
-Follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational), except tune and add:
+Try follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational).  (The instructions don't talk about translationalPIDFSwitch, but you are free to adjust it.  See if you can figure out a way to make the robot quickly close on in the correct position, and have less than 0.1 inches of error!  Don't struggle too long with it...  Move on to the hints below if you get stuck.
 
-     .translationalPIDFSwitch(/*at what distance to switch to the secondary PID*/)
+# HINTS PART ONE
+* Your goal is to get the robot to the correct position (controlled by P and D), without overshooting the destination, as quickly as possible
+* If you set F too low, the robot can't get to the correct final position very well.  It could be off by as much as two inches!
+* If you set F too high, the robot reaches the final position but then often shakes back and forth.
 
-to followerConstants.
+# HINTS PART TWO
+* The instructions say to tune the first PID, then the second.  It turns out, this advice isn't useful.  Using different P and D values at different distances can help if the system was _nonlinear_ (the amount of effort needed to move the robot were to change with distance), but that's not our situation.  You can't do any better than a single set of P and D values.
+* I isn't useful here and needs to be left at 0.  I can help with unexpected constant forces, like if gravity were pulling you in one direction because you were on an incline.  But that's not going to happen to us.
+* That leaves F.  Why might you want to change F?  When might you want to change F?
+
+# HINTS PART THREE
+* If F causes your robot to jitter when you get to your destination... turn it off once you get to your destination!
+* With the switching distance set to 0, tune the primary PID (coefficientsTranslationPIDF) P and D values (with F set to 0)
+* Increase F slowly until the robot always manages to get to the correct position, even if it jitters after.
+* Set all the values of the secondary PID (coefficientsSecondaryTranslationPIDF) to 0
+* Set the translationalPIDFSwitch distance to 0.1 inches
+* Now all the motors turn off if you are within a tenth inch of the destination
+
+To the followerConstants variable, you'll also need to add
+
+     .translationalPIDFSwitch(<whatever you set in the tuner>)
 
 When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
-
-### TBD
-
-### HINTS
-* You have two distinct goals.
-  * When your destination is far, you want quickly reach the destination without overshooting
-  * When your destination is close, you want position the robot accurately even though friction might be present
-* For the main PID
-  * Set the switching distance to be very close (.01 inches) so you are only tuning the main PID
-  * With D set to 0, find the D that overshoots the setpoint once and then settles to the setpoint without oscillating.
-  * Increase D slowly until the robot only overshoots the endpoint slightly, but not enough to matter.
-    * You could increase D more, but it will only slow down the robot more before it reaches the endpoint.
-  * Counteracting friction isn't necessary at these distances.
-* For the secondary PID
-  * Set the switching distance to be very far (1000 inches) so you are only tuning the secondary PID
-  * With P and D set to 0, adjust F until the robot almost moves, but doesn't.
-  * Copy the P and D values from the main PID
-  * Experiment with I to see if you can correct your position when you are off by only a little bit
-* Set the switching distance to something short.  The default is 3 inches, but I suggest something even smaller, like 1 inch.  Verify the robot behaves well.
-
 
