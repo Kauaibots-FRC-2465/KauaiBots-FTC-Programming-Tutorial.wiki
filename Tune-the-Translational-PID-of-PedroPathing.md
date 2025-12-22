@@ -33,12 +33,11 @@ Try follow the instructions for tuning the [Translation PID](https://pedropathin
 
 # HINTS PART THREE
 * If F causes your robot to jitter when you get to your destination... turn it off once you get to your destination!
-* We are creating a region known as a "deadband"
 * With the switching distance set to 0, tune the primary PID (coefficientsTranslationPIDF) P and D values (with F set to 0)
 * Increase F slowly until the robot always manages to get to the correct position, even if it jitters after.
 * Set all the values of the secondary PID (coefficientsSecondaryTranslationPIDF) to 0
 * Set the translationalPIDFSwitch distance to 0.1 inches
-* Now all the motors turn off if you are within a tenth inch of the destination
+* Now all the motors turn off if you are within a tenth inch of the destination.  We have created a "deadband region".
 
 To the followerConstants variable, you'll also need to add
 
