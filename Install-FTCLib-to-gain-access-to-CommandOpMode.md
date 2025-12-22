@@ -5,8 +5,8 @@ Using the standard FTC library, your robot can be written using one of two opmod
   * A traditional program that starts at the top and runs to the bottom
 * OpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
   * A more advanced opmode, but not the most advanced opmode
-  * Runs a loop repeatedly, and you only run code that is necessary depending on the circumstances each time through the loop
-  * Has multiple methods you override to provide different functionality at different stages, like during it, when the game starts, ends, and runs.
+  * Runs a loop repeatedly, and you only run code that is necessary depending on the circumstances each loop
+  * Has multiple methods you implement to provide different functionality at different opmode stages
 
 We will be using FTCLib to gain access to an additional opmode type:
 * CommandOpMode (see https://docs.ftclib.org/ftclib/command-base/command-system/robot-and-commandopmode)
