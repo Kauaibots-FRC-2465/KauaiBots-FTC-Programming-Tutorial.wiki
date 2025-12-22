@@ -27,7 +27,7 @@ Try follow the instructions for tuning the [Translation PID](https://pedropathin
 * If you set F too high, the robot reaches the final position but then often shakes back and forth.
 
 # HINTS PART TWO
-* The instructions say to tune the first PID, then the second.  It turns out, this advice isn't useful.  Using different P and D values at different distances can help if the system was _nonlinear_ (the amount of effort needed to move the robot were to change with distance), but that's not our situation.  You can't do any better than a single set of P and D values.
+* The instructions say to tune the primary PID, then the secondary PID.  It turns out, this advice isn't useful.  Using different P and D values at different distances can help if the system was _nonlinear_ (the amount of effort needed to move the robot were to change with distance), but that's not our situation.  You can't do any better than a single set of P and D values.
 * I isn't useful here and needs to be left at 0.  I can help with unexpected constant forces, like if gravity were pulling you in one direction because you were on an incline.  But that's not going to happen to us.
 * That leaves F.  Why might you want to change F?  When might you want to change F?
 
