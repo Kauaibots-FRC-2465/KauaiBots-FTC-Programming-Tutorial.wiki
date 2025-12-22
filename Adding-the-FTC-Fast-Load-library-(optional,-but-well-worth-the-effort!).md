@@ -59,7 +59,28 @@ Rather than modify the project's Gradle files to include FTC Fast Load, we will 
       // Apply the plugin to Gradle and add ftc-fast-load classes to the project for use by the plugin
       apply from: "ftc-fast-load-plugin.gradle"
 
+* On the right side of the window, click the Gradle icon (Elephant _without_ an arrow)
+
+<img width="43" height="248" alt="image" src="https://github.com/user-attachments/assets/74230121-d1e6-41e2-b0ef-c0e6438d7d4e" />
+
+* In the Gradle window, click the gear icon
+
+<img width="503" height="193" alt="image" src="https://github.com/user-attachments/assets/0a5258c2-0cde-41b9-b519-4fb90d48bc0a" />
+
+* Select "Gradle Settings..."
+
+<img width="208" height="108" alt="image" src="https://github.com/user-attachments/assets/3f293087-f19c-40e5-984d-0ed0da1ac993" />
+
+* Click Experimental on the menu on the left side of the Settings window
+
+<img width="251" height="647" alt="image" src="https://github.com/user-attachments/assets/951189d6-1051-4dfb-91c3-d5cdb265eb8d" />
+
+* Enable the `Configure all Gradle tasks during Gradle Sync (this can make Gradle Sync slower)` option and click OK
+
+<img width="587" height="300" alt="image" src="https://github.com/user-attachments/assets/03e7e55e-2f68-4c8c-93db-8c40ea685f3c" />
+
 * Click the Sync Project with Gradle Files button and look for the "BUILD SUCCESSFUL" message in the Build window (bottom right window with the "hammer" icon selected at the far left of the bottom half of Android Studio.)
+
 
 * Connect the robot and run ADB
 * Set the configuration to TeamCode, and select the Robot as the device
