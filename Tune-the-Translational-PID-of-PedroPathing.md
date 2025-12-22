@@ -39,9 +39,11 @@ Try follow the instructions for tuning the [Translation PID](https://pedropathin
 * Set the translationalPIDFSwitch distance to 0.1 inches
 * Now all the motors turn off if you are within a tenth inch of the destination.  We have created a "deadband region".
 
-To the followerConstants variable, you'll also need to add
+
+Remember to add the PID constants to the Constants.java file.  Since the instructions didn't say to do so, also add
 
      .translationalPIDFSwitch(<whatever you set in the tuner>)
 
-When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+to the followerConstants variable.  Then do a full deploy of the code to ensure the translational PID settings are stored in the robot.
 
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
