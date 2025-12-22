@@ -4,10 +4,43 @@ Each motor or sensor you add to the Robot Configuration must have a type and a n
 
 A special note about the **GoBilda PinPoint Localization Computer**: don't attach it to I2C port 0.  Supposedly, this can cause conflicts with the Inertial Measurement Unit (IMU), at least according to some people.  I haven't had a chance to verify this claim, but there's no reason not to avoid port 0.
 
-### Create a Robot Configuration
-Follow the instructions at [Configuring Your Hardware](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/getting_started/getting-started.html).  The Tutorial Robot wlll already be properly configured, but you should create a new configuration anyway just to get experience doing it.
+Read the instructions at [Configuring Your Hardware](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/getting_started/getting-started.html) to learn how to configure the robot.
 
-Name your configuratoin <yourname>_Tutorial_Robot on the _Tutorial_ Driver hub and add the following devices:
+The Tutorial Robot wlll already be properly configured, but you will create a new configuration anyway just to get experience doing it.
+
+### Create a Robot Configuration for the tutorial robot
+
+* Click the the dots in the upper right corner
+* Click Configure Robot
+* Click New
+* Click Scan
+
+Add or rename the following devices using the exact capitalization shown:
+
+* Under `USB Devices in configuration:`
+  * `Ethernet Device` on `eth0:172.29.0.31` -> `limelight`
+  * Control Hub Portal on `(embedded)`
+    * Expansion Hub 2
+      * Motors
+        * 0 -> `GoBUILDA 5201 series` named `intake`
+        * 1 -> `GoBUILDA 5201 series` named `shooter1`
+        * 2 -> `GoBUILDA 5201 series` named `transfer`
+        * 3 -> `GoBUILDA 5201 series` named `shooter2`
+    * Control Hub
+      * Motors
+        * 0 -> `GoBUILDA 5201 series` named `leftFront`
+        * 1 -> `GoBUILDA 5201 series` named `leftRear`
+        * 2 -> `GoBUILDA 5201 series` named `rightRear`
+        * 3 -> `GoBUILDA 5201 series` named `rightFront`
+      * Servos
+        * 0 -> `Servo` name `gate`
+      * I2C Bus 1
+        * 0 -> `goBILDA Pinpoint Odometry Compter` named `odo1`
+
+
+
+    
+
 
 * To the Control Hub:
   * Port ?: DCMotor? `rightFront`
@@ -22,6 +55,8 @@ Name your configuratoin <yourname>_Tutorial_Robot on the _Tutorial_ Driver hub a
   * Port ?: DCMotor? `transfer`
   * Port ?: DCMotor? `shooter1`
   * Port ?: DCMotor? `shooter2`
+
+Then click Save and name your configuration <yourname>_Tutorial_Robot
 
 ### How to add a new device type to the Driver Hub so it shows up during Robot Configuration
 
