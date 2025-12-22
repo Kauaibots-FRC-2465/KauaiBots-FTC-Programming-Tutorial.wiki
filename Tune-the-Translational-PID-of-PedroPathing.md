@@ -9,7 +9,8 @@ The first is that the PIDs used in PedroPathing have an F term that didn't exist
 The second difference is that PedroPathing supports **dual PIDs**.  The main PID is active when the robot farther from the set point, and the secondary PID is active when the robot gets closer to the set point.  You can set the distance at which this switch takes place.
 
 # Tune the Translational PID of Peropathing
-* Connected to the robot with Wi-Fi
+* Connected to the robot with Wi-Fi and ADB
+* Do a FULL TEAMCODE deploy of the app.  Panels does not play well with fast deploys and it can mess up the display completely.
 * Open Panels on your PC by opening [192.168.43.1:8001](http://192.168.43.1:8001/) on your browser.  192.168.43.1 is the IP for the robot, 8001 is the port for Panels.
 * It will take a moment for Panels to load.  If you haven't previously loaded the default panel, then when it does, click the Templates button and then the default template.  If you don't see a Templates button or you want to restore the original default template, click the three broken lines icon (switch layouts) in the upper right corner, and click Templates, then choose the Default layout there.
 
