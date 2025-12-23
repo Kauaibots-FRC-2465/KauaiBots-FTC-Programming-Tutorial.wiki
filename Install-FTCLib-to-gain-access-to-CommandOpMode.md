@@ -30,3 +30,5 @@ Follow the instructions on the [FTCLib installation](https://docs.ftclib.org/ftc
 * The PedroPathing fast start project already has minSdkVersion set to 24 and targetSdkVersion set to 28
 * The PedroPathing fast start project already uses Java 8
 * multiDexEnabled true is not required unless you are using many libraries and exceed an internal limit.  It's only a precaution.
+
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/11-Install-FTCLib-to-gain-access-to-CommandOpMode/build.dependencies.gradle)
