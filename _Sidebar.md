@@ -33,4 +33,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Install FTC Dashboard](Install-FTC-Dashboard)
 
 # Write a PedroPathing subsystem
-1. [Learn about Command Based Programming]()
+1. [Learn about Command Based Programming](Learn-about-Command-Based-programming)
