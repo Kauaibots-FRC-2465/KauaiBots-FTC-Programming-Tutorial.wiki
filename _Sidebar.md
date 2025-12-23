@@ -31,3 +31,6 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Install FTCLib to gain access to CommandOpMode](Install-FTCLib-to-gain-access-to-CommandOpMode)
 1. [Create a Mechanum Subsystem](Create-a-Mechanum-Subsystem)
 1. [Install FTC Dashboard](Install-FTC-Dashboard)
+
+# Write a PedroPathing subsystem
+1. [Learn about Command Based Programming]()
