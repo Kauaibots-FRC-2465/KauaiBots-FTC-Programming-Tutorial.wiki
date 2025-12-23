@@ -1,4 +1,4 @@
-Tune the [Drive PID](https://pedropathing.com/docs/pathing/tuning/pids/drive), but this time there's only one PID to tune.
+Tune the [Drive PID](https://pedropathing.com/docs/pathing/tuning/pids/drive), but this time there's only one PID to tune.  PedroPathing's drive PID works very differently from nearly every other PID.  It assumes the robot will coast to rest with 0v applied to the motor and then adjusts the robot's speed if it doesn't match the calculated acceleration from this assumption.  The nature of the way this PID works means there's no point in trying to implement a dead band, and because there's so little friction when moving forward and backward, there's not much point in trying to do it anyway.  You'll get excellent results just tuning it normally.  Tune the robot so it doesn't skid when it stops, because skidding causes it to be thrown off laterally and heading wise.
 
 Remember to add the PID constants to the Constants.java file.  Then do a full deploy of the code to ensure the heading PID settings are stored in the robot.
 
