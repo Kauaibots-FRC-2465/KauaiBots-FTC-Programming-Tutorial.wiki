@@ -1,4 +1,7 @@
 [Home](Home)
+
+Follow ALL of these steps, in order, for the tutorial:
+
 # Android Studio
 1. [Installing Android Studio](Installing-Android-Studio)
 1. [Add ADB to the environment path of the computer](Add-ADB-to-the-environment-path-of-the-computer)
