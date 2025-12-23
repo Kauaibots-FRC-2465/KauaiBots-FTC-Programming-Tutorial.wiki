@@ -20,6 +20,7 @@
 1. [Tune the Translational PID of PedroPathing](Tune-the-Translational-PID-of-PedroPathing)
 1. [Tune the Heading PID of PedroPathing](Tune-the-Heading-PID-of-PedroPathing)
 1. [Tune the Drive PID of PedroPathing](Tune-the-Drive-PID-of-PedroPathing)
+1. [Test all PIDs together with the Line Tuner](Test-all-PIDs-together-with-the-Line-Tuner)
 1. [Tune PedroPathing's Centripetal Scaling](Tune-PedroPathing's-Centripetal-Scaling)
 1. [Test PedroPathing](Test-PedroPathing)
 
