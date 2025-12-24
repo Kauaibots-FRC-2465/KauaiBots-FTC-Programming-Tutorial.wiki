@@ -34,3 +34,4 @@ Follow ALL of these steps, in order, for the tutorial:
 
 # Write a PedroPathing subsystem
 1. [Learn about Command Based Programming](Learn-about-Command-Based-programming)
+1. [Copy in the PedroPathing FTC Dashboard based Drawing class](Copy-in-the-PedroPathing-FTC-Dashboard-based-Drawing-class)
