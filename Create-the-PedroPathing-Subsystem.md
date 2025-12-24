@@ -37,4 +37,4 @@ Ok, let's dive in.
 ## Inhert SubsystemBase
   * We're going to use a template to write our subsystem.  To do that, we're going to **inherit** the behavior and data from another class written specifically for subsystems called `SubsystemBase`.  We do this by _extending_ the class.
      * add `extends SubsystemBase` after public class PedroPathingSubsystem
-     public class PedroPathingSubsystem extends SubsystemBase {
+      public class PedroPathingSubsystem extends SubsystemBase {
