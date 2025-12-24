@@ -49,6 +49,9 @@ To achieve this, our drive subsystem must be able to:
 * Click New -> Java Class
   * Name the class `PedroPathingSubsystem` and add it to Git.
   * Remember how to do this: **In the future, I'm just going to say, Create the class `PedroPathingSubsystem` in `teamcode\subsystems` package.**
+
+_**If you get stuck, check my example file at the bottom of this page.**_
+
 ## Inhert SubsystemBase
   * We're going to use a template to write our subsystem.  To do that, we're going to **inherit** the behavior and data from another class written specifically for subsystems called `SubsystemBase`.  We do this by _extending_ the class.
      * add `extends SubsystemBase` after public class PedroPathingSubsystem
@@ -140,8 +143,77 @@ The `Drawing` class comes from the PedroPathing library.
 * `Drawing.drawDebug(follower)` draws the robot position, path, and heading.
 * `Drawing.sendPacket()` sends that information to the FTC Dashboard.
 
-This allows us to see what the robot *thinks* it is doing, without crashing the program if the dashboard code has a problem.
+This allows us to see what has failed, without crashing the program if the dashboard code has a problem.
 
+We're done with constructor, so you can move the cursor below the closing bracket for `periodic()`.
+
+## Create a method to drive the robot
+
+PedroPathing requires us to call startTeleopDrive before we start sending manual drive commands.  This isn't well documented.  The only way to figure it out is to look at the [examples they give](https://[pedropathing.com/docs/pathing/examples/teleop](https://pedropathing.com/docs/pathing/examples/teleop) or by looking at the source code for follower, by intuiting from the fact that there is a method in follower called startTeleopDrive, or, best of all, asking the creators of the library on the Discord server how to do it.  Sometimes features in libraries aren't well documented, and you have to figure it out by yourself or seek help from others.
+
+Because the only way to turn braking on and off for manual drive is to issue another startTeleopDrive command, we need to remember if we're in braking mode, too.
+
+We also need to know which way "forward is".
+
+So let's make some class **member variables** to remember these things for us.
+
+Add
+
+```
+    private float fieldForwardRadians=0; // The field heading considered to be "forward"
+    private boolean teleopActive = false, teleopBraking = true; // Did we already send startTeleopDrive? Are we in braking mode?
+```
+
+Everything after the `//` is ignored by the compiler.  These are called **comments**.  A comment can also look like `/* comments go here */'.  These are called multi-line comments because they don't have to end on the same line.
+
+We don't want anyone outside our subsystem to be able to modify these variables, so they are marked private.  Normally in Java we would use a Double for numbers that aren't integers, like 3.13159..., but PedroPathing wants a float, which holds the same kind of number except it isn't a precise as a Double.  It's unusual, but it's what PedroPathing wants.  A boolean can be true or false, and that's it.
+
+And now we can write a method to talk to the drive
+
+```
+    private void subDriveRobot(float forward, float strafe, float turn, float headingOffset, boolean withBraking) {
+```
+
+Again, the behavior of the subsystem is private.  Nobody is supposed to use the subsystem directly, they are supposed to command the robot via commands.  So subDriveRobot has been marked private.  It requires some information from you, the programmer: floats for the forward, strafe, and turn powers, a float for the heading offset (which way is "forward"), and a boolean to determine whether braking should be used.
+
+Now write a statement to call startTeleopDrive when necessary.  It's necessary when teleop isn't already active, or if the request for braking has changed from what it was previously (teleopBraking) to what it is now (withBraking):
+
+```
+       if (!teleopActive || teleopBraking != withBraking) follower.startTeleopDrive(withBraking);
+```
+
+**if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** mean _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withraking).
+
+If we sent startTeleopDrive, then we're now in teleop mode and either braking or not as we're supposed to.  If we didn't need to send it, then we must have already been in teleop mode and we were in the right braking mode already.  Either way, it's safe to our variables now.  Write:
+
+``` 
+        teleopBraking = withBraking;
+        teleopActive = true;
+```
+
+Now we will remember what braking mode we are in and the fact that we are in teleop for next time, so we won't send the command a second time.
+
+Finally, we can send the powers that were passed to us from outside the method:
+```
+        follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
+```
+
+We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor just above the function and write...
+
+```
+    /**
+     * applies foward/strafe/rotate power with a rotation offset to the robot's drive
+     *
+     * @param forward          The power applied in the {@code forwardDirection} [Range: -1.0 to 1.0].
+     * @param strafe           The power applied 90° CCW from the {@code forwardDirection} [Range: -1.0 to 1.0].
+     * @param headingOffset    The rotational power (CCW is positive) [Range: -1.0 to 1.0].
+     * @param withBraking      Whether to enable ZeroPowerBehavior.BRAKE (true) or FLOAT (false).
+     */
+```
+
+The /** is a special start-of-comment marker that tells a program called JavaDoc that this is documentation.  What's inside isn't exactly Java... instead it's a special notation used by JavaDoc to create a website with information about our classes.  It's a neat feature that helps you get documentation without a lot of effort.  The text at the top is the description for the method.  Each @param describes a different parameter to the function.  It's important you document your functions and name your variables and classes well, because it's easy to forget how things work just a few weeks after you have written them.
+
+# Write Commands for your subsystem
 
 
 
