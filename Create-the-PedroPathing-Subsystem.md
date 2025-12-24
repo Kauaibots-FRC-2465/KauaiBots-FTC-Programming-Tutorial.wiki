@@ -17,7 +17,7 @@ The job of the **commands** is to expose the behavior we want the subsystem to e
 Let's make a list of desired behaviors.
 * Drive the robot using "robot-centric", "field-oriented" and "player-centric" controls
 * Make the robot auto-aim at the target on command
-* Redefine which way is "forward" for field-centric control on command
+* Redefine which way is "forward" for field-oriented control on command
 * Automatically park on command
 
 We also want to see what's going on behind the scenes in the FTC Dashboard.  To some degree these behaviors correspond to the PedroPathing library we intend to use.  But the match isn't perfect.  We want to design a subsystem that makes it possible to execute these behaviors directly without the person who uses the commands needing to understand the underlying library.
@@ -186,7 +186,7 @@ Now write a statement to call startTeleopDrive when necessary.  It's necessary w
        if (!teleopActive || teleopBraking != withBraking) follower.startTeleopDrive(withBraking);
 ```
 
-**if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** mean _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withBraking).
+**if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** mean _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withBraking)."
 
 If we sent startTeleopDrive, then we're now in teleop mode and either braking or not braking as we're supposed to be.  If we didn't need to send startTeleopDrive, then we must have already been in teleop mode and we were also already in the right braking mode.  Either way, it's safe to set our memory variables now.  Write:
 
@@ -202,13 +202,13 @@ Finally, we can send the powers that were passed to us from outside the method:
         follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
 ```
 
-The false means to use the field-centric headingOffset when computing drive powers.
+The false means to use the field-oriented headingOffset when computing drive powers.
 
 We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor to just above the function declaration and write...
 
 ```
     /**
-     * applies forward/strafe/rotate power with a heading offset to the robot's drive
+     * Applies forward/strafe/rotate power with a heading offset to the robot's drive
      *
      * @param forward          The power applied in the direction of {@code headingOffset} [Range: -1.0 to 1.0].
      * @param strafe           The power applied 90° CCW of {@code headingOffset} [Range: -1.0 to 1.0].
@@ -228,13 +228,13 @@ We now have enough low-level implementation to write some commands.  Let's start
     public Command cmdSetFieldForwardDirection(float fieldForwardRadians) {
 ```
 
-This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** inherited all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadians, which will tell us which direction forward is.  Now add
+This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** of all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadians, which will tell us which direction forward is.  Now add
 
 ```
         return new InstantCommand( ()->this.fieldForwardRadians=fieldForwardRadians );
 ```
 
-We are returning a new instance of InstantCommand.  InstantCommand is a **subclass** of Command because it **extends** command, just like our subsystem is a **subclass* of `subsystemBase`.  InstantCommand is special kind of class that lets us avoid having to make a full class for every command.  (We could extend Command, then @Override each of the methods in the Command with our code.  It's a lot of work.)  It does this by letting us pass in something called a **lambda**.  A lambda is a function that has no name and which can be passed back and forth just like it was a number or a string.
+We are returning a new instance of InstantCommand.  InstantCommand is a **subclass** of Command because it **extends** `Command`, just like our subsystem is a **subclass** of `SubsystemBase`.  InstantCommand is special kind of class that lets us avoid having to make a full class for every command.  (We could extend Command, then @Override each of the methods in the Command with our code.  It's a lot of work.)  It does this by letting us pass in something called a **lambda**.  A lambda is a function that has no name and which can be passed back and forth just like it was a number or a string.
 
 A lambda looks like:
 
@@ -242,7 +242,7 @@ A lambda looks like:
 () -> something
 ```
 
-And this notation means _a nameless function `()` does_ something.  Something is allowed to be a single statement, or it can be a block enclosed by curly brackets.  Like any function, a lambda is allowed to return a value, if the caller expects it.  In this case, InstantCommand takes a single lambda, and that lambda is run when the command is **scheduled**, and then the command ends.  It's basically identical to a simple ordinary function, except that it works inside the Command ecosystem.
+And this notation means _a nameless function `()` does_ something.  Something is allowed to be a single statement, or it can be a block enclosed by curly brackets.  Like any function, a lambda is allowed to return a value, if the caller expects it.  This version of InstantCommand takes a single lambda, and that lambda is run when the command is **scheduled**, and then the command ends.  It's basically identical to a simple ordinary function, except that it works inside the Command ecosystem.
 
 Here we are passing the lambda
 
@@ -253,7 +253,7 @@ There are two fieldForwardRadians variables at this level of the code, and Java 
 
 Now add this documentation above the method:
 ```
-    /** Create command to set the field-centric "forward" direction to a fixed value.
+    /** Create command to set the field-oriented "forward" direction to a fixed value.
      * @param fieldForwardRadians The new forward heading in radians.
      * @return An {@link InstantCommand}
      */
@@ -275,7 +275,7 @@ This time we are calling `follower.getHeading()` to get the current robot headin
 
 Add the documentation:
 ```
-    /** Create command to set the field-centric "forward" direction to the robots heading, taken at the time the command is scheduled
+    /** Create command to set the field-oriented "forward" direction to the robot's heading, taken at the time the command is scheduled
      * @return An {@link InstantCommand}
      */
 ```
@@ -287,7 +287,7 @@ We have one last command to write: the one that puts us into field-oriented driv
 
 Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **generic functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
 
-So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can used the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the forward, strafe, and turn values that are _current for that loop_.  Write:
+So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can use the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the forward, strafe, and turn values that are _current for that loop_.  Write:
 
 ```
         return new RunCommand(
@@ -298,7 +298,7 @@ So, what we are saying is, this function takes a lambda which is supposed to ret
 
 This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  ``InstantCommand`` can also take a list of one or more subsystems as its **requirements**, and that's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
 
-Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functional interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the value returned by it.
+Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functional interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the Float returned by it.  subDriveRobot takes a float and not a Float, but these types are known to Java and it will automatically **unbox** the Float into a float in order to pass it.
 
 Add the documentation:
 
