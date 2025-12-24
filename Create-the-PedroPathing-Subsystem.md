@@ -106,3 +106,289 @@ Drawing is the name of the class we imported from PedroPathing earlier, and .dra
 
 
 
+
+We are finally ready to start writing real code. (Whew!)
+
+This section explains *why* we are designing things a certain way **and** walks step-by-step through creating our first real subsystem. The goal is clarity, not cleverness.
+
+
+# Designing the Subsystem
+
+
+In the Command-Based model, different parts of the code have different jobs:
+
+* **Subsystems**
+  * Own the hardware
+  * Hide hardware and library details
+  * Provide simple, reliable methods that do useful things
+
+* **Commands**
+  * Decide *when* things happen
+  * Combine behaviors
+  * Never worry about how motors or sensors actually work
+
+A good subsystem **encapsulates** complexity. That means:
+> Someone using the subsystem should not need to know how it works internally.
+
+
+## Desired Robot Behaviors
+
+
+Our drive subsystem must support these behaviors:
+
+* Drive the robot using:
+  * Robot-centric controls
+  * Field-centric controls
+  * Player-centric controls
+* Automatically aim at a target on command
+* Redefine which direction is considered “forward” (for field-centric drive)
+* Automatically park the robot on command
+
+Many of these behaviors are *similar* to what the PedroPathing library already provides—but not exactly the same.
+
+Our job is to design a subsystem that:
+* Uses PedroPathing internally
+* Exposes clean, simple behaviors
+* Hides PedroPathing details from commands
+
+
+## Capabilities the Subsystem Must Handle
+
+
+To do this well, the subsystem must:
+
+* Tell PedroPathing when we switch to **manual driving**
+  * Commands should not worry about this
+* Automatically draw debug information in FTC Dashboard
+* Support “forward” and “sideways” motion with:
+  * Field-centric or player-centric offsets
+* Optionally enable or disable braking
+
+All of this belongs *inside* the subsystem.
+
+
+# Writing the PedroPathingSubsystem Class
+
+
+
+## Create a Package for Subsystems
+
+
+1. Right-click  
+   `TeamCode/java/org.firstinspires.ftc.teamcode`
+2. Select **New → Package**
+3. Name it:
+subsystems
+
+markdown
+Copy code
+
+### What is a Package?
+A **package** is:
+* A folder on disk
+* A **namespace** for class names
+
+It prevents name collisions. For example:
+* Many libraries can have a method named `add`
+* Packages keep them from conflicting
+
+Important ideas:
+* Packages are always **lowercase**
+* The `package` line at the top of a file declares its namespace
+* `import` pulls classes from other namespaces
+
+📺 **Recommended video (5–6 minutes):**  
+https://www.youtube.com/watch?v=j49mg31jTWE
+
+
+## Create the Subsystem Class
+
+
+1. Right-click  
+`TeamCode/java/org.firstinspires.ftc.teamcode/subsystems`
+2. Select **New → Java Class**
+3. Name it:
+PedroPathingSubsystem
+
+vbnet
+Copy code
+4. Add it to Git
+
+> From now on, when you see:  
+> “Create the class `PedroPathingSubsystem` in the subsystems package”  
+> this is what that means.
+
+
+## Inherit from SubsystemBase
+
+
+FTC provides a base class for subsystems called `SubsystemBase`.
+
+We **inherit** from it using `extends`.
+
+Type:
+
+public class PedroPathingSubsystem extends SubsystemBase {
+
+markdown
+Copy code
+
+Your IDE should:
+* Automatically add a closing `}`
+* Indent everything correctly between `{` and `}`
+
+Everything inside these braces belongs to this class.
+
+📺 **Optional refresher (inheritance, ~7 minutes):**  
+https://www.youtube.com/watch?v=Zs342ePFvRI
+
+
+## Store the PedroPathing Follower
+
+
+PedroPathing uses a `Follower` object to:
+* Compute motion
+* Send signals to motors
+
+We need to create one and keep it.
+
+Add this inside the class:
+
+private final Follower follower;
+
+markdown
+Copy code
+
+Notes:
+* `private` → only this class can access it
+* `final` → it will never be reassigned
+* Your IDE will probably auto-import `Follower`
+  * If not, add the import manually
+
+
+## Create the Constructor
+
+
+A **constructor** runs once when the object is created.
+
+Rules to remember:
+* Constructors have the same name as the class
+* Do NOT assume other objects exist unless they are passed in
+* Hardware should always come from `HardwareMap`
+
+Write:
+
+public PedroPathingSubsystem(final HardwareMap hardwareMap) {
+
+csharp
+Copy code
+
+Inside the constructor, add:
+
+follower = Constants.createFollower(hardwareMap);
+
+markdown
+Copy code
+
+You will need to import `Constants`.
+
+### Important Java Concept: References
+This line does **not** copy the follower.
+
+It stores a **reference** to it.
+
+Example:
+Follower a = follower;
+Follower b = follower;
+
+markdown
+Copy code
+
+Both `a` and `b` refer to the *same object*.
+
+Changes made through either name affect the same follower.
+
+## Create the periodic() Method
+
+Every control loop, the command scheduler automatically calls:
+periodic()
+
+sql
+Copy code
+for every subsystem.
+
+Add:
+
+@Override
+public void periodic() {
+
+arduino
+Copy code
+
+Inside it, write:
+
+follower.update();
+
+kotlin
+Copy code
+
+Why this matters:
+* PedroPathing only moves the robot when `update()` is called
+* If this stops running, the robot stops responding
+
+## Send Debug Info to FTC Dashboard
+
+Add this inside `periodic()`:
+
+try {
+Drawing.drawDebug(follower);
+Drawing.sendPacket();
+} catch (Exception e) {
+throw new RuntimeException("Drawing failed " + e);
+}
+
+markdown
+Copy code
+
+### What Is a try / catch Block?
+Sometimes code fails at runtime:
+* Hardware missing
+* Divide by zero
+* Communication errors
+
+When that happens:
+* An **Exception** is *thrown*
+
+A `try / catch` block means:
+* “Try this code”
+* “If it fails, handle the error safely”
+
+In our case:
+* We re-throw the error with extra information
+* The program stops
+* The error appears in:
+  * Driver Station
+  * Logcat (Android Studio → cat icon 🐱)
+
+### What This Drawing Code Does
+* `drawDebug(follower)`  
+  Draws robot position, heading, and path
+* `sendPacket()`  
+  Sends the data to FTC Dashboard automatically
+
+This gives us live visualization without extra command code.
+
+## Summary
+
+At this point, we have:
+* A properly structured subsystem
+* PedroPathing fully encapsulated
+* Automatic updates and dashboard drawing
+* A clean foundation for adding behaviors
+
+Next steps will add:
+* Manual drive methods
+* Field-centric offsets
+* Auto-aim and auto-park commands
+
+
