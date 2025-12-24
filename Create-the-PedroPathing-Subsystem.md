@@ -86,7 +86,11 @@ Write:
 ```
         follower = Constants.createFollower(hardwareMap);
 ```
-You'll have to import Constants this time.  This creates the PedroPathing follower -- the object that actually drives the robot around -- and stores a **reference** to it in follower so we can use it later.  Notice I said it saves a reference to the object, and not the object.  When you assign a variable to an object like this in Java, you are not making a copy of the object --- instead you are simply remembering how to get to the object.  So, if you wrote Follower alsoTheFollower = follower, both follower and alsoTheFollower would both refer to the _same_ Follower object.  This is important, and you should try to remember it.
+You'll have to import Constants this time.  This creates a PedroPathing follower object -- the object that actually drives the robot around -- and stores a **reference** to it in follower so we can use it later.  Notice I said it saves a reference to the object, and not the object.  When you assign a variable to an object like this in Java, you are not making a copy of the object --- instead you are simply remembering how to get to the object.  So, if you wrote Follower alsoTheFollower = follower, both follower and alsoTheFollower would both refer to the _same_ Follower object.
+
+There are also other **types** of variables, called **native** **types**, that are _not classes_.  These native types are all lower case (float is native, Float is a class), and they are _not referred to by reference_.  When these are assigned, they are _copied_.  The difference is that if you hold multiple references to a class, and something inside the class changes, all the references see that change.  But if you have multiple **native** variables, and they are all set equal, changing one does not change the others.  
+
+This is **_important_**, and you should try to remember it.  If a type name is all lower case, is a single word, and looks like it's something "simple", like int, float, double, it's probably **native** and it will be **copied by value**.  But if the long or unusual name or starts with a capital letter like racehorse, Follower, Float, Integer, or Double, it's a class, and will be **copied by reference**.
 
 ## Create the periodic method
 
@@ -215,11 +219,69 @@ The /** is a special start-of-comment marker that tells a program called JavaDoc
 
 # Write Commands for your subsystem
 
+We now have enough low-level implementation to write some commands.  Let's start with the ability to set which direction is forward. Write:
 
+```
+    public Command cmdSetFieldForwardDirection(float fieldForwardRadians) {
+```
 
+This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** inherited all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadias, which will tell us which direction forward is.  Now add
 
+```
+        return new InstantCommand( ()->th this.fieldForwardRadians=fieldForwardRadians );
+```
 
+We are returning a new instance of InstantCommand.  InstantCommand is a **subclass** of Command because it **extends** command, just like our subsystem is a **subclass* of `subsystemBase`.  InstantCommand is special kind class that lets us avoid having to make a full class for every command.  (We could extend Command, then @Override each of the methods in the Command with our code.  It's a lot of work.)  It does this by letting us pass in something called a **lambda**.  A lambda is a function that has no name and which can be passed back and forth just like it was a number or a string.
 
+A lambad looks like:
 
+```
+() -> something
+```
 
+And this notation means _a name less function `()` does_ something.  Something is allowed to be a single statement, or it can be a block enclosed by curly brackets.  Like any function, a lambda is allowed to return a value, if the caller expects it.  In this case, InstantCommand takes a single lambda, and that lambda is run when the command is **scheduled**, and then the command ends.  It's basically identical to a simple ordinary function, except that it works inside the Command ecosystem.
 
+Here we are passing the lambda
+
+```
+()-> this.fieldForwardRadians=fieldForwardRadians
+```
+There are two fieldForwardRadians variables at this level of the code, and Java assumes if you type fieldForwardRadians that you mean the one that was most recently defined.  That's the fieldForwardRadians that was passed in as a parameter.  Our PedroPathingSubsystem instance also has a member variable called fieldForwardRadians, but to get to it we need to prefix fieldForwardRadians with name of the object that contains it.  We don't have a variable that contains a reference to the PedroPathingSubsystem instance.  Instead, we have `this`: a special object in Java that always means "the object that the code running inside of right now."  In other words, when this code is run, it will be running inside an instance of our subsystem.  ``this`` will be a reference to that subsystem, so this.fieldForwardRadians means the member variable inside the instance of PedroPathingSubsystem.  Note these are of type `float`, so they will be copied by value because a `float` is native.
+
+Now add this documentation above the method:
+```
+    /** Create command to set the field-centric "forward" direction to a fixed value.
+     * @param fieldForwardRadians The new forward heading in radians.
+     * @return An {@link InstantCommand}
+     */
+```
+
+The previous command required us to pass in a direction, which is great at the start of the match when we want know which way we want to be forward.  But what if the driver simply wants to redefine which way is forward?  We need a version of this command that uses the current robot heading as the new "forward" direction.  Write:
+
+```
+    public Command cmdSetFieldForwardDirection() {
+```
+
+Notice this is exactly the same name we used previously, but this time there are no parameters being passed.  This is called a **method overload**, and Java will know which version we want by what parameters we pass.  If we pass a heading, it will know to use the version that takes a heading.  If we pass nothing, it will know to use this version.  We're returning a Command again, so let's create and return a new InstantCommand...
+
+```
+        return new InstantCommand( ()-> this.fieldForwardRadians=(float)follower.getHeading());
+```
+
+This time we are calling `follower.getHeading()` to get the current robot heading.  The `(float)` is called an *explicit downcast*.  A **cast** is a conversion from one data type to another, in this case from a double retuned by getHeading to a float, which is what is stored by this.fieldForwardRadians.  Both doubles and floats store the same "style" of number (like 0.2412), but floats have less precision.  It's *explicit* because we wrote it out.  Java will automatically convert lower precision numbers to higher precision numbers because no information is lost.  That's called an *implicit cast*, assuming you don't write it out.  But when you convert from a high precision number to a lower precision number, you are giving up data and Java requires you to explicitly perform the cast to make sure you realize you are losing data.
+
+Add the documentation:
+```
+    /** Create command to set the field-centric "forward" direction to the robots heading, taken at the time the command is scheduled
+     * @return An {@link InstantCommand}
+     */
+```
+
+We have one last command to write: the one that puts us into field centric drive. Write:
+
+    public Command cmdDriveFieldCentric(Supplier<Float> forward, Supplier<Float> strafe,
+                                        Supplier<Float> turn, boolean withBraking) {
+
+Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **templated functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
+
+So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can used the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the _current forward, strafe, and turn values_
