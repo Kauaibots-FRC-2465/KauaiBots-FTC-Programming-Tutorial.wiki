@@ -153,7 +153,7 @@ We're done with constructor, so you can move the cursor below the closing bracke
 
 ## Create a method to drive the robot
 
-PedroPathing requires us to call startTeleopDrive before we start sending manual drive commands.  This isn't well documented.  The only way to figure it out is to look at the [examples they give](https://[pedropathing.com/docs/pathing/examples/teleop](https://pedropathing.com/docs/pathing/examples/teleop) or by looking at the source code for follower, by intuiting from the fact that there is a method in follower called startTeleopDrive, or, best of all, asking the creators of the library on the Discord server how to do it.  Sometimes features in libraries aren't well documented, and you have to figure it out by yourself or seek help from others.
+PedroPathing requires us to call startTeleopDrive before we start sending manual drive commands.  This isn't well documented.  The only way to figure it out is to look at the [examples they give](https://pedropathing.com/docs/pathing/examples/teleop) or by looking at the source code for follower, by intuiting from the fact that there is a method in follower called startTeleopDrive, or, best of all, asking the creators of the library on the Discord server how to do it.  Sometimes features in libraries aren't well documented, and you have to figure it out by yourself or seek help from others.
 
 Because the only way to turn braking on and off for manual drive is to issue another startTeleopDrive command, we need to remember if we're in braking mode, too.
 
@@ -208,9 +208,10 @@ We're done writing the function, but let's document it for later to help us reme
     /**
      * applies forward/strafe/rotate power with a rotation offset to the robot's drive
      *
-     * @param forward          The power applied in the {@code forwardDirection} [Range: -1.0 to 1.0].
-     * @param strafe           The power applied 90° CCW from the {@code forwardDirection} [Range: -1.0 to 1.0].
-     * @param headingOffset    The rotational power (CCW is positive) [Range: -1.0 to 1.0].
+     * @param forward          The power applied in the direction of {@code headingOffset} [Range: -1.0 to 1.0].
+     * @param strafe           The power applied 90° CCW of {@code headingOffset} [Range: -1.0 to 1.0].
+     * @param turn             The power applied to rotate the robot CW/CCW [Range: -1.0 to 1.0].
+     * @param headingOffset    The direction, in radians, that defines "forward"
      * @param withBraking      Whether to enable ZeroPowerBehavior.BRAKE (true) or FLOAT (false).
      */
 ```
@@ -228,7 +229,7 @@ We now have enough low-level implementation to write some commands.  Let's start
 This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** inherited all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadias, which will tell us which direction forward is.  Now add
 
 ```
-        return new InstantCommand( ()->th this.fieldForwardRadians=fieldForwardRadians );
+        return new InstantCommand( ()->this.fieldForwardRadians=fieldForwardRadians );
 ```
 
 We are returning a new instance of InstantCommand.  InstantCommand is a **subclass** of Command because it **extends** command, just like our subsystem is a **subclass* of `subsystemBase`.  InstantCommand is special kind of class that lets us avoid having to make a full class for every command.  (We could extend Command, then @Override each of the methods in the Command with our code.  It's a lot of work.)  It does this by letting us pass in something called a **lambda**.  A lambda is a function that has no name and which can be passed back and forth just like it was a number or a string.
@@ -288,12 +289,12 @@ So, what we are saying is, this function takes a lambda which is supposed to ret
 
 ```
         return new RunCommand(
-                () -> this.subDriveRobot(forward.get(), strafe.get(), turn.get(), fieldForward, withBraking),
+                () -> this.subDriveRobot(forward.get(), strafe.get(), turn.get(), fieldForwardRadians, withBraking),
                 this // Require this subsystem to run this command
         );
 ```
 
-This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  ``InstantCommand`` can also take a list of subsystems as its **requirements**, and that's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
+This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  ``InstantCommand`` can also take a list of one or more subsystems as its **requirements**, and that's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
 
 Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functional interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the value returned by it.
 
