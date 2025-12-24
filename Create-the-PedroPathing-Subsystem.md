@@ -179,9 +179,6 @@ All of this belongs *inside* the subsystem.
 3. Name it:
 subsystems
 
-markdown
-Copy code
-
 ### What is a Package?
 A **package** is:
 * A folder on disk
@@ -229,9 +226,6 @@ Type:
 
 public class PedroPathingSubsystem extends SubsystemBase {
 
-markdown
-Copy code
-
 Your IDE should:
 * Automatically add a closing `}`
 * Indent everything correctly between `{` and `}`
@@ -254,9 +248,6 @@ We need to create one and keep it.
 Add this inside the class:
 
 private final Follower follower;
-
-markdown
-Copy code
 
 Notes:
 * `private` → only this class can access it
@@ -285,9 +276,6 @@ Copy code
 Inside the constructor, add:
 
 follower = Constants.createFollower(hardwareMap);
-
-markdown
-Copy code
 
 You will need to import `Constants`.
 
