@@ -284,4 +284,35 @@ We have one last command to write: the one that puts us into field centric drive
 
 Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **templated functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
 
-So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can used the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the _current forward, strafe, and turn values_
+So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can used the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the forward, strafe, and turn values that are _current for that loop_.  Write:
+
+```
+        return new RunCommand(
+                () -> this.subDriveRobot(forward.get(), strafe.get(), turn.get(), fieldForward, withBraking),
+                this // Require this subsystem to run this command
+        );
+```
+
+This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  ``InstantCommand`` can also take a list of subsystems as its **requirements**, and that's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
+
+Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functionl interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the value returned by it.
+
+Add the documentation:
+
+```
+    /** Create command to initiate field centric driving.
+     * @param forward     Supplier for the backward/forward driving power [-1.0, 1.0].
+     * @param strafe      Supplier for the right/left strafing power [-1.0, 1.0].
+     * @param turn        Supplier for the cw/ccw rotational power [-1.0, 1.0].
+     * @param withBraking If true, the robot will use active braking when inputs are neutral.
+     * @return An interruptable {@link RunCommand}
+     * * @see #setFieldForwardDriection(float)
+     * * @see #setFieldForwardDriection()
+     */
+```
+
+Congratulations, you've written the beginnings of your first subsystem!  Now let's go try using it.
+
+But first, check your code against mine:
+
+  
