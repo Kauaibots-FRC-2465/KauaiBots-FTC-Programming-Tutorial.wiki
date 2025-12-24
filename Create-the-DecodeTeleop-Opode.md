@@ -4,6 +4,13 @@ Now it's time to finally write an OpMode that lets us drive the robot around.  A
 * Create a new Java Class called `DecodeTeleop` in the org.firstinspires.ftc.teamcode package and add it to git.
 * Make it extend CommandOpMode (`extends CommandOpMode`)
 
+# Make DecodeTeleop be an opmode
+* Above the class declaration, add
+```
+@TeleOp(name = "FTC Decode Teleop", group = "20311")
+```
+@TeleOp is called an annotation.  It's a part of the FTC library, and it's how the code knows to add your class as an opmode.  You can use any name you want, and it will show up grouped together with other OpModes that have the same group namme (even though that doesn't show up.)
+
 # Create a variable for the PedroPathingSubsystem
 * Write:
 ```
