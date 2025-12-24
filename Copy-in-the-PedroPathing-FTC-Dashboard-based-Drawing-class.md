@@ -20,8 +20,6 @@ HINTS:
      import com.pedropathing.paths.PathChain;
      import com.pedropathing.util.PoseHistory;
 
-
-Compare your file
-
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/13-Add-PedroPathing-Drawing-Class/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Drawing.java)
 
  
