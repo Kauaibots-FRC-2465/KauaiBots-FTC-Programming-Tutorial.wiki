@@ -313,6 +313,6 @@ Add the documentation:
 
 Congratulations, you've written the beginnings of your first subsystem!  Now let's go try using it.
 
-But first, check your code against mine:
+But first, check your code [against mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/14-Create-the-PedroPathing-Subsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java).
 
   
