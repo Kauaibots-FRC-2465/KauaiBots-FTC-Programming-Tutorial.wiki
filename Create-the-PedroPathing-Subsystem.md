@@ -127,8 +127,7 @@ In the Command-Based model, different parts of the code have different jobs:
   * Combine behaviors
   * Never worry about how motors or sensors actually work
 
-A good subsystem **encapsulates** complexity. That means:
-> Someone using the subsystem should not need to know how it works internally.
+A good subsystem **encapsulates** complexity. That means someone using the subsystem's commands should not need to know how the subsystem works internally.
 
 
 ## Desired Robot Behaviors
