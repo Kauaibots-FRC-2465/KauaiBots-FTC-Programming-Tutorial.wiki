@@ -7,7 +7,7 @@ Now it's time to finally write an OpMode that lets us drive the robot around.  A
 # Make DecodeTeleop be an opmode
 * Above the class declaration, add
 ```
-@TeleOp(name = "FTC Decode Teleop", group = "20311")
+@TeleOp(name = "2025 Decode Teleop", group = "20311")
 ```
 @TeleOp is called an annotation.  It's a part of the FTC library, and it's how the code knows to add your class as an opmode.  You can use any name you want, and it will show up grouped together with other OpModes that have the same group namme (even though that doesn't show up.)
 
