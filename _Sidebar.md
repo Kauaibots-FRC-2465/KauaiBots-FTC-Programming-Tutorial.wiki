@@ -39,5 +39,5 @@ Follow ALL of these steps, in order, for the tutorial:
 
 # Write a Teleop Opmode
 1. [Create the DecodeTeleop Opode](Create-the-DecodeTeleop-Opode)
-1. [Add a feature: Recorient the robot when you press triangle](Add-a-feature---Recorient-the-robot-when-you-press-triangle)
-1. [Add a feature: Driver-centric drive](Add-a-feature---Driver-centric-drive)
+1. [Add a feature - Recorient the robot when you press triangle](Add-a-feature---Recorient-the-robot-when-you-press-triangle)
+1. [Add a feature - Driver-centric drive](Add-a-feature---Driver-centric-drive)
