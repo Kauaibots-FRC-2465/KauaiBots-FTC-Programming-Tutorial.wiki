@@ -2,7 +2,7 @@ We are _finally_ ready to start writing actual code.  (Whew!)
 
 # Design the subsystem
 
-The job of a subsystem is to completely **encapsulate** software/hardware interface.
+The job of a subsystem is to completely **encapsulate** the software/hardware interface.
 * **Subsystems**
   * Own the hardware
   * Hide hardware and library details
@@ -41,7 +41,7 @@ To achieve this, our drive subsystem must be able to:
   * Watch https://www.youtube.com/watch?v=j49mg31jTWE
   * When we `import` a class, we are importing it from its **namespace**.  That's the `com.arcrobotics.<whateverer>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whateverer>;` line.
   * You can import everything from a namespace with _namespace_.*, or just a single thing by naming it.
-  * Importing a class or namespace makes it available in your own namespace.
+  * Importing a class or namespace lets you use a class name without writing its full package path.
   * The `package` statement at the top of each file identifies the namespace to which it belongs.  Our subsystems will belong to the  `org.firstinspires.ftc.teamcode.subsystems` namespace, and that's why we just created the `subsystems` namespace.
 
 ## Create the class and the file that holds it
@@ -69,7 +69,7 @@ private final Follower follower;
 ```
 Notice Follower was automatically imported for us by the IDE.  (How nice!)  This doesn't always happen, and sometimes you have to add the import yourself.
 ## Create a **constructor** for PedroPathingSubsystem
-Remember, classes act like blueprints for the construction of objects.  (Unless the `static` keyword is involved, if you recall from earlier.)  Each object created from a class has its own memory, own variables, own "life".  A **constructor** is a special function that runs when an object is created to set it up.  **Warning: you should not rely on other objects being ready to use in a constructor unless those objects were passed to you via the constructor itself.  (Don't use public classes.)  They might not yet exist!**  Java knows what a constructor is because constructors are required to have the same name as they class they are for.
+Remember, classes act like blueprints for the construction of objects.  (Unless the `static` keyword is involved, if you recall from earlier.)  Each object created from a class has its own memory, own variables, own "life".  A **constructor** is a special function that runs when an object is created to set it up.  **Warning: you should not rely on other objects being ready to use in a constructor unless those objects were passed to you via the constructor itself, such as globals/singletons/statics.  They might not yet exist!**  Java knows what a constructor is because constructors are required to have the same name as they class they are for.
 
 Our constructor will need access to the HardwareMap for the robot.  (That's what gives our program access to the motors and sensors on our robot that we set up in the Robot Configuration)
 
@@ -88,13 +88,13 @@ Write:
 ```
 You'll have to import Constants this time.  This creates a PedroPathing follower object -- the object that actually drives the robot around -- and stores a **reference** to it in follower so we can use it later.  Notice I said it saves a reference to the object, and not the object.  When you assign a variable to an object like this in Java, you are not making a copy of the object --- instead you are simply remembering how to get to the object.  So, if you wrote Follower alsoTheFollower = follower, both follower and alsoTheFollower would both refer to the _same_ Follower object.
 
-There are also other **types** of variables, called **native** **types**, that are _not classes_.  These native types are all lower case (float is native, Float is a class), and they are _not referred to by reference_.  When these are assigned, they are _copied_.  The difference is that if you hold multiple references to a class, and something inside the class changes, all the references see that change.  But if you have multiple **native** variables, and they are all set equal, changing one does not change the others.  
+There are also other **types** of variables, called **primitive** **types**, that are _not classes_.  These primitive types are all lower case (float is primitive, Float is a class), and they are _not referred to by reference_.  When these are assigned, they are _copied_.  The difference is that if you hold multiple references to a class, and something inside the class changes, all the references see that change.  But if you have multiple **primitive** variables, and they are all set equal, changing one does not change the others.  
 
-This is **_important_**, and you should try to remember it.  If a type name is all lower case, is a single word, and looks like it's something "simple", like int, float, double, it's probably **native** and it will be **copied by value**.  But if the name is long or unusual, or starts with a capital letter like racehorse, Follower, Float, Integer, or Double, it's a class, and will be **copied by reference**.
+This is **_important_**, and you should try to remember it.  If a type name is all lower case, is a single word, and looks like it's something "simple", like int, float, double, it's probably **primitive** and it will be a **copy of the value**.  But if the name is long or unusual, or starts with a capital letter like racehorse, Follower, Float, Integer, or Double, it's a class, and will be **copy of the reference**.
 
 ## Create the periodic method
 
-Every loop through the code, the periodic() method of every subsystem is called one time.  This is our chance to do anything we need to do to maintain the correct operation of our subsystem.  In other robot code you may have written, you might have had a loop where you looked at the joystick and moved the robot according to what was there.  This is similar, except the loop is handled for us automatically.
+Every robot loop. the command scheduler will call the periodic() method of every subsystem.  This is our chance to do anything we need to do to maintain the correct operation of our subsystem.  In other robot code you may have written, you might have had a loop where you looked at the joystick and moved the robot according to what was there.  This is similar, except the loop is handled for us automatically.
 
 Add the lines
 
@@ -118,7 +118,7 @@ Write:
             Drawing.drawDebug(follower);
             Drawing.sendPacket();
         } catch (Exception e) {
-            Log.e("20311", "Attempting to draw the robot position in FTC Dashboard failed." + e);
+            Log.e("20311", "Attempting to draw the robot position in FTC Dashboard failed.", e);
         }
 ```
 
@@ -247,7 +247,7 @@ Here we are passing the lambda
 ```
 ()-> this.fieldForwardRadians=fieldForwardRadians
 ```
-There are two fieldForwardRadians variables at this level of the code, and Java assumes if you type fieldForwardRadians that you mean the one that was most recently defined.  That's the fieldForwardRadians that was passed in as a parameter.  Our PedroPathingSubsystem instance also has a member variable called fieldForwardRadians, but to get to it we need to prefix fieldForwardRadians with name of the object that contains it.  We don't have a variable that contains a reference to the PedroPathingSubsystem instance.  Instead, we have `this`: a special object in Java that always means "the object that the code running inside of right now."  In other words, when this code is run, it will be running inside an instance of our subsystem.  ``this`` will be a reference to that subsystem, so this.fieldForwardRadians means the member variable inside the instance of PedroPathingSubsystem.  Note these are of type `float`, so they will be copied by value because a `float` is native.
+There are two fieldForwardRadians variables at this level of the code, and Java assumes if you type fieldForwardRadians that you mean the one that was most recently defined.  That's the fieldForwardRadians that was passed in as a parameter.  Our PedroPathingSubsystem instance also has a member variable called fieldForwardRadians, but to get to it we need to prefix fieldForwardRadians with name of the object that contains it.  We don't have a variable that contains a reference to the PedroPathingSubsystem instance.  Instead, we have `this`: a special object in Java that always means "the object that the code running inside of right now."  In other words, when this code is run, it will be running inside an instance of our subsystem.  ``this`` will be a reference to that subsystem, so this.fieldForwardRadians means the member variable inside the instance of PedroPathingSubsystem.  Note these are of type `float`, so they will be copied by value because a `float` is primitive.
 
 Now add this documentation above the method:
 ```
