@@ -53,6 +53,6 @@ All the imperative programming has been hidden away in the subsystem, and it's n
 
 Commands are able to repeatedly reuse the subsystem, and the OpMode can repeatedly make use of commands.
 
-[Compare your code to mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/14-Create-the-PedroPathing-Subsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java) to be sure it's right, then deploy it and try to drive!  Keep your finger ready to hit stop in case something goes wrong...  
+[Compare your code to mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/15-Create-the-decodeTeleop-Opode/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java) to be sure it's right, then deploy it and try to drive!  Keep your finger ready to hit stop in case something goes wrong...  
 
 Don't forget to press `Select + A` on the control pad to register your controller.
