@@ -203,11 +203,7 @@ https://www.youtube.com/watch?v=j49mg31jTWE
 1. Right-click  
 `TeamCode/java/org.firstinspires.ftc.teamcode/subsystems`
 2. Select **New → Java Class**
-3. Name it:
-PedroPathingSubsystem
-
-vbnet
-Copy code
+3. Name it: `PedroPathingSubsystem`
 4. Add it to Git
 
 > From now on, when you see:  
