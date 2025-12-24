@@ -160,7 +160,7 @@ To do this well, the subsystem must:
   * Commands should not worry about this
 * Automatically draw debug information in FTC Dashboard
 * Support “forward” and “sideways” motion with:
-  * Field-centric or player-centric offsets
+  * Field-centric or player-centric heading offsets
 * Optionally enable or disable braking
 
 All of this belongs *inside* the subsystem.
