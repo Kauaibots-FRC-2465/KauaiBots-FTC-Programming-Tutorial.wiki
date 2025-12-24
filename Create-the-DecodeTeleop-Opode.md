@@ -35,7 +35,7 @@ A command is a class, and when you call one of the command methods we wrote, you
 ```
         pps.cmdSetFieldForwardDirection(0).schedule();
 ```
-pps.cmdSetFieldForwardDirection(0) creates the command, and `.schedule()` schedules the command with the Command Scheduler.  During scheduling, the Command Scheduler runs the command's `.initialize()` immediately, which in turn calls the lambda we supplied to `InstantCommand` in the subsystem.
+pps.cmdSetFieldForwardDirection(0) creates the command, and `.schedule()` schedules the command with the Command Scheduler.  During scheduling, the Command Scheduler runs the command's `.initialize()` immediately, which in turn calls the lambda we supplied to `InstantCommand` in the subsystem.  It's a little different in FRC --- there it wouldn't run until the next robot loop.  In FRC, you might need to add an additional public method in the subsystem that _isn't_ command based if it's really necessary for it to run immediately and not 20ms later.  Of course, for a command like this, 20ms is nothing.  We could easily set feed forward just a little later than right now.
 
 # Set the default command for the PedroPathingSubsystem
 Each subsystem can have a **default command**.  This is a command that is automatically run on the subsystem when no other command is being run.  In our case, in TeleOp mode, if we're not auto-parking, and we're not aiming, and we're not following a path, we want to have field-oriented drive.  So we'll set it as the default.
