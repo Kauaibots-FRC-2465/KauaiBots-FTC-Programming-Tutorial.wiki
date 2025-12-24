@@ -184,7 +184,7 @@ Now write a statement to call startTeleopDrive when necessary.  It's necessary w
 
 **if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** mean _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withraking).
 
-If we sent startTeleopDrive, then we're now in teleop mode and either braking or not as we're supposed to.  If we didn't need to send it, then we must have already been in teleop mode and we were in the right braking mode already.  Either way, it's safe to our variables now.  Write:
+If we sent startTeleopDrive, then we're now in teleop mode and either braking or not braking as we're supposed to be.  If we didn't need to send starTeleopDrive, then we must have already been in teleop mode and we were also already in the right braking mode.  Either way, it's safe to set our memory variables now.  Write:
 
 ``` 
         teleopBraking = withBraking;
@@ -198,7 +198,7 @@ Finally, we can send the powers that were passed to us from outside the method:
         follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
 ```
 
-We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor just above the function and write...
+We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor to just above the function declaration and write...
 
 ```
     /**
