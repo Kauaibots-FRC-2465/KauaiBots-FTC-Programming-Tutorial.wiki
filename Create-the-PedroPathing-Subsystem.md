@@ -15,7 +15,7 @@ The job of the **commands** is to expose the behavior we want the subsystem to e
   * Never worry about how motors or sensors actually work
 
 Let's make a list of desired behaviors.
-* Drive the robot using "robot centric", "field oriented" and "player centric" controls
+* Drive the robot using "robot-centric", "field-oriented" and "player-centric" controls
 * Make the robot auto-aim at the target on command
 * Redefine which way is "forward" for field-centric control on command
 * Automatically park on command
@@ -39,7 +39,7 @@ To achieve this, our drive subsystem must be able to:
   * All package names should be all-lower-case.
   * A package is a directory folder, but it's also a "namespace": a sort of virtual "Java Folder" for **identifiers** (the name of a variable, class, etc.).  This keeps identical identifier names in different classes from interfering with each other.  That way you can have an "add" method in two different libraries, and they don't interfere with each other.
   * Watch https://www.youtube.com/watch?v=j49mg31jTWE
-  * When we `import` a class, we are importing it from its **namespace**.  That's the `com.arcrobotics.<whateverer>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whateverer>;` line.
+  * When we `import` a class, we are importing it from its **namespace**.  That's the `com.arcrobotics.<whatever>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whatever>;` line.
   * You can import everything from a namespace with _namespace_.*, or just a single thing by naming it.
   * Importing a class or namespace lets you use a class name without writing its full package path.
   * The `package` statement at the top of each file identifies the namespace to which it belongs.  Our subsystems will belong to the  `org.firstinspires.ftc.teamcode.subsystems` namespace, and that's why we just created the `subsystems` namespace.
@@ -63,13 +63,13 @@ public class PedroPathingSubsystem extends SubsystemBase {
 When you type { the IDE should automatically insert a } after it.  When you press enter, it should be moved to the next line.  Everything between the { and } will belong to this class.
 
 ## Make a variable to hold the PedroPathing `follower`
-The `follower` object in PedroPathing is responsible for actually sending electrical signals to the robot.  It's our job to get the follower, and store it for later use.  Create a new variable to hold the `follower`.  On the next line after the one we just edited, type:
+The `follower` object computes drive commands (motor powers / motion commands) and sends them through your drive implementation.  It's our job to get the follower, and store it for later use.  Create a new variable to hold the `follower`.  On the next line after the one we just edited, type:
 ```
 private final Follower follower;
 ```
 Notice Follower was automatically imported for us by the IDE.  (How nice!)  This doesn't always happen, and sometimes you have to add the import yourself.
 ## Create a **constructor** for PedroPathingSubsystem
-Remember, classes act like blueprints for the construction of objects.  (Unless the `static` keyword is involved, if you recall from earlier.)  Each object created from a class has its own memory, own variables, own "life".  A **constructor** is a special function that runs when an object is created to set it up.  **Warning: you should not rely on other objects being ready to use in a constructor unless those objects were passed to you via the constructor itself, such as globals/singletons/statics.  They might not yet exist!**  Java knows what a constructor is because constructors are required to have the same name as they class they are for.
+Remember, classes act like blueprints for the construction of objects.  (Unless the `static` keyword is involved, if you recall from earlier.)  Each object created from a class has its own memory, own variables, own "life".  A **constructor** is a special function that runs when an object is created to set it up.  **Warning: you should not rely on other objects being ready to use in a constructor unless those objects were passed to you via the constructor itself.  (Don't access globals/singletons/statics.  They might not yet exist!)**  Java knows what a constructor is because constructors are required to have the same name as the class they are for.
 
 Our constructor will need access to the HardwareMap for the robot.  (That's what gives our program access to the motors and sensors on our robot that we set up in the Robot Configuration)
 
@@ -78,7 +78,7 @@ Write:
    public PedroPathingSubsystem(final HardwareMap hardwareMap) {
 ```
 
-When you type { the IDE should automaticaly insert a } after it.  When you press enter, it should be moved to the next line.  Everything between the { and } will belong to this method.
+When you type { the IDE should automatically insert a } after it.  When you press enter, it should be moved to the next line.  Everything between the { and } will belong to this method.
 
 The `public` keyword means we can use this class outside of this file.  `final` means that after hardwareMap is set here, it can't be changed later.  HardwareMap refers to the class.  hardwareMap is the name of the variable that will hold the HardwareMap object.  They don't have to be similarly named, but it's common practice since HardwareMap is what "the thing" _is_, and hardwareMap is "the actual thing".
 
@@ -94,7 +94,7 @@ This is **_important_**, and you should try to remember it.  If a type name is a
 
 ## Create the periodic method
 
-Every robot loop. the command scheduler will call the periodic() method of every subsystem.  This is our chance to do anything we need to do to maintain the correct operation of our subsystem.  In other robot code you may have written, you might have had a loop where you looked at the joystick and moved the robot according to what was there.  This is similar, except the loop is handled for us automatically.
+Every robot loop, the command scheduler will call the periodic() method of every subsystem.  This is our chance to do anything we need to do to maintain the correct operation of our subsystem.  In other robot code you may have written, you might have had a loop where you looked at the joystick and moved the robot according to what was there.  This is similar, except the loop is handled for us automatically.
 
 Add the lines
 
@@ -149,7 +149,7 @@ The `Drawing` class comes from the PedroPathing library.
 
 This allows us to see what has failed, without crashing the program if the dashboard code has a problem.
 
-We're done with constructor, so you can move the cursor below the closing bracket for `periodic()`.
+We're done with constructor, so you can move the cursor below the closing brace for `periodic()`.
 
 ## Create a method to drive the robot
 
@@ -168,7 +168,7 @@ Add
     private boolean teleopActive = false, teleopBraking = true; // Did we already send startTeleopDrive? Are we in braking mode?
 ```
 
-Everything after the `//` is ignored by the compiler.  These are called **comments**.  A comment can also look like `/* comments go here */'.  These are called multi-line comments because they don't have to end on the same line.
+Everything after the `//` is ignored by the compiler.  These are called **comments**.  A comment can also look like `/* comments go here */`.  These are called multi-line comments because they don't have to end on the same line.
 
 We don't want anyone outside our subsystem to be able to modify these variables, so they are marked private.  Normally in Java we would use a Double for numbers that aren't integers, like 3.13159..., but PedroPathing wants a float, which holds the same kind of number except it isn't as precise as a double.  It's unusual, but it's what PedroPathing wants.  A boolean can be true or false, and that's it.
 
@@ -202,11 +202,13 @@ Finally, we can send the powers that were passed to us from outside the method:
         follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
 ```
 
+The false means to use the field-centric headingOffset when computing drive powers.
+
 We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor to just above the function declaration and write...
 
 ```
     /**
-     * applies forward/strafe/rotate power with a rotation offset to the robot's drive
+     * applies forward/strafe/rotate power with a heading offset to the robot's drive
      *
      * @param forward          The power applied in the direction of {@code headingOffset} [Range: -1.0 to 1.0].
      * @param strafe           The power applied 90° CCW of {@code headingOffset} [Range: -1.0 to 1.0].
@@ -226,7 +228,7 @@ We now have enough low-level implementation to write some commands.  Let's start
     public Command cmdSetFieldForwardDirection(float fieldForwardRadians) {
 ```
 
-This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** inherited all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadias, which will tell us which direction forward is.  Now add
+This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** inherited all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadians, which will tell us which direction forward is.  Now add
 
 ```
         return new InstantCommand( ()->this.fieldForwardRadians=fieldForwardRadians );
@@ -278,12 +280,12 @@ Add the documentation:
      */
 ```
 
-We have one last command to write: the one that puts us into field centric drive. Write:
+We have one last command to write: the one that puts us into field-oriented drive. Write:
 
-    public Command cmdDriveFieldCentric(Supplier<Float> forward, Supplier<Float> strafe,
+    public Command cmdDriveFieldOriented(Supplier<Float> forward, Supplier<Float> strafe,
                                         Supplier<Float> turn, boolean withBraking) {
 
-Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **templated functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
+Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **generic functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
 
 So, what we are saying is, this function takes a lambda which is supposed to return a Float when we call it.  This is different from just passing a float, because we can used the `Supplier` repeatedly and get a *different result each time*.  In this case, we are going to use the suppliers each loop to get the forward, strafe, and turn values that are _current for that loop_.  Write:
 
@@ -301,7 +303,7 @@ Notice that instead of passing forward, strafe, or turn directly, we have to cal
 Add the documentation:
 
 ```
-    /** Create command to initiate field centric driving.
+    /** Create command to initiate field-oriented driving.
      * @param forward     Supplier for the backward/forward driving power [-1.0, 1.0].
      * @param strafe      Supplier for the right/left strafing power [-1.0, 1.0].
      * @param turn        Supplier for the cw/ccw rotational power [-1.0, 1.0].
