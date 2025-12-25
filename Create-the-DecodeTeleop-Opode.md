@@ -18,7 +18,7 @@ private PedroPathingSubsystem pps;
 ```
 
 # Override initialize
-Every CommandOpMode you write must override `initialize()`.  Remember, the `@Override` annotation means you are replacing a method in the superclass with your own.  In this case, the override is required because the method is **abstract** in the superclass.  The method is called when you **INIT** the OpMode.   Write:
+Every CommandOpMode you write must override `initialize()`.  Remember, the `@Override` annotation means you are replacing a method in the superclass with your own.  In this case, the override is required because the method is **abstract** in the superclass.  The method is called when you press **INIT** on the DriverHub.   Write:
 ```
     @Override
     public void initialize() {
@@ -30,27 +30,40 @@ The hardwareMap is automatically supplied to us by CommandOpMode.  We just need 
         pps = new PedroPathingSubsystem(hardwareMap);
 ```
 
-# Set the field-oriented direction by creating and immediately scheduling a command to do so. 
-A command is a class, and when you call one of the command methods we wrote, you are getting a Command object back.  Normally you would save an object for reuse later, but in this case we don't need to reuse the command, so we can just use it right away, and then forget about it.
+`gamepad1.left_stick_y` is not a very descriptive name.  It's also long.  Let's create Suppliers with better names.  We'll use them a few times.
+# Create some `Supplier<Float>`s for the forward, strafe, and turn powers
+On the game pad, positive is down and on the right.  This is opposite our convention.
+* Write:
+```
+        Supplier<Float> fwdSupplier = () -> -gamepad1.left_stick_y;
+        Supplier<Float> strafeSupplier = () -> -gamepad1.left_stick_x;
+        Supplier<Float> turnSupplier = () -> -gamepad1.right_stick_x;
+```
+Remember, these are nameless function, or **lambdas**.  It may look like they have names, like `fwdSupplier`, but fwdSupplier us is the name of the variable that holds the lambda, not the name of the lambda.  You could write strafeSupplier = fwdSupplier if you wanted to, and they would now both hold references to the same nameless function.  It wouldn't be very useful, but you could do it.  We can pass the references to these nameless functions around like they were any other data.
+
+# Create an instance of cmdGoFieldOriented
+Often, we want to be able to reuse commands in different places.  Let's create an instance of cmdGoFieldOriented and save it for later use.
+* Write:
+```
+        Command goFieldOriented = pps.cmdGoFieldOriented(fwdSupplier, strafeSupplier, turnSupplier, true);
+```
+pps.cmdGoFieldOriented creates a new field-oriented drive command, and we pass our three `Float Suppliers` forward, strafe, and turn, as well as true/false to determine whether to apply the brake when we aren't moving.  The three Suppliers will be called by the command every loop to retrieve the named values.
+
+# Set the field-oriented direction by creating and immediately scheduling it so it runs. 
+A command is a class, and when you call one of the command methods we wrote, you are getting a Command object back.  Normally you would save an object for reuse later, but in this case we won't have any need to reuse the command, so we can just use it right away, and then forget about it.
+* Write:
 ```
         pps.cmdSetFieldForwardDirection(0).schedule();
 ```
 `pps.cmdSetFieldForwardDirection(0)` creates the command, and `.schedule()` schedules the command with the Command Scheduler.  During scheduling, the Command Scheduler runs the command's `.initialize()` immediately, which in turn calls the lambda we supplied to `InstantCommand` in the subsystem.  It's a little different in FRC --- there it wouldn't run until the next robot loop.  In FRC, you might need to add an additional public method in the subsystem that _isn't_ command based if it's really necessary for it to run immediately and not 20ms later.  Of course, for a command like this, 20ms is nothing.  We could easily set field forward just a little later than right now.
 
+
 # Set the default command for the PedroPathingSubsystem
 Each subsystem can have a **default command**.  This is a command that is automatically run on the subsystem when no other command is being run.  In our case, in TeleOp mode, if we're not auto-parking, and we're not aiming, and we're not following a path, we want to have field-oriented drive.  So we'll set it as the default.
 
 ```
-        pps.setDefaultCommand(
-                pps.cmdGoFieldOriented(
-                        () -> -gamepad1.left_stick_y,
-                        () -> -gamepad1.left_stick_x,
-                        () -> -gamepad1.right_stick_x,
-                        true
-                )
-        );
+        pps.setDefaultCommand(goFieldOriented);
 ```
-pps is our PedroPathingSubsystem object, and setDefaultCommand sets the default command.  pps.cmdGoFieldOriented creates a new field-oriented drive command, and we have to pass in a lambda for forward, strafe, and turn, as well as say whether we should be in brake mode.  The three lambdas will be called by the command every loop to retrieve the current gamepad1 stick positions.
 
 We've finished a simple OpMode.  Quick, right?
 
