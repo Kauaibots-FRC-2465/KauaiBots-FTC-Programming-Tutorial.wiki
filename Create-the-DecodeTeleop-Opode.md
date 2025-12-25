@@ -39,7 +39,7 @@ On the game pad, positive is down and on the right.  This is opposite our conven
         Supplier<Float> strafeSupplier = () -> -gamepad1.left_stick_x;
         Supplier<Float> turnSupplier = () -> -gamepad1.right_stick_x;
 ```
-Remember, these are nameless function, or **lambdas**.  It may look like they have names, like `fwdSupplier`, but fwdSupplier us is the name of the variable that holds the lambda, not the name of the lambda.  You could write strafeSupplier = fwdSupplier if you wanted to, and they would now both hold references to the same nameless function.  It wouldn't be very useful, but you could do it.  We can pass the references to these nameless functions around like they were any other data.
+Remember, these are nameless function, or **lambdas**.  It may look like they have names, like `fwdSupplier`, but fwdSupplier is the name of the variable that holds the lambda, not the name of the lambda.  You could write strafeSupplier = fwdSupplier if you wanted to, and they would now both hold references to the same nameless function.  It wouldn't be very useful, but you could do it.  We can pass the references to these nameless functions around like they were any other data.
 
 # Create an instance of cmdGoFieldOriented
 Often, we want to be able to reuse commands in different places.  Let's create an instance of cmdGoFieldOriented and save it for later use.
