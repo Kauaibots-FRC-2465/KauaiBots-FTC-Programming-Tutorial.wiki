@@ -1,4 +1,4 @@
-We need to make changes to both the subsystem and OpMode to introduce this new feature.  We'll start with a changes to the subsystem.
+We need to make changes to both the subsystem and OpMode to introduce this new feature.  We'll start with changes to the subsystem.
 
 # Modify PedroPathingSubsystem.java
 
@@ -6,7 +6,7 @@ We need to make changes to both the subsystem and OpMode to introduce this new f
 Our goal is to have "forward" be directly away from the driver at all times, no matter where the robot is. To do that, we need to know where the driver is standing so we can compare it to where the robot currently is.  We'll give it a default value of (0, 0).
 * Just below `private boolean teleopActive = false, teleopBraking = true;` write:
 ```
-    private Pose driverPose = new Pose (0, 0);
+    private Pose driverPose = new Pose(0, 0);
 ```
 
 ## Add a new constructor that can set the initial Pose of the robot.
@@ -58,7 +58,7 @@ Finally, we are at the core of our feature.  Below the prior command, add:
         );
     }
 ```
-Note this command is also very similar to our previous driving command, except we are calculating which direction is forward using `atan2`.  `atan2` is a version of arctan that takes two values instead of one, and it allows the computer to figure out by itself which quadrant the point is in so it can return values over the entire circle.  The first paramter is **y**, and the second parameter is **x**, which is backwars from what you were probably expecting.  If we were to use `atan` instead, we'd have to figure out what quadrant we were in ourselves.  Finally, we pass `driverForward` into `subDriveRobot` instead of `fieldForwardRadians`.
+Note this command is also very similar to our previous driving command, except we are calculating which direction is forward using `atan2`.  `atan2` is a version of arctan that takes two values instead of one, and it allows the computer to figure out by itself which quadrant the point is in so it can return values over the entire circle.  The first parameter is **y**, and the second parameter is **x**, which is backwards from what you were probably expecting.  If we were to use `atan` instead, we'd have to figure out what quadrant we were in ourselves.  Finally, we pass `driverForward` into `subDriveRobot` instead of `fieldForwardRadians`.
 
 # Modify DecodeTeleop.Java to use cmdGoDriverCentric
 ## Add a new `GamepadButton` for the driver centric mode
@@ -69,13 +69,13 @@ Note this command is also very similar to our previous driving command, except w
 We can create multiple variables of the same type on the same line, if we want to.
 
 ## Set the robot pose
-We're going to assume that we are playing _red_ and that the robot is staring out just in front of us, pointing away from us.  We're making that choice so that when you test the code, you can just put the robot in front of you, facing away, and it will work.  Of course, for the competition that won't work, but for now, it's fine.
+We're going to assume that we are playing _red_ and that the robot is starting out just in front of us, pointing away from us.  We're making that choice so that when you test the code, you can just put the robot in front of you, facing away, and it will work.  Of course, for the competition that won't work, but for now, it's fine.
 
 * Replace the old `pps = new PedroPathingSubsystem(hardwareMap);` with:
 ```
         pps = new PedroPathingSubsystem(hardwareMap, new Pose(0+17.2/2, 24, 0));
 ```
-The 17.2 represents the length of the robot.  The center of the robot is where the Pose is located.  We want it on the edge of the field in the x direction, and sitting on top of the first tile junction in the y direciton.
+The 17.2 represents the length of the robot.  The center of the robot is where the Pose is located.  We want it on the edge of the field in the x direction, and sitting on top of the first tile junction in the y direction.
 
 ## Bind the new button
 * Just below the `reorientButton =` line, write:
@@ -91,14 +91,6 @@ Here we are simply creating a GamepadButton for the driver's **B** button and gi
 ```
 which mirrors the goFieldOriented command.
 
-## Modify reorient so we can get back to field oriented drive.
-Once we switch to driver-centric mode, the field-oriented command will be canceled.  If we want to get back to it, we'll have to have a button for it.  We'll modify the reorient button so that it takes us back to field-oriented mode at the same time it reorients.
-* Right after `Command reorient = pps.cmdSetFieldForwardDirection()`, delete the `;` and on the next line write:
-```
-                .andThen(pps.cmdGoFieldOriented(fwdSupplier, strafeSupplier, turnSupplier, true));
-```
-This shows the real power of command based programming.  Commands can be run in parallel, run one after the other, etc.  Switching back to field-oriented driving is as simple as issuing a second command right after setting the field forward direction.
-
 ## Create commands to set the driver position to the red and blue driving positions
 * Just below that, write:
 ```
@@ -113,6 +105,17 @@ All we're doing is creating two commands to set the driver pose, one for the red
         driverPlaysRed.schedule();
 ```
 Now we're standing in the red driving position.
+
+## Modify the reorientButton binding so we can get back to field-oriented drive.
+Once we switch to driver-centric mode, the field-oriented command will be canceled.  If we want to get back to it, we'll have to have a button for it.  We'll modify the reorient button so that it takes us back to field-oriented mode at the same time it reorients.
+* Right after `reorientButton.whenPressed(reorient)` and before the `;` write:
+```
+.whenPressed(goFieldOriented)
+```
+This causes both commands to fire, not just one.
+
+## A note on .andThen for those of you who know about that
+It turns out we can chain commands together.  You might be tempted to write... `Command reorient = pps.cmdSetFieldForwardDirection().andThen(pps.cmdGoFieldOriented(...));` but this won't work.  The reason it won't work is that `cmdGoFieldOriented` never ends unless it is interrupted.  And because reorient contains `cmdGoFieldOriented`, that means reorient would never end.  And commands cannot interrupt themselves, so reorient couldn't run again because it would already be running.  Adding `.whenPressed(goFieldOriented)` causes both commands to be scheduled separately when the button is pressed: `reorient` is instant, and runs again, and `goFieldOriented` only runs if it wasn't already running.
 
 ## Bind goDriverCentric to driverCentricButton
 After `reorientButton.whenPressed(reorient);`, write:
