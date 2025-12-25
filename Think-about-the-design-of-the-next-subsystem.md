@@ -47,7 +47,7 @@ The worst-case misuse would involve injecting a ball into a flywheel that isn’
 
 But this isn't the only question you should ask:
 
-# Is there any real utility in separating these actuators?
+# Is there any utility in separating actuators into different subsystems?
 
 Driving the robot is obviously unrelated to ball handling. But is running the flywheel independently from intake and transfer useful?
 
