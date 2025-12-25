@@ -1,4 +1,4 @@
-Now it's time to finally write an OpMode that lets us drive the robot around.  All the hard work is behind us... and the code we now write will be clear and easy to understand than more traditional robot programs.  All the complexity has been hidden away.  Let's use our new commands.
+Now it's time to finally write an OpMode that lets us drive the robot around.  All the hard work is behind us... and the code we now write will be clearer than more traditional robot programs.  All the complexity has been hidden away.  Let's use our new commands.
 
 # Create the class DecodeTeleop
 * Create a new Java Class called `DecodeTeleop` in the org.firstinspires.ftc.teamcode package and add it to git.
@@ -7,14 +7,14 @@ Now it's time to finally write an OpMode that lets us drive the robot around.  A
 # Make DecodeTeleop be an opmode
 * Above the class declaration, add
 ```
-@TeleOp(name = "2025 Decode Teleop", group = "20311")
+@TeleOp(name = "2025 Decode TeleOp", group = "20311")
 ```
-@TeleOp is called an annotation.  It's a part of the FTC library, and it's how the code knows to add your class as an opmode.  You can use any name you want, and it will show up grouped together with other OpModes that have the same group namme (even though that doesn't show up.)
+@TeleOp is called an annotation.  It's a part of the FTC library, and it's how the code knows to add your class as an opmode.  You can use any name you want, and it will show up grouped together with other OpModes that have the same group name.  In the current version of Driver Station, the group names aren't visible.
 
 # Create a variable for the PedroPathingSubsystem
 * Write:
 ```
-PedroPathingSubsystem pps;
+private PedroPathingSubsystem pps;
 ```
 
 # Override initialize
@@ -42,7 +42,7 @@ Each subsystem can have a **default command**.  This is a command that is automa
 
 ```
         pps.setDefaultCommand(
-                pps.cmdDriveFieldOriented(
+                pps.cmdGoFieldOriented(
                         () -> -gamepad1.left_stick_y,
                         () -> -gamepad1.left_stick_x,
                         () -> -gamepad1.right_stick_x,
@@ -50,7 +50,7 @@ Each subsystem can have a **default command**.  This is a command that is automa
                 )
         );
 ```
-pps is our PedroPathingSubsystem object, and setDefaultCommand sets the default command.  pps.cmdDriveFieldOriented creates a new field-oriented drive command, and we have to pass in a lambda for forward, strafe, and turn, as well as say whether we should be in brake mode.  The three lambdas will be called by the command every loop to retrieve the current gamepad1 stick positions.
+pps is our PedroPathingSubsystem object, and setDefaultCommand sets the default command.  pps.cmdGoFieldOriented creates a new field-oriented drive command, and we have to pass in a lambda for forward, strafe, and turn, as well as say whether we should be in brake mode.  The three lambdas will be called by the command every loop to retrieve the current gamepad1 stick positions.
 
 We've finished a simple OpMode.  Quick, right?
 
@@ -60,6 +60,6 @@ All the imperative programming has been hidden away in the subsystem, and it's n
 
 Commands are able to repeatedly reuse the subsystem, and the OpMode can repeatedly make use of commands.
 
-[Compare your code to mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/15-Create-the-decodeTeleop-Opode/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java) to be sure it's right, then deploy it and try to drive!  Keep your finger ready to hit stop in case something goes wrong...  
+[Compare your code to mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/15-Create-the-decodeTeleop/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java) to be sure it's right, then deploy it and try to drive!  Keep your finger ready to hit stop in case something goes wrong...  
 
 Don't forget to press `Select + A` on the control pad to register your controller.
