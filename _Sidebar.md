@@ -41,3 +41,6 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create the DecodeTeleop Opode](Create-the-DecodeTeleop-Opode)
 1. [Add a feature ~ Reorient the robot when you press triangle](Add-a-feature-~-Reorient-the-robot-when-you-press-triangle)
 1. [Add a feature ~ Driver-centric drive](Add-a-feature-~-Driver-centric-drive)
+
+# Write an Intake subsystem
+1. [Think about the design of the subsystem.]
