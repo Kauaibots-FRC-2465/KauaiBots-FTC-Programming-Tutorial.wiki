@@ -44,3 +44,4 @@ Follow ALL of these steps, in order, for the tutorial:
 
 # Write an Intake subsystem
 1. [Think about the design of the subsystem](Think-about-the-design-of-the-subsystem)
+2. [Create a flywheel subsystem](Create-a-Flywheel-subsystem)
