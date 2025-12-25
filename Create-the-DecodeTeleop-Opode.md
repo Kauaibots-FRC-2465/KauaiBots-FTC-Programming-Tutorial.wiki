@@ -18,7 +18,7 @@ private PedroPathingSubsystem pps;
 ```
 
 # Override initialize
-Every CommandOpMode you write must override `initialize()`.  Remember, the `@Override` annotation means you are replacing a method in the superclass with your own.  In this case, the override is required because the method is **abstract** in the superclass.  The method is called when you press **INIT** on the DriverHub.   Write:
+Every CommandOpMode you write must override `initialize()`.  Remember, the `@Override` annotation means you are replacing a method in the superclass with your own.  In this case, the override is required because the method is **abstract** in the superclass.  The method is called when you press **INIT** on the Driver Hub.   Write:
 ```
     @Override
     public void initialize() {
@@ -30,24 +30,24 @@ The hardwareMap is automatically supplied to us by CommandOpMode.  We just need 
         pps = new PedroPathingSubsystem(hardwareMap);
 ```
 
-`gamepad1.left_stick_y` is not a very descriptive name.  It's also long.  Let's create Suppliers with better names.  We'll use them a few times.
+`gamepad1.left_stick_y` is not a very descriptive name.  It's also long.  Let's create suppliers with better names.  We'll use them a few times.
 # Create some `Supplier<Float>`s for the forward, strafe, and turn powers
-On the game pad, positive is down and on the right.  This is opposite our convention.
+On the gamepad, positive is down and on the right.  This is opposite our convention.
 * Write:
 ```
         Supplier<Float> fwdSupplier = () -> -gamepad1.left_stick_y;
         Supplier<Float> strafeSupplier = () -> -gamepad1.left_stick_x;
         Supplier<Float> turnSupplier = () -> -gamepad1.right_stick_x;
 ```
-Remember, these are nameless function, or **lambdas**.  It may look like they have names, like `fwdSupplier`, but fwdSupplier is the name of the variable that holds the lambda, not the name of the lambda.  You could write strafeSupplier = fwdSupplier if you wanted to, and they would now both hold references to the same nameless function.  It wouldn't be very useful, but you could do it.  We can pass the references to these nameless functions around like they were any other data.
+Remember, these are nameless functions, or **lambdas**.  It may look like they have names, like `fwdSupplier`, but `fwdSupplier` is the name of the variable that holds the lambda, not the name of the lambda.  You could write `strafeSupplier = fwdSupplier` if you wanted to, and they would now both hold references to the same nameless function.  It wouldn't be very useful, but you could do it.  We can pass the references to these nameless functions around like they were any other data.
 
-# Create an instance of cmdGoFieldOriented
-Often, we want to be able to reuse commands in different places.  Let's create an instance of cmdGoFieldOriented and save it for later use.
+# Create an instance of `cmdGoFieldOriented`
+Often, we want to be able to reuse commands in different places.  Let's create an instance of `cmdGoFieldOriented` and save it for later use.
 * Write:
 ```
         Command goFieldOriented = pps.cmdGoFieldOriented(fwdSupplier, strafeSupplier, turnSupplier, true);
 ```
-pps.cmdGoFieldOriented creates a new field-oriented drive command, and we pass our three `Float Suppliers` forward, strafe, and turn, as well as true/false to determine whether to apply the brake when we aren't moving.  The three Suppliers will be called by the command every loop to retrieve the named values.
+`pps.cmdGoFieldOriented` creates a new field-oriented drive command, and we pass our three `Supplier<Float>`s (forward, strafe, and turn) as well as `true`/`false` to determine whether to apply the brake when we aren't moving.  The three suppliers will be called by the command every loop to retrieve the named values.
 
 # Set the field-oriented direction by creating and immediately scheduling it so it runs. 
 A command is a class, and when you call one of the command methods we wrote, you are getting a Command object back.  Normally you would save an object for reuse later, but in this case we won't have any need to reuse the command, so we can just use it right away, and then forget about it.
