@@ -52,11 +52,14 @@ For driver-centric to work, we have to tell the commmand where we are standing. 
         driverPoseRed.schedule();
 ```
 ## Assign circle/B to put us in driver-centric mode
+We need a variable to hold the new `GamepadButton` reference. 
 * After `private GamepadButton reorientButton` add `, driverCentricButton` just before the `;`
+Now we need to make a new `GamepadButton` object store a reference to it.
 * Under `reorientButton = new GamepadButton(driverGamepad, GamepadKeys.Button.Y);` write:
 ```
 driverCentricButton = new GamepadButton(driverGamepad, GamepadKeys.Button.B);
 ```
+Finally, we need to say when to use the command
 * After the line `reorientButton.whenPressed(pps.cmdSetFieldForwardDirection());` write:
 ```
         driverCentricButton.whenPressed(
@@ -67,6 +70,15 @@ driverCentricButton = new GamepadButton(driverGamepad, GamepadKeys.Button.B);
                     true));
 ```
 
-Deploy the robot code and try driving your robot after pressing circle.  Try driving it all the way around yourself!
+# Modify the creation of ppd to include the robot starting pose.
+Change the line `pps = new PedroPathingSubsystem(hardwareMap);` to read:
+```
+   pps = new PedroPathingSubsystem(hardwareMap, new Pose(  0, 24));
+```
+This starting pose is just in front of the Red driver, so when you start the OpMode later.
+# Try driving with the new mode
+* Deploy the robot code
+* The pose we used is just in front of the Red driver, so put the robot directly in front of you and facing away before you press start.
+* Try driving it all the way around yourself!
  
 [My file for comparison.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/16-Add-a-feature-Recorient-the-robot-when-you-press-triangle/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java)
