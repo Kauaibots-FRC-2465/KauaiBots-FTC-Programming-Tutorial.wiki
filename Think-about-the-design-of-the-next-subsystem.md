@@ -74,4 +74,4 @@ There is no single correct answer. The goal is to design subsystems and commands
 
 The important thing is that whatever controls you expose make it easy for the user to do the right thing—and hard to do the wrong one.
 
-In our case, we're going to choose to have an Intake subsystem and a Flywheel subsystem.  We'll have to figure out how to make them cooperate, but the lure of having two less complicated subsystems, one of which could be reused in the future, is just too great to ignore.
+In our case, we're going to choose to have an DecodeBallHandler subsystem and a Flywheel subsystem.  We'll have to figure out how to make them cooperate, but the lure of having two less complicated subsystems, one of which could be reused in the future, is just too great to ignore.
