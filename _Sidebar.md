@@ -43,4 +43,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add a feature ~ Driver-centric drive](Add-a-feature-~-Driver-centric-drive)
 
 # Write an Intake subsystem
-1. [Think about the design of the subsystem.]
+1. [Think about the design of the subsystem](Think-about-the-design-of-the-subsystem)
