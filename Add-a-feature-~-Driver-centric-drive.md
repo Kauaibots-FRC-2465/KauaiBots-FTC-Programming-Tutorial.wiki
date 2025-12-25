@@ -60,7 +60,7 @@ Finally, we are at the core of our feature.  Below the prior command, add:
 ```
 Note this command is also very similar to our previous driving command, except we are calculating which direction is forward using `atan2`.  `atan2` is a version of arctan that takes two values instead of one, and it allows the computer to figure out by itself which quadrant the point is in so it can return values over the entire circle.  The first parameter is **y**, and the second parameter is **x**, which is backwards from what you were probably expecting.  If we were to use `atan` instead, we'd have to figure out what quadrant we were in ourselves.  Finally, we pass `driverForward` into `subDriveRobot` instead of `fieldForwardRadians`.
 
-# Modify DecodeTeleop.Java to use cmdGoDriverCentric
+# Modify DecodeTeleop.java to use cmdGoDriverCentric
 ## Add a new `GamepadButton` for the driver centric mode
 * Change the line `private GamepadButton reorientButton;` to be:
 ```
