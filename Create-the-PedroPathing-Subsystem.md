@@ -37,6 +37,7 @@ To achieve this, our drive subsystem must be able to:
 
 ### What's a package?
   * All package names should be all-lower-case.
+  * The package line must be the first non-comment line, and it must not have any leading spaces
   * A package is a directory folder, but it's also a "namespace": a sort of virtual "Java Folder" for **identifiers** (the name of a variable, class, etc.).  This keeps identical identifier names in different classes from interfering with each other.  That way you can have an "add" method in two different libraries, and they don't interfere with each other.
   * Watch https://www.youtube.com/watch?v=j49mg31jTWE
   * When we `import` a class, we are importing it from its **namespace**.  That's the `com.arcrobotics.<whatever>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whatever>;` line.
@@ -67,7 +68,7 @@ The `follower` object computes drive commands (motor powers / motion commands) a
 ```
 private final Follower follower;
 ```
-Notice Follower was automatically imported for us by the IDE.  (How nice!)  This doesn't always happen, and sometimes you have to add the import yourself.
+Notice Follower was (probably) automatically imported for you by the IDE.  (How nice!)  This doesn't always happen, and sometimes you have to add the import yourself.  From now on, remember to import anything that is missing.
 ## Create a **constructor** for PedroPathingSubsystem
 Remember, classes act like blueprints for the construction of objects.  (Unless the `static` keyword is involved, if you recall from earlier.)  Each object created from a class has its own memory, own variables, own "life".  A **constructor** is a special function that runs when an object is created to set it up.  **Warning: you should not rely on other objects being ready to use in a constructor unless those objects were passed to you via the constructor itself.  (Don't access globals/singletons/statics.  They might not yet exist!)**  Java knows what a constructor is because constructors are required to have the same name as the class they are for.
 
@@ -75,7 +76,7 @@ Our constructor will need access to the HardwareMap for the robot.  (That's what
 
 Write:
 ```
-   public PedroPathingSubsystem(final HardwareMap hardwareMap) {
+    public PedroPathingSubsystem(final HardwareMap hardwareMap) {
 ```
 
 When you type { the IDE should automatically insert a } after it.  When you press enter, it should be moved to the next line.  Everything between the { and } will belong to this method.
@@ -149,8 +150,6 @@ The `Drawing` class comes from the PedroPathing library.
 
 This allows us to see what has failed, without crashing the program if the dashboard code has a problem.
 
-We're done with constructor, so you can move the cursor below the closing brace for `periodic()`.
-
 ## Create a method to drive the robot
 
 PedroPathing requires us to call startTeleopDrive before we start sending manual drive commands.  This isn't well documented.  The only way to figure it out is to look at the [examples they give](https://pedropathing.com/docs/pathing/examples/teleop) or by looking at the source code for follower, by intuiting from the fact that there is a method in follower called startTeleopDrive, or, best of all, asking the creators of the library on the Discord server how to do it.  Sometimes features in libraries aren't well documented, and you have to figure it out by yourself or seek help from others.
@@ -161,10 +160,10 @@ We also need to know which way "forward is".
 
 So let's make some class **member variables** to remember these things for us.
 
-Add
+Just above the `public PedroPathingSubsystem(final HardwareMap hardwareMap) {`, write:
 
 ```
-    private float fieldForwardRadians=0; // The field heading considered to be "forward"
+    private float fieldForwardRadians = 0; // The field heading considered to be "forward"
     private boolean teleopActive = false, teleopBraking = true; // Did we already send startTeleopDrive? Are we in braking mode?
 ```
 
@@ -202,7 +201,7 @@ Finally, we can send the powers that were passed to us from outside the method:
         follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
 ```
 
-The false means to use the field-oriented headingOffset when computing drive powers.
+The `false` is in "isRobotCentric" parameter slot for the PedroPathing library.  We want field-oriented, so we put `false` here.
 
 We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor to just above the function declaration and write...
 
@@ -231,7 +230,7 @@ We now have enough low-level implementation to write some commands.  Let's start
 This time the method is public, because we want to access it from outside the subsystem.  We're going to prefix all commands with `cmd` so they're easier to find using the IDE later.  The method returns a `Command`, which is the **superclass** of all commands, just like `SubsystemBase` is the **superclass** we inherited for our subsystem.  The command accepts a float, fieldForwardRadians, which will tell us which direction forward is.  Now add
 
 ```
-        return new InstantCommand( ()->this.fieldForwardRadians=fieldForwardRadians );
+        return new InstantCommand( ()-> this.fieldForwardRadians=fieldForwardRadians );
 ```
 
 We are returning a new instance of InstantCommand.  InstantCommand is a **subclass** of Command because it **extends** `Command`, just like our subsystem is a **subclass** of `SubsystemBase`.  InstantCommand is special kind of class that lets us avoid having to make a full class for every command.  (We could extend Command, then @Override each of the methods in the Command with our code.  It's a lot of work.)  It does this by letting us pass in something called a **lambda**.  A lambda is a function that has no name and which can be passed back and forth just like it was a number or a string.
@@ -296,7 +295,7 @@ So, what we are saying is, this function takes a lambda which is supposed to ret
         );
 ```
 
-This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  ``InstantCommand`` can also take a list of one or more subsystems as its **requirements**, and that's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
+This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  Commands can take a list of one or more subsystems as its **requirements**.  Requirements keep commands from interfering with each other.  Because this command causes the robot to drive, we don't want it interfering with other commands that cause the robot to drive.  That's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
 
 Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functional interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the Float returned by it.  subDriveRobot takes a float and not a Float, but these types are known to Java and it will automatically **unbox** the Float into a float in order to pass it.
 
