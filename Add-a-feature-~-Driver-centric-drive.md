@@ -122,3 +122,6 @@ After `reorientButton.whenPressed(reorient);`, write:
 ```
         driverCentricButton.whenPressed(goDriverCentric);
 ```
+
+My [PedroPathingSubsystem.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/17-add-feature-driver-centric/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java)
+My [DecodeTeleop.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/17-add-feature-driver-centric/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java)
