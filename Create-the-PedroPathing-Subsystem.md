@@ -282,7 +282,7 @@ Add the documentation:
 
 We have one last command to write: the one that puts us into field-oriented drive. Write:
 
-    public Command cmdDriveFieldOriented(Supplier<Float> forward, Supplier<Float> strafe,
+    public Command cmdGoFieldOriented(Supplier<Float> forward, Supplier<Float> strafe,
                                         Supplier<Float> turn, boolean withBraking) {
 
 Again, this is a public member function that returns a Command.  Instead of floats, like the previous command, this function accepts something called a `Supplier`.  `Supplier` is a **functional interface**, which means instead of passing in a number, we can pass in a lambda.  Supplier is even more special, because it is also a **generic functional interface**, which means it can work with more than one type.  The angle bracket notation after `Supplier` is called the **type parameter list**, and in this case it tells Java what type of class should be returned by the Supplier.
