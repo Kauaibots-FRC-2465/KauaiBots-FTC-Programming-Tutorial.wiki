@@ -123,6 +123,9 @@ After `reorientButton.whenPressed(reorient);`, write:
         driverCentricButton.whenPressed(goDriverCentric);
 ```
 
+# Test the code
+Put the robot directly in front of you, facing away from you.  Press `START`, then press Circle/B on the controller.  Drive forward a bit, then try driving all the way around yourself by holding the joystick to the right!  This driving mode works best if you continuously turn your body toward the robot as you are driving.
+
 My [PedroPathingSubsystem.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/17-add-feature-driver-centric/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java)
 
 My [DecodeTeleop.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/17-add-feature-driver-centric/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTeleop.java)
