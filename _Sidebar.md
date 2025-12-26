@@ -27,8 +27,8 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Tune PedroPathing's Centripetal Scaling](Tune-PedroPathing's-Centripetal-Scaling)
 1. [Test PedroPathing](Test-PedroPathing)
 
-# FTCLib and FTC Dashboard
-1. [Install FTCLib to gain access to CommandOpMode](Install-FTCLib-to-gain-access-to-CommandOpMode)
+# SolversLib and FTC Dashboard
+1. [Install SolversLib to gain access to CommandOpMode](Install-FTCLib-to-gain-access-to-CommandOpMode)
 1. [Create a Mechanum Subsystem](Create-a-Mechanum-Subsystem)
 1. [Install FTC Dashboard](Install-FTC-Dashboard)
 
