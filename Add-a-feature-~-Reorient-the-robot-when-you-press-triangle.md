@@ -1,6 +1,6 @@
-FTCLib and FRC's WPILib both offer classes to handle controllers that also integrate with Commands.
+SolversLib and FRC's WPILib both offer classes to handle controllers that also integrate with Commands.
 
-In FTCLib, there are two important classes: [`GamepadEx`](https://docs.ftclib.org/ftclib/features/gamepad-extensions?q=gamepadbutton) and [`GamepadButton`](https://docs.ftclib.org/ftclib/command-base/command-system/binding-commands-to-triggers).  `GamepadEx` encapsulates the entire controller.  There are related classes you can read about that aren't command-aware.  `GamepadButton` lets you pick out a single button from a `GamepadEx` and execute commands directly from it.  Let's add a `GamepadEx` for the driver's controller, and a `GamepadButton` for the triangle/Y button.
+In SolversLib, there are two important classes for controllers: [`GamepadEx`](https://docs.seattlesolvers.com/features/gamepad-extensions#gamepadex) and [`GamepadButton`](https://docs.seattlesolvers.com/command-base/command-system/binding-commands-to-triggers).  `GamepadEx` encapsulates the entire controller.  There are related classes you can read about that aren't command-aware.  `GamepadButton` lets you pick out a single button from a `GamepadEx` and execute commands directly from it.  Let's add a `GamepadEx` for the driver's controller, and a `GamepadButton` for the triangle/Y button.
 
 # Add a `GamepadEx` for gamepad1 and `GamepadButton` for its Y button
 * Below `private PedroPathingSubsystem pps;` write:
