@@ -24,11 +24,15 @@ We will be using FTCLib to gain access to an additional opmode type:
 CommandOpMode is the opmode we use in FRC, and if you learn how to use this programming method in FTC, your transition to FRC will be much easier!
 
 # Install FTCLib
-Follow the instructions on the [FTCLib installation](https://docs.ftclib.org/ftclib/installation#build.gradle-teamcode) page but ONLY for build.gradle (TeamCode)
+Read, but don't follow, the instructions on the [SolversLib Installation - installing from scratch](https://docs.seattlesolvers.com/installation#id-3.-installing-from-scratch).
 
+There are several steps we don't need to do.
 * We don't need mavenCentral() added to the repositories at the project level.  It's only needed at the TeamCode level, and we already did that when we installed FTC-Fast-Load earlier.  (If you didn't install FTC-Fast-Load, then go ahead and add the mavenCentral() stuff.)
-* The PedroPathing fast start project already has minSdkVersion set to 24 and targetSdkVersion set to 28
-* The PedroPathing fast start project already uses Java 8
-* multiDexEnabled true is not required unless you are using many libraries and exceed an internal limit.  It's only a precaution.
+* The PedroPathing fast start project already has minSdkVersion set to 24
+* multiDexEnabled true is not required unless you are using many libraries and exceed an internal limit.  It's only a precaution we don't need.
+* The PedroPathing fast start project already uses JavaVersion.VERSION_1_8
+* SolversLib has some extra addons for PedroPathing, but we're not interested in using their version... we have our own subsystem for PedroPathing already.  Their library just adds some commands, not a subsystem.  So ignore the text that says _Or, if you are using pedroPathing..._
+
+You just follow the instructions for adding `implementation "org.solverslib:core:0.3.3"` to the dependencies block of the TeamCode Module, and, at the bottom of the section, don't miss the step of `Finally, follow the steps in the [Repositories](https://docs.seattlesolvers.com/installation#repositories) section.`
 
 When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/11-Install-FTCLib-to-gain-access-to-CommandOpMode/TeamCode/build.gradle)
