@@ -8,8 +8,8 @@ Using the standard FTC library, your robot can be written using one of two opmod
   * Runs a loop repeatedly, and you only run code that is necessary depending on the circumstances each loop
   * Has multiple methods you implement to provide different functionality at different opmode stages
 
-We will be using FTCLib to gain access to an additional opmode type:
-* CommandOpMode (see https://docs.ftclib.org/ftclib/command-base/command-system/robot-and-commandopmode)
+We will be using SolversLib to gain access to an additional opmode type:
+* CommandOpMode (see https://docs.SolversLib.org/SolversLib/command-base/command-system/robot-and-commandopmode)
   * The most advanced opmode
   * Has multiple methods you implement to provide different functionality at different opmode stages
   * Instead of using a "declarative" style of programming where you give step-by-step instructions to the robot
@@ -23,7 +23,7 @@ We will be using FTCLib to gain access to an additional opmode type:
 
 CommandOpMode is the opmode we use in FRC, and if you learn how to use this programming method in FTC, your transition to FRC will be much easier!
 
-# Install FTCLib
+# Install SolversLib
 Read, but don't follow, the instructions on the [SolversLib Installation - installing from scratch](https://docs.seattlesolvers.com/installation#id-3.-installing-from-scratch).
 
 There are several steps we don't need to do.
@@ -35,4 +35,4 @@ There are several steps we don't need to do.
 
 You just follow the instructions for adding `implementation "org.solverslib:core:0.3.3"` to the dependencies block of the TeamCode Module, and, at the bottom of the section, don't miss the step of `Finally, follow the steps in the [Repositories](https://docs.seattlesolvers.com/installation#repositories) section.`
 
-When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/11-Install-FTCLib-to-gain-access-to-CommandOpMode/TeamCode/build.gradle)
+When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/11-Install-SolversLib-to-gain-access-to-CommandOpMode/TeamCode/build.gradle)
