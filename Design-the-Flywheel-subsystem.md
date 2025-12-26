@@ -30,6 +30,5 @@ The `FlywheelSubsystem` will supply these commands:
 And have the following capabiliites:
  * Offers a jam signal
  * Send the requested velocity and actual velocity to FTC Dashboard for graphical tuning
- * Accepts a hardware map and device name in the constructor
-
-
+ * Handles multiple motors
+ * Accepts a hardware map and device name(s) in the constructor
