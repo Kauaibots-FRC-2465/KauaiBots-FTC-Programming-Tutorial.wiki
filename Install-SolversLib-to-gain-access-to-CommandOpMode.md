@@ -23,6 +23,8 @@ We will be using SolversLib to gain access to an additional opmode type:
 
 CommandOpMode is the opmode we use in FRC, and if you learn how to use this programming method in FTC, your transition to FRC will be much easier!
 
+SolversLib is actually a fork of the project FTCLib which is no longer supported by the original author.  It is now renamed and maintained by SeatleSolvers.  Sometimes that happens to project: each year you'll need to see if the projects you've used in the past are still supported.  If not, they might still work fine, and sometimes there will be someone else that takes over the project and keeps pushing it forward.
+
 # Install SolversLib
 Read, but don't follow, the instructions on the [SolversLib Installation - installing from scratch](https://docs.seattlesolvers.com/installation#id-3.-installing-from-scratch).
 
