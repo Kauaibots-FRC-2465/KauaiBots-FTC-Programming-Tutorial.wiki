@@ -5,5 +5,11 @@ This tutorial was written using the Otter version of Android Studio.  There's a 
 ### Learn about ftc-docs.firstinspires.org
 [ftc-docs.firstinspires.org](https://ftc-docs.firstinspires.org/en/latest/programming_resources/android_studio_java/Android-Studio-Tutorial.html) has _everything_ you need to know to build and program a basic robot, even though it may not look like it at first.  The left side menu hides a wealth of information, hundreds of pages worth, behind a collapsed menu which looks much smaller than it really is.  This guide frequently refers you to that and other websites.
 
+### Knowing how to write FTC code in Java
+If you've previously used FTC blocks, you can always find out what the equivalent java code is for that block to the right of the blocks.  This is not anywhere everything you need to know, but you can learn a lot just by comparing what you know how to do in blocks to what Java code gets automatically generated from it.
+
+### Learning to read documentation
+We will be using many libraries, and I will be directing you to specific pages on those library's websites.  But there's no substitute for skimming these sites on your own and learning what these libraries can do.  You don't need to memorize every function for every library, but what you do want to do is learn what each library can and can't do.  Then, when you want to use something, you can always go back and read more about that specific thing.
+
 ### Install Android Studio
 * Follow FIRST's instructions for [installing Android Studio](https://ftc-docs.firstinspires.org/en/latest/programming_resources/tutorial_specific/android_studio/installing_android_studio/Installing-Android-Studio.html) but stop before the _Downloading the Android Studio Project Folder_ step.
