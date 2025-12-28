@@ -8,3 +8,4 @@ You need:
 * Access to KauaiBot's 2025 Decode robot (and related items, like the tutorial Driver Hub, chargers, batteries, replacement rubber bands)
 * Some Decode game balls
 * A quarter to half a field's worth of foam field tiles to test drive the robot on (more is better)
+* Lots of time and dedication
