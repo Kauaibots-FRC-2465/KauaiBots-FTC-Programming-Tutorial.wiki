@@ -44,3 +44,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Consider what the subsystems should be](Consider-what-the-subsystems-should-be)
 1. [Design the flywheel subsystem](Design-the-flywheel-subsystem)
 2. [Start creating a Flywheel subsystem](Start-creating-a-Flywheel-subsystem)
+2. [Create the FlywheelSubsystem periodic](Create-the-FlywheelSubsystem-periodic)
