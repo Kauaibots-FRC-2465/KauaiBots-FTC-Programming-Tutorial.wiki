@@ -32,7 +32,7 @@ Follow ALL of these steps, in order, for the tutorial:
 
 # Write a PedroPathing subsystem
 1. [Learn about Command Based Programming](Learn-about-Command-Based-programming)
-1. [Copy in the PedroPathing FTC Dashboard based Drawing class](Copy-in-the-PedroPathing-FTC-Dashboard-based-Drawing-class)
+1. [Copy in the PedroPathing Panels based Drawing class](Copy-in-the-PedroPathing-Panels-based-Drawing-class)
 1. [Create the PedroPathing Subsystem](Create-the-PedroPathing-Subsystem)
 
 # Write a Teleop Opmode
