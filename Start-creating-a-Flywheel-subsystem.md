@@ -1,4 +1,4 @@
-The steps will now be more condensed.  If you have trouble with a step that isn't detailed, refer back to the instructions for PedrPathingSubsystem.
+The steps will now be more condensed.  If you have trouble with a step that isn't detailed, refer back to the instructions for PedroPathingSubsystem.
 
 # Create `FlywheelSubsystem` and write a constructor for it
 
@@ -6,8 +6,6 @@ When I ask you to add member variable, add it at the top of the class, but group
 ```
     // hardware references
     // flywheel data
-    // battery voltage
-    // shot timing
 ```
 
 * Right click on the `subsystems` package and create a new Java Class called FlywheelSubsystem that `extends SubsystemBase`.
@@ -57,7 +55,7 @@ public void addFlywheelMotor(String motorName, DcMotorSimple.Direction direction
 ```
 This method is how we will add new motors.  We'll need the name of the motor, and whether it should be reversed or not.  
 
-DcMotorSimple.Direction is a special kind of class called an **enum**, or _enumeration_.  To enumerate is to list all the related things, and an `enum` in Java is a list of **identifiers**.  Each different **identifier** in an `enum` is automatically assigned a different number behind the scenes and is actually a subclass of the enum it belongs to.  You can get that number if you want, even set it if you want, but that's not the point of having an `enum`.  The point is that instead of having a parameter like "isReversed" and then passing in true or false, you can instead pass the enum and have values that look like _REVERSE_ or _FORWARD_ instead.  Since the enum class is called `DcMotorSimple.Direction`, the two enum values we would use here are DcMotorSimple.Direction..REVERSE and DcMotorSimple.Direction.FORWARD, and one of those two `enum` classe instances is what `direction` will contain a reference to.
+DcMotorSimple.Direction is a special kind of class called an **enum**, or _enumeration_.  To enumerate is to list all the related things, and an `enum` in Java is a list of **identifiers**.  Each different **identifier** in an `enum` is automatically assigned a different number behind the scenes and is actually a subclass of the enum it belongs to.  You can get that number if you want, even set it if you want, but that's not the point of having an `enum`.  The point is that instead of having a parameter like "isReversed" and then passing in true or false, you can instead pass the enum and have values that look like _REVERSE_ or _FORWARD_ instead.  Since the enum class is called `DcMotorSimple.Direction`, the two enum values we would use here are DcMotorSimple.Direction.REVERSE and DcMotorSimple.Direction.FORWARD, and one of those two `enum` classe instances is what `direction` will contain a reference to.
 
 Write:
 
@@ -110,7 +108,7 @@ Finally, we need to add our new motor to our list of flywheel motors:
 Close the `try {}` block and add a `catch() {}` block:
 ```
         catch (Exception ignored) {
-            throw new IllegalArgumentException("Failed to get motor " + motorName +".  You may" +
+            throw new IllegalArgumentException("Failed to get motor " + motorName + ".  You may" +
                     " need to power cycle the Robot.    (Did you verify the name you gave matches" +
                     " what you set in the robot configuration?)");
         }
