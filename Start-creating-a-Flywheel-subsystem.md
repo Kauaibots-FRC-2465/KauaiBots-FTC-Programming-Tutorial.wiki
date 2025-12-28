@@ -118,5 +118,4 @@ Close the `try {}` block and add a `catch() {}` block:
 
 Here we're catching the exception that's thrown if we fail to find the motor, but we're actually just going to throw it away and throw a new exception of our own with some meaningful text to help the user know what went wrong.  IllegalArgumentException is a subclass of Exception (so it "is" an Exception) that is used when there's something wrong with a parameter (argument) that the caller passed.  In this case, no motor could be found with the name that was passed in, so argument is "_illegal_".
 
-Close the addFlywheelMotor function and compare what you've written against my example:
-
+Close the addFlywheelMotor function and compare what you've written against [my example](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/18-Create-a-Flywheel-Subsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java).
