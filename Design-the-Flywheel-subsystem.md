@@ -1,4 +1,4 @@
-Let's start with the `FlywheelSubsystem`.  We already know we want it to be owned by the `BallHandlerSubsystem`, so we're not going to try to incorporate timing logic into it.
+Let's start with the `FlywheelSubsystem`.  We already know we want it to be owned by the `BallHandlerSubsystem`, so we're not going to try to incorporate ball-handling specific timing logic into it.
 
 # Determine the requirements
 
@@ -9,8 +9,8 @@ Let's start with the `FlywheelSubsystem`.  We already know we want it to be owne
 
 ## What information could this subsystem possibly provide to a user?
 * Information about whether the flywheel is running at the requested speed
-* Feedback on if a shot has been made
-* Feedback on if there is a jam
+* A way to know if a shot has been made
+* A way to know if there is a jam
 
 ## What would be some cool reach/future implementation goals for this subsystem?
 * Auto tuning
@@ -20,15 +20,16 @@ Let's start with the `FlywheelSubsystem`.  We already know we want it to be owne
 * Soft initial acceleration to protect the geartrain/chain (don't just go from forward to reverse in a single tick, make a slow transition over 50ms.)
 
 # Set the final requirements
-The `FlywheelSubsystem` will supply these commands:
- * cmdSetDrivetrain, to tell the flywheel how many pulses per rotation the motor provides, what the gear ratio is, and what the diameter of the flywheel is
- * cmdSetVelocity, multiple versions, in ticks per second, motor rotations per second, wheel rotations per second, and surface inches per second, with and without brakeEnable
- * cmdWaitForStableVelocity
- * cmdWaitForLaunchStart, finishes when there is an abrupt drop in velocity from the set velocity, indicating object injection was successful but not yet complete
- * cmdWaitForLaunchEnd, finishes when there is a rise in velocity or return to set velocity following a launch start, indicating the launch has completed
+The `FlywheelSubsystem` constructor will take:
+ * A reference to the hardware map, the Control Hub voltage sensor, the number of counts per flywheel rotation, the flywheel diameter in inches
+* ...and will have a member function:
+ * addFlywheelMotor that adds a motor to the flywheel.  Calling this multiple times allows you to have two or more tandem flywheel motors
+* ...and the commands:
+ * cmdSetRPM, cmdSetIPS sets the flywheel speed in rotations per minute or inches per second and has Boolean supplier that indicates when the command should complete.  This way the user of the command can make the command uninterruptable using UninterruptibleCommand and lock out external changes to the flywheel speed and still end the command when finished.
+ * cmdWaitForFlywheelStable, finishes when the flywheel has been at the requested speed for a predetermined number of samples
+ * cmdWaitForLaunchStart, finishes when there is a predetermined drop in RPM after the flywheel had become stable, indicating object injection was successful but not yet complete
+ * cmdWaitForLaunchEnd, finishes when cmdWaitForLaunchStart is true and the velocity of the flywheel has started rising again for a predetermined number of samples, indicating the launched object is no longer absorbing energy from the flywheel and the shot is complete.  Resets the launch detection algorithm.
  * cmdUnjam, jiggles the flywheel forward/backward repeatedly
 And have the following capabiliites:
  * Offers a jam signal
  * Send the requested velocity and actual velocity to FTC Dashboard for graphical tuning
- * Handles multiple tandem motors
- * Accepts a hardware map and device name(s) in the constructor
