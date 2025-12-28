@@ -27,9 +27,8 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Tune PedroPathing's Centripetal Scaling](Tune-PedroPathing's-Centripetal-Scaling)
 1. [Test PedroPathing](Test-PedroPathing)
 
-# SolversLib and FTC Dashboard
+# SolversLib
 1. [Install SolversLib to gain access to CommandOpMode](Install-SolversLib-to-gain-access-to-CommandOpMode)
-1. [Install FTC Dashboard](Install-FTC-Dashboard)
 
 # Write a PedroPathing subsystem
 1. [Learn about Command Based Programming](Learn-about-Command-Based-programming)
