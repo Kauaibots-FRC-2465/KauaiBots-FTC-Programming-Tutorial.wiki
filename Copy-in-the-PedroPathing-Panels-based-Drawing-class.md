@@ -1,4 +1,4 @@
-PedroPathing has the ability to show information about our robot in FTC Dashboard.
+PedroPathing has the ability to show information about our robot in Panels dashbaord.
 
 To do that, there is a prewritten class they offer we need to add to our project.
 
@@ -6,8 +6,8 @@ To do that, there is a prewritten class they offer we need to add to our project
 * right click on TeamCode\java\org.firstinspires.ftc.teamcode and select New -> Java Class
 * Name the new class Drawing
 * Click the blue *Add* button when asked if you want to add this file to Git
-* To the top of the file, just below the `package` line, add the imports as instructed by [PedroPathing for the _FTC Dash_ Drawing class](https://pedropathing.com/docs/pathing/dashboard).  You can ignore the stuff about @Configurable, that's only for the tuning.java file.
-* Replace the `public class Drawing {` and `}` lines with the Drawing class as instructed by [PedroPathing for the _FTC Dash_ Drawing class].
+* To the top of the file, just below the `package` line, add the imports as instructed by [PedroPathing _Panels_ Drawing class](https://pedropathing.com/docs/pathing/dashboard#panels-1).
+* Replace the `public class Drawing {` and `}` lines that the IDE auto-inserted with the Drawing class as instructed by [PedroPathing for the _FTC Dash_ Drawing class].
 * Import each missing class (If there is a conflict, be sure to import the method from the right library.  Most of the time that will be Gradle: com.pedropathing:...)  Try to do this on your own.  Check the hints if you need help
 * We won't be able to access this class if it's not **public**.  Change the line `class Drawing {` to read `public class Drawing {`.
 
