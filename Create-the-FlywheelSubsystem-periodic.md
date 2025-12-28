@@ -9,7 +9,7 @@ FlywheelSubsystem's `periodic()` will be responsible for:
     private double[] voltageHistory = {12d, 12d, 12d, 12d, 12d, 12d, 12d, 12d};
 ```
 The `d` means `double`.  You could also write 12.0.  The `[]` means that voltageHistory isn't just one double, it's several (an **array**) of them.  Arrays are similar to Lists, just a little more primitive: you can't make them longer without creating a new array.  But that's ok, we don't need our list to grow.  We're initializing it with 12d, because that's how many volts our battery will typically be.  Our goal is to shift all the values over by one slot, write in a new value that we measure in the first slot, then average the values.  That way the battery voltage we use in our calculations will be a short running average of measured values to reduce any measurement noise.
-* Add another private member variable `double batteryVoltage`.
+* Add another private member variable `double batteryVoltage = 12d`.
 
 * Copying all but the last values in the array up by one index
 ```
