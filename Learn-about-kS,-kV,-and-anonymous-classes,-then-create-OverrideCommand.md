@@ -79,21 +79,18 @@ Add a new JavaClass to the TeamCode package called `OverrideCommand`, and modify
     }
 ```
 
-* Go back to FlywheelSubsystem, and add:
+Now we get all the benefits of writing a new class (we can instantiate new variables) with the compactness of using a helper class:
 ```
-    public Command cmdTuneKs() {
+    public Command cmdSomeCommand() {
         return new OverrideCommand(this) {
+            private float newVariable;
 
             @Override
             public void initialize() {
+               newVariable=0;
             }
         };
     }
 ```
-
-Now we get all the benefits of writing a new class (we can instantiate new variables) with the compactness of using a helper class.
-
-
-
 
 Compare what you've written against [my example](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/19-Create-the-FlywheelSubsystem-periodic/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java).
