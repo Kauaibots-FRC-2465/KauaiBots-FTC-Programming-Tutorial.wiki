@@ -35,7 +35,7 @@ to the dependencies block of that file, then do a `Sync Project with Gradle File
         batteryVoltage = StatUtils.mean(voltageHistory);
 ```
 
-Now we need to get the voltage that we want to apply to the motor.  But... from where?  Remember that this is a command-based library.  We don't actually know what command will be _supplying_ us with voltages.  Hmm...  _supply_...  When someone is going to be giving you values, you should let them do it through a supplier!  So let's...
+We need to get the voltage that we want to apply to the motor.  But... from where?  Remember that this is a command-based library.  We don't actually know what command will be _supplying_ us with voltages.  Hmm...  _supply_...  When someone is going to be giving you values, you should let them do it through a supplier!  So let's...
 * Create a default `private final DoubleSupplier idle` that just returns 0 and put a reference to it into a `private DoubleSupplier motorVoltageSupplier`.  We want `idle` to be `final` so nobody changes idle to do something different.  Then create a `double motorVoltage` to hold a copy of whatever is currently being applied to the motor.  Write:
 ```
     private final DoubleSupplier idle = () -> 0;
@@ -112,9 +112,10 @@ Here, we want the `jamCount` to go up if `possibleJam` is true, otherwise we wan
         isJammed = _figure out what to put here_
 ```
  
-Finally, we need to write a quick function to return RPM:
+Finally, we need to write a quick function to return RPM.  There's a possibility this could be called before the user ever adds a motor.  If that happens, we'd crash if we don't catch it.  If there's no encoder motor, just return 0.  Write: 
 ```
     private double getCurrentRPM() {
+        if (encoderMotor == null) return 0;
         return encoderMotor.getVelocity() / countsPerFlywheelRotation * 60d;
     }
 ```
