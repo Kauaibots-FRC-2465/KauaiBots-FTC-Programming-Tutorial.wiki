@@ -1,7 +1,7 @@
 # Override initialize()
 * Add a new public Command cmdFindKvKs
 ```
-    public Command cmdFindKvKs() {
+    public Command cmdTuneMotorConstants() {
         return new OverrideCommand(this) {
             
         };
