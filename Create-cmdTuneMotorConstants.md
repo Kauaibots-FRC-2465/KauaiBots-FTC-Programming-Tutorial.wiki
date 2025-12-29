@@ -65,8 +65,9 @@ Remember, we need to reset every variable in initialize(), so...
 This will reset the regression object each time the command is run.
 
 * Back in execute(), add
+```
                 regression.addData(totalRPM / measurementCount, requestedVoltage);
-
+```
 * Reset `stabilityCount`, `measurementCount`, and `totalRPM` all to `0`.
 * Increase `requestedVoltage` by 1d.
 
