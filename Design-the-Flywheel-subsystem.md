@@ -21,9 +21,9 @@ Let's start with the `FlywheelSubsystem`.  We already know we want it to be owne
 
 # Set the final requirements
 The `FlywheelSubsystem` constructor will take:
- * A reference to the hardware map, the Control Hub voltage sensor, the number of counts per flywheel rotation, the flywheel diameter in inches
+ * A reference to the `hardwareMap`, the Control Hub voltage sensor, the number of counts per flywheel rotation, the flywheel diameter in inches
 * ...and will have a member function:
- * addFlywheelMotor that adds a motor to the flywheel.  Calling this multiple times allows you to have two or more tandem flywheel motors
+ * `addFlywheelMotor` that adds a motor to the flywheel.  Calling this multiple times allows you to have two or more tandem flywheel motors
 * ...and the commands:
  * `cmdSetRPM`, `cmdSetIPS` sets the flywheel speed in rotations per minute or inches per second and has Boolean supplier that indicates when the command should complete.  This way the user of the command can make the command uninterruptable using `UninterruptibleCommand` and lock out external changes to the flywheel speed and still end the command when finished.
  * `cmdTuneMotorConstants`, to automatically find the motor constants `kS` and `kV`
