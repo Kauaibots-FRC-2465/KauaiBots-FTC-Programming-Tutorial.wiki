@@ -25,14 +25,14 @@ The `FlywheelSubsystem` constructor will take:
 * ...and will have a member function:
  * addFlywheelMotor that adds a motor to the flywheel.  Calling this multiple times allows you to have two or more tandem flywheel motors
 * ...and the commands:
- * cmdSetRPM, cmdSetIPS sets the flywheel speed in rotations per minute or inches per second and has Boolean supplier that indicates when the command should complete.  This way the user of the command can make the command uninterruptable using UninterruptibleCommand and lock out external changes to the flywheel speed and still end the command when finished.
- * cmdTuneMotorConstants, to automatically find the motor constants kS and kV
- * cmdTuneWithTelemetry(rpm, isFinished) set the flywheel speed, but also transmits data to [Panels](http://192.168.43.1:8001) for tuning
- * cmdIncreaseP, cmdDecreaseP increases and decreases the PID P value by the amount given (the resulting P can be seen in panels.)
- * cmdWaitForFlywheelStable, finishes when the flywheel has been at the requested speed for a predetermined number of samples
- * cmdWaitForLaunchStart, finishes when there is a predetermined drop in RPM after the flywheel had become stable, indicating object injection was successful but not yet complete
- * cmdWaitForLaunchEnd, finishes when cmdWaitForLaunchStart is true and the velocity of the flywheel has started rising again for a predetermined number of samples, indicating the launched object is no longer absorbing energy from the flywheel and the shot is complete.  Resets the launch detection algorithm.
- * cmdUnjam, jiggles the flywheel forward/backward repeatedly
+ * `cmdSetRPM`, `cmdSetIPS` sets the flywheel speed in rotations per minute or inches per second and has Boolean supplier that indicates when the command should complete.  This way the user of the command can make the command uninterruptable using UninterruptibleCommand and lock out external changes to the flywheel speed and still end the command when finished.
+ * `cmdTuneMotorConstants`, to automatically find the motor constants kS and kV
+ * `cmdTuneWithTelemetry(rpm, isFinished)` set the flywheel speed, but also transmits data to [Panels](http://192.168.43.1:8001) for tuning
+ * `cmdIncreaseP`, `cmdDecreaseP` increases and decreases the PID P value by the amount given (the resulting P can be seen in panels.)
+ * `cmdWaitForFlywheelStable`, finishes when the flywheel has been at the requested speed for a predetermined number of samples
+ * `cmdWaitForLaunchStart`, finishes when there is a predetermined drop in RPM after the flywheel had become stable, indicating object injection was successful but not yet complete
+ * `cmdWaitForLaunchEnd`, finishes when cmdWaitForLaunchStart is true and the velocity of the flywheel has started rising again for a predetermined number of samples, indicating the launched object is no longer absorbing energy from the flywheel and the shot is complete.  Resets the launch detection algorithm.
+ * `cmdUnjam`, jiggles the flywheel forward/backward repeatedly
 And have the following capabiliites:
  * Offers a jam signal
  * Send the requested velocity and actual velocity to Panels for graphical tuning
