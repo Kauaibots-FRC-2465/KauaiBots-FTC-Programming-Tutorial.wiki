@@ -74,6 +74,25 @@ This adds the average RPM to the x-axis, and the voltage we used on the y-axis.
 
 Now we've reset all the counters and made the flywheel spin faster.  At this point, we'll have to go through the stability and sum process again, then we'll add another data point, and keep repeating.
 
-Think about what we've done so far, and see if predict how we'll stop this process and get a final result.
+Think about what we've done so far and see if predict how we'll stop this process and get a final result.
 
-For now, compare your code to mine.
+# Override isFinished()
+
+* Add an `@Override` for `public boolean isFinished()`
+
+We can end the data collection process when the voltage has risen high enough.  Once the voltage is over 10, we should stop.
+
+* Add a return that is true if requestedVoltage is over 10.
+
+We are ready to print our results.
+
+# Override onEnd(interrupted)
+
+* Add an `@Override` for `void end (boolean interrupted)`
+
+
+
+
+
+
+For now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/21-Create-cmdTuneKs/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
