@@ -68,6 +68,7 @@ This will reset the regression object each time the command is run.
 ```
                 regression.addData(totalRPM / measurementCount, requestedVoltage);
 ```
+This adds the average RPM to the x-axis, and the voltage we used on the y-axis.
 * Reset `stabilityCount`, `measurementCount`, and `totalRPM` all to `0`.
 * Increase `requestedVoltage` by 1d.
 
