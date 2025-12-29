@@ -36,6 +36,17 @@ When a problem isn't critical, and probably isn't due to a programming error, th
 
 But in this case, there's no way this is anything but a programming bug.
 
+When Commands finish, we want to be sure to spend the flywheel back down, so let's set the default command for our subsystem right now, even though we don't have the command written yet.
+
+* Write:
+
+```
+        setDefaultCommand(cmdIdle());
+```
+
+Don't worry that cmdIdle is in red for now.
+
+
 # Write a method to add motors
 
 Notice that in the constructor we didn't take the name of any motors.  That's because we don't know how many motors might be involved with the flywheel.  Each motor you add to the flywheel increases the total power that can be used to spin it up.  You never know if someday someone might want to have three motors running their flywheel!
