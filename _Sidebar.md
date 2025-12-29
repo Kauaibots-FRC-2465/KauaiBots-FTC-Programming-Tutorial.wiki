@@ -43,5 +43,6 @@ Follow ALL of these steps, in order, for the tutorial:
 # Write an Intake subsystem
 1. [Consider what the subsystems should be](Consider-what-the-subsystems-should-be)
 1. [Design the flywheel subsystem](Design-the-flywheel-subsystem)
-2. [Start creating a Flywheel subsystem](Start-creating-a-Flywheel-subsystem)
-2. [Create the FlywheelSubsystem periodic](Create-the-FlywheelSubsystem-periodic)
+1. [Start creating a Flywheel subsystem](Start-creating-a-Flywheel-subsystem)
+1. [Learn about kS, kV, and anonymous classes, then create OverrideCommand]()
+1. [Create the FlywheelSubsystem periodic](Create-the-FlywheelSubsystem-periodic)
