@@ -4,6 +4,6 @@
 * Add a single FlywheelSubsystem named `fs`.
 * Bind the buttons via `whenPressed` to the appropriate commands
 
-Refer to `Decode Teleop.java` if you need help.
+Refer to `DecodeTeleop.java` if you need help.
 
 [Compare it to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/23-Create-a-DecodeTuning-OpMode/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTuning.java)
