@@ -33,7 +33,7 @@ We need to know when the flywheel becomes stable before we take a velocity readi
 
 Go back to initialize() and
 
-* Reset `lastRPM = 0` and `stabilityCount = 0` in initialize()
+* Reset `lastRPM = 0` and `stabilityCount = 0` in `initialize()`
 
 Go back to the execute() override and
 
@@ -48,9 +48,9 @@ Go back to the execute() override and
 Returning here helps keep out code less complicated.  We could have turned the logic around and put everything else inside an if{} block, but this way we have one fewer block levels to deal with.  Next, we need a similar count to keep track of how many velocity measurements we have taken.
 
 * Add to the anonymous class the private member variables `int measurementCount` and `double velocitySum` and a `private final int SAMPLES_TO_AVERAGE = 200`
-* Set measurementCount and totalRPM to 0 in initialize()
-* In execute, now that we are stable, increase totalRPM by currentRPM
-* Increment measurementCount
+* Set `measurementCount` and `totalRPM` to 0 in `initialize()`
+* In execute, now that we are stable, increase `totalRPM` by `currentRPM`
+* Increment `measurementCount`
 * Add an `if` statement that returns from the method if `measurementCount` is less than `SAMPLES_TO_AVERAGE`
 
 At this point in the code, we have stabilized, and collected SAMPLES_TO_AVERAGE samples in totalRPM.  We just need add the datapoint into our linear regression object... which we don't have yet.  Go back to the anonymous class member varaiale list and add...
