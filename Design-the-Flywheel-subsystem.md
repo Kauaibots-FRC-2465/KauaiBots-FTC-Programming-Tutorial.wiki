@@ -4,7 +4,7 @@ Let's start with the `FlywheelSubsystem`.  We already know we want it to be owne
 
 ## How will people want to use this subsystem?
 * They will want to be able to change the speed at which they launch objects in comfortable units
-* They will want to be able to tune the PID that controls the flywheel easily
+* They will want to be able to find the motor constants and tune the PID that controls the flywheel easily
 * They might want to be able to reverse or jiggle the flywheel to un-jam it
 
 ## What information could this subsystem possibly provide to a user?
