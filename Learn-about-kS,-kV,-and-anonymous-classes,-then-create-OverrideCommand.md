@@ -93,4 +93,4 @@ Now we get all the benefits of writing a new class (we can instantiate new varia
     }
 ```
 
-Compare what you've written against [my example](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/19-Create-the-FlywheelSubsystem-periodic/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java).
+Compare what you've written against [my example.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/19-Learn-about-kS%2C-kV%2C-and-anonymous-classes%2C-then-create-OverrideCommand/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/OverrideCommand.java)
