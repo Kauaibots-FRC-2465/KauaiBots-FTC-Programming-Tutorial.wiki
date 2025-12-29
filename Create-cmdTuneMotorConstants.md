@@ -92,7 +92,7 @@ We are ready to print our results.
 * Print the results.  Write:
 ```
                 Log.i("FTC20311", "detected kS = " + regression.getIntercept());
-                Log.i("FTC20311", "detected kV = " + regression
+                Log.i("FTC20311", "detected kV = " + regression.getSlope());
 ```
 `Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
 * `.i` means **info**
