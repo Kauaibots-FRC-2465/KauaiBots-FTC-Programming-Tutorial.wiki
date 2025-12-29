@@ -26,6 +26,7 @@ The `FlywheelSubsystem` constructor will take:
  * addFlywheelMotor that adds a motor to the flywheel.  Calling this multiple times allows you to have two or more tandem flywheel motors
 * ...and the commands:
  * cmdSetRPM, cmdSetIPS sets the flywheel speed in rotations per minute or inches per second and has Boolean supplier that indicates when the command should complete.  This way the user of the command can make the command uninterruptable using UninterruptibleCommand and lock out external changes to the flywheel speed and still end the command when finished.
+ * cmdTuneMotorConstants, to automatically find the motor constants kS and kV
  * cmdTuneWithTelemetry(rpm, isFinished) set the flywheel speed, but also transmits data to [Panels](http://192.168.43.1:8001) for tuning
  * cmdIncreaseP, cmdDecreaseP increases and decreases the PID P value by the amount given (the resulting P can be seen in panels.)
  * cmdWaitForFlywheelStable, finishes when the flywheel has been at the requested speed for a predetermined number of samples
