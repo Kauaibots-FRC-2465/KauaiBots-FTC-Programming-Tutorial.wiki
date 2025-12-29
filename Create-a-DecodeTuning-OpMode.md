@@ -1,7 +1,7 @@
 * Write a `DecodeTuning` OpMode that appears in the menu as `2025 Decode Tuning` under the group `20311`.
-* Create a `GampadEx` named `driverGamePad`
-* Create `GamepadButtons` named `flywheelTuneMotorConstantsButton` and `flywheelIdleButton`
 * Add a single FlywheelSubsystem named `fs`.
+* Add a `GampadEx` named `driverGamePad`
+* Add `GamepadButtons` named `flywheelTuneMotorConstantsButton` and `flywheelIdleButton`
 * Bind the buttons via `whenPressed` to the appropriate commands
 
 Refer to `DecodeTeleop.java` if you need help.
