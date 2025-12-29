@@ -10,8 +10,7 @@
         }
         catch (Exception ignored) {
             throw new IllegalArgumentException("Failed to get Control Hub voltage sensor."+
-                    "  You may need to power cycle the Robot.  (Did you verify the name"+
-                    " you gave matches what you set in the robot configuration?)");
+                    "  You may need to power cycle the Robot.");
         }
 
 ```
