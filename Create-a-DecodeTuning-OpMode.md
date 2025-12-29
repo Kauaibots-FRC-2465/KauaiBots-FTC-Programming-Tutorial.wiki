@@ -1,22 +1,19 @@
 * Write a `DecodeTuning` OpMode that appears in the menu as `2025 Decode Tuning` under the group `20311`.
-* Add `VoltageSensor` variables named `controlHubVSensor` and `expansionHubVSensor`
+* Add `VoltageSensor` variables named `controlHubVSensor`
 * Add a single FlywheelSubsystem named `fs`.  The flywheel has 28 counts per revolution, and is 3 inches in diameter.
 * Add a `GampadEx` named `driverGamePad`
 * Add `GamepadButtons` named `flywheelTuneMotorConstantsButton` and `flywheelIdleButton`
 * Use this code to get the Control Hub voltage sensor:
 ```
-        String hubName;
         try {
-            hubName = "Control Hub";
-            controlHubVSensor = hardwareMap.get(VoltageSensor.class, hubName);
-            hubName = "Expansion Hub 2";
-            expansionHubVSensor = hardwareMap.get(VoltageSensor.class, hubName);
+            controlHubVSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         }
         catch (Exception ignored) {
-            throw new IllegalArgumentException("Failed to get " + hubName + " voltage"+
-                    " sensor.  You may need to power cycle the Robot.  (Did you verify the name"+
+            throw new IllegalArgumentException("Failed to get Control Hub voltage sensor."+
+                    "  You may need to power cycle the Robot.  (Did you verify the name"+
                     " you gave matches what you set in the robot configuration?)");
         }
+
 ```
 * Bind the buttons via `whenPressed` to the appropriate commands
 
