@@ -64,10 +64,10 @@ Now we need to send voltages to each `flywheelMotor`.  But there's a little tric
             flywheelMotor._you figure out what to put here_(motorVoltage / batteryVoltage);
 ```
 
-Last, we need to monitor to see if the motor has jammed.  We'll count how many times we see a driven motor not spin at some minimum rate, and when the count is at least equal to some threshold, we'll consider the flywheel jammed.  The loop runs about 50-100 times every second, so a count of 50 would mean we have been jammed for at least a half-second.  When we first apply power, it may take a moment for the flywheel to start spinning, and we don't want to consider that a jam.  Under a new category `// Behavior Monitoring` add the new member variable `jamCounter` to keep track of how many cycles we think we've been jammed for.  Add a 'isJammed' to remember whether or not we are jammed.  Also add some constants: `JAMMED_WHEN_COUNT_IS` to tell us how large we should let jamCounter get before we consider ourselves jammed, and `JAMMED_WHEN_RPM_BELOW` which tells us how slow we need to be going to be before we count it as a jam event.  Write:
+Last, we need to monitor to see if the motor has jammed.  We'll count how many times we see a driven motor not spin at some minimum rate, and when the count is at least equal to some threshold, we'll consider the flywheel jammed.  The loop runs about 50-100 times every second, so a count of 50 would mean we have been jammed for at least a half-second.  When we first apply power, it may take a moment for the flywheel to start spinning, and we don't want to consider that a jam.  Under a new category `// Behavior Monitoring` add the new member variable `jamCount` to keep track of how many cycles we think we've been jammed for.  Add a 'isJammed' to remember whether or not we are jammed.  Also add some constants: `JAMMED_WHEN_COUNT_IS` to tell us how large we should let jamCount get before we consider ourselves jammed, and `JAMMED_WHEN_RPM_BELOW` which tells us how slow we need to be going to be before we count it as a jam event.  Write:
 ```
     // Behavior Monitoring
-    private int jamCounter = 0;
+    private int jamCount = 0;
     private boolean isJammed = false;
     private final int JAMMED_WHEN_COUNT_IS = 50;
     private final double JAMMED_WHEN_RPM_BELOW = 60;
@@ -101,10 +101,10 @@ And it's used like this:
 
 If `reallyHungry` is `true`, `numberBurgers` is assigned `2`.  If `reallyHungry` is `false`, it is assigned `1`.
 
-Here, we want the `jamCounter` to go up if `possibleJam` is true, otherwise we want to reset it to `0`.
+Here, we want the `jamCount` to go up if `possibleJam` is true, otherwise we want to reset it to `0`.
 * Write:
 ```
-        jamCounter = possibleJam ? jamCounter+1 : 0;
+        jamCount = possibleJam ? jamCount+1 : 0;
         
 ```
 * Record whether or not we are jammed in `isJammed`.  Write:
