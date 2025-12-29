@@ -89,10 +89,17 @@ We are ready to print our results.
 # Override onEnd(interrupted)
 
 * Add an `@Override` for `void end (boolean interrupted)`
-
-
-
-
-
+* Print the results.  Write:
+```
+                Log.i("FTC20311", "detected kS = " + regression.getIntercept());
+                Log.i("FTC20311", "detected kV = " + regression
+```
+`Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
+* `.i` means **info**
+* `.w` means **warning**
+* `.e` means **error**
+* `.d` means **debug**
+* `.v` means **verbose**
+* `.wtf` is only use for errors that are really bad and should never, ever, happen.
 
 For now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/21-Create-cmdTuneKs/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
