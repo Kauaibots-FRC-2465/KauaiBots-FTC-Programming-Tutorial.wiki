@@ -36,10 +36,10 @@ to the dependencies block of that file, then do a `Sync Project with Gradle File
 ```
 
 We need to get the voltage that we want to apply to the motor.  But... from where?  Remember that this is a command-based library.  We don't actually know what command will be _supplying_ us with voltages.  Hmm...  _supply_...  When someone is going to be giving you values, you should let them do it through a supplier!  So let's...
-* Create a default `private final DoubleSupplier idle` that just returns 0 and put a reference to it into a `private DoubleSupplier motorVoltageSupplier`.  We want `idle` to be `final` so nobody changes idle to do something different.  Then create a `double motorVoltage` to hold a copy of whatever is currently being applied to the motor.  Write:
+* Create a default `private final DoubleSupplier idle` that just returns 0.  We want `idle` to be `final` so nobody changes idle to do something different.  Then create a `double motorVoltage` to hold a copy of whatever is currently being applied to the motor.  Write:
 ```
     private final DoubleSupplier idle = () -> 0;
-    private DoubleSupplier motorVoltageSupplier = idle; // Commands must provide their own supplier
+    private DoubleSupplier motorVoltageSupplier; // Commands must provide their own supplier
     private double motorVoltage;
 ```
 We will require that commands set motorVoltageSupplier in their initialize().  Back in `periodic()`, get a value using `motorVoltageSupplier` and write it to `motorVoltage`.
