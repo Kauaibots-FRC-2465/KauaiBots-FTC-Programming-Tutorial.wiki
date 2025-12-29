@@ -48,3 +48,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Learn about kS, kV, and anonymous classes, then create OverrideCommand](Learn-about-kS,-kV,-and-anonymous-classes,-then-create-OverrideCommand)
 1. [Create cmdIdle](Create-cmdIdle)
 1. [Create cmdTuneMotorConstants](Create-cmdTuneMotorConstants)
+1. [Create a DecodeTuning OpMode](Create-a-DecodeTuning-OpMode)
