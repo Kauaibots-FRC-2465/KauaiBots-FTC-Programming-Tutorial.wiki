@@ -48,53 +48,72 @@ Remember, you don't need to understand everything you see. You just need to find
 We already have `cmdSetRPM(...)`, which runs the flywheel based on a requested RPM and an `isFinished` supplier.  We'll build on that.
 
 ## Create cmdTuneWithTelemetry
-Add a new public command:
+To tune the PID, we just need to be able to spin to a specific speed and watch the behavior of the flywheel at that speed.  We'll take the speed to test at as a parameter.
+* Add a new public command:
 
 ```
     public Command cmdTuneWithTelemetry(double rpm) {
 ```
 
-### Print the Panels URL once, then return a command
-At the top of this method, write:
+As a convenience to ourselves and anyone else that might use the subsystem, let's print a link to the panels URL in the logcat.  Write:
 
 ```
         Log.i("FTC20311", "Panels is located at http://192.168.43.1:8001");
 ```
 
-Now return a `cmdSetRPM` command that:
-* Always requests the `rpm` that was passed into `cmdTuneWithTelemetry`
-* Never ends (it should keep running until something else interrupts it)
-* Sends a bunch of flywheel values to Panels on every cycle
+Normally when we use `cmdSetRPM`, we would pass in a lambda for the rpm and a lambda for telling the command when to finish.  That would look like this:
 
-Write:
+```
+        return cmdSetRPM(()->rpm, () -> false);
+```
 
+But, remember, lambdas don't have to be that short.  They can include an entire code block, so long as they return the required value.
+```
+        return cmdSetRPM(()-> {
+                // You can do whatever you want here
+                // so long as you
+                return rpm;
+            }
+            , () -> {
+                    // You can do whatever you want here
+                    // so long as you
+                return false
+            });
+```
+
+It's important to remember that other code chooses when to call your lambda.  When you create the lambda, you're need to know exactly how it will be used.  The first lambda is how cmdSetRPM gets the requested RPM.  But how many times does it call the lambda?  Does it pass the lambda onto other functions?  We wrote it, and I don't even remember.  Maybe we'll change the code in the future.
+
+But the second lambda, the one that checks if we are finished, is just passed along to the command and we never call it directly.  According to the library, it gets called exactly once per cycle.  If we put some code in there, it should run exactly once every cycle.
+
+Now, we can't guarantee that will be the behavior forever, so whatever we put inside this lambda can't cause a problem if it runs more than once, or doesn't run at all, in any given cycle.  But we can still take advantage of this behavior by leveraging it to send telemetry.
+
+Everything we send to Panels will be available to graph and view in Panels with any web browser on the same network as the robot.
+
+* Add some telemetry to the isFinished lambda:
 ```
         return cmdSetRPM(()->rpm, () -> {
             if(stableCount<STABLE_WHEN_AT_SETPOINT_COUNT)
-                Log.i("FTC20311", "stablecount = "+stableCount);
-            panelsTelemetry.addData("flywheel/measured rpm", getMeasuredRPM());
-            panelsTelemetry.addData("flywheel/requested rpm", stableRPM);
-            panelsTelemetry.addData("flywheel/stabilityCount", Math.min(stableCount, STABLE_WHEN_AT_SETPOINT_COUNT));
-            panelsTelemetry.addData("flywheel/isStable", isStable);
-            panelsTelemetry.addData("flywheel/isJammed", isJammed);
-            panelsTelemetry.addData("flywheel/PID P gain", pidP);
+                Log.i("FTC20311", "stableCount = "+stableCount);
+            panelsTelemetry.addData("FlywheelSubsystem/getMeasuredRPM", getMeasuredRPM());
+            panelsTelemetry.addData("FlywheelSubsystem/stableRPM", stableRPM);
+            panelsTelemetry.addData("FlywheelSubsystem/stableCount", Math.min(stableCount, STABLE_WHEN_AT_SETPOINT_COUNT));
+            panelsTelemetry.addData("FlywheelSubsystem/isStable", isStable);
+            panelsTelemetry.addData("FlywheelSubsystem/isJammed", isJammed);
+            panelsTelemetry.addData("FlywheelSubsystem/pidP", pidP);
             panelsTelemetry.update();
             return false;
         });
     }
 ```
+There's no need to calculate anythything.  `stableRPM` `stabilityCount`, `isStable`, and `isJammed` are all updated each cycle by periodic().  Panels only updates values a few times each second, so rapidly changing data like stableCount needs to be sent via the log.  However, logging a lot of data can eat up a lot of bandwidth, can even overflow the logs buffer.  It's important not to send unnecessary data, which is why we only send it when we're not stable.  This way we can see show the stableCount evolves and alter STABLE_WHEN_AT_SETPOINT_COUNT if we think it's necessary.  Once we've added everything we want to add, `panelsTelemetry.update()` pushes the data out to Panels.
 
-A few notes:
-* We return `false` so the command never finishes.
-* `stableRPM` is the current target RPM inside the subsystem (it comes from the supplier set by the command).
-* `panelsTelemetry.update()` pushes the data out to Panels.
+Telemetry updates are CPU intensive, so you shouldn't add or send data to panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely intendant of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a ".sendTelemetry(TelemetryManager panelsTelemetry)" method in the subsystem that was regularly called from the OpMode.
 
-# Add commands to bump the P gain up and down
+# Add cmdIncreaseP
 
-We want quick “nudge” buttons for tuning.  We're going to change `pidP` by about 2% each tap.
+We want to be able to increase and decrease `P` so we can tune it.  Rather than increasing or decreasing it by a fixed amount, we'll adjust it by 2% each time the command is called.  Notice this command can _not_ require the subsystem.  If it did, every time we increased `P`, it would cancel our tuning command.  That's why there's no `, this` in parameter list of `new InstantCommand`. 
 
-## Create cmdIncreaseP
-Add a new public command:
+* Add the new public command:
 
 ```
     public Command cmdIncreaseP() {
@@ -105,24 +124,6 @@ Add a new public command:
     }
 ```
 
-## Create cmdDecreaseP
-Add a new public command:
+* And now add a second, parallel, cmdDecreaseP.
 
-```
-    public Command cmdDecreaseP() {
-        return new InstantCommand(() -> {
-            pidP/=1.02;
-            basicPID.setP(pidP);
-        });
-    }
-```
-
-Notice that these are `InstantCommand`s: they do one quick action and then finish immediately.
-
-Compare what you've written against RESULT 26.
-
-
-
-
-
-
+Compare what you've written against [this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-cmdSetRPM%2C-cmdIncreaseP%2C-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
