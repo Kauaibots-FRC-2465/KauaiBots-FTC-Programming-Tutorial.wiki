@@ -39,4 +39,4 @@ Again, this command doesn't need to "require" the subsystem, because it's only w
 * Store `measuredRPM` into `lastVelocity` so the next cycle can compare to it.
 * Override isFinished() so the command ends once launchVelocityRiseCount is at least equal to minimumRiseCount
 
-Compare what you wrote against the final code for this lesson.
+Compare what you wrote [against the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/28-Write-resetStabilityTolerance%2C-setStabilityTolerance%2C-cmdWaitUntilStable%2C-cmdWaitLaunchStart.-and-cmdWaitLaunchEnd/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
