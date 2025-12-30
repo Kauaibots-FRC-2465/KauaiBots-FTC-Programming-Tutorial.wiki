@@ -41,11 +41,13 @@ In `initialize()`, we need to set the two suppliers that `periodic()` already us
 Inside initialize, write:
 
 ```
-            stableRPMSupplier = () -> rpm.getAsDouble();
-            motorVoltageSupplier = () -> {
-                basicPID.setSetPoint(rpm.getAsDouble());
-                double correction = basicPID.calculate(getMeasuredRPM());
-                return correction + kS + kV * rpm.getAsDouble();
+                stableRPMSupplier = rpm;
+                motorVoltageSupplier = () -> {
+                    double requestedRpm = rpm.getAsDouble();
+                    basicPID.setSetPoint(requestedRpm);
+                    double correction = basicPID.calculate(getMeasuredRPM());
+                    return correction + kS * Math.signum(requestedRpm) + kV * requestedRpm;
+                };
 ```
 We are not directly spinning the motor in this command.  The command only supplies the desired voltage through `motorVoltageSupplier` which is picked up by the `periodic()` we wrote earlier.
 
