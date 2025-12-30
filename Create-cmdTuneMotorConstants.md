@@ -131,7 +131,7 @@ The first paramter, `"FTC20311"`, is the **topic** of the log entry.  The Andrio
 * `.v` means **verbose**
 * `.wtf` is only use for errors that are really bad and should never, ever, happen.
 
-***
+Back to programming...
 
 * Reset `totalRPM`, `peakCount` and `measurementCount` back to `0` so we can collect another datapoint.  
 * Increase `requestedVoltage` by 1d.
