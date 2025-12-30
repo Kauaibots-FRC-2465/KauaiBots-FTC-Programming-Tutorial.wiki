@@ -1,11 +1,11 @@
-In the last few lessons we built the tools we need to *measure* kS and kV and even set a rough PID P value.  Now we're going to actually **use** those values to command the flywheel to spin at a target speed.
+In the last few lessons we built the tools we need to *measure* kS and kV and even set a rough PID P value.  Now we're going to use those values to command the flywheel to spin at a target speed.
 
 We're going to add two new commands:
 
-1. `cmdSetRPM(...)` — spin the flywheel to a target **RPM**
-2. `cmdSetIPS(...)` — spin the flywheel to a target **surface speed** in **inches per second** (IPS)
+1. `cmdSetRPM(...)` - spin the flywheel to a target **RPM**
+2. `cmdSetIPS(...)` - spin the flywheel to a target **surface speed** in **inches per second** (IPS)
 
-The cool part: `cmdSetIPS(...)` will just call `cmdSetRPM(...)` after converting units.
+We won't need to write the same thing twice: `cmdSetIPS(...)` will just call `cmdSetRPM(...)` after converting units.
 
 # Add cmdSetRPM
 
@@ -25,52 +25,37 @@ public Command cmdSetRPM(DoubleSupplier rpm, BooleanSupplier isFinished) {
 }
 ```
 
-
 This is the same pattern we've been using:
 * We return a `Command`
 * We create an anonymous class that extends `OverrideCommand`
-* We require `this` subsystem so no other flywheel command can run at the same time
+* We require `this` subsystem so no other flywheel command that alters the speed of the flywheel can run at the same time
 
 ## Override initialize()
 Inside the anonymous class, add:
 
 * `@Override public void initialize()`
-
 In `initialize()`, we need to set the two suppliers that `periodic()` already uses:
 * `stableRPMSupplier` — what RPM we'll consider “stable”
 * `motorVoltageSupplier` — the voltage we want to apply each loop
 
-Write:
+Inside initialize, write:
 
 ```
-        @Override
-        public void initialize() {
             stableRPMSupplier = () -> rpm.getAsDouble();
             motorVoltageSupplier = () -> {
                 basicPID.setSetPoint(rpm.getAsDouble());
                 double correction = basicPID.calculate(getMeasuredRPM());
                 return correction + kS + kV * rpm.getAsDouble();
-            };
-        }
 ```
-
-
-A few important notes:
-
-* We are *not* directly spinning the motor in this command.
-  * The command only supplies the desired voltage through `motorVoltageSupplier`.
-  * `periodic()` will read that supplier and actually call `flywheelMotor.setPower(...)`.
+We are not directly spinning the motor in this command.  The command only supplies the desired voltage through `motorVoltageSupplier` which is picked up by the `periodic()` we wrote earlier.
 
 * The voltage expression has three parts:
   1. `correction` from the PID (to fix error)
   2. `kS` (to overcome friction / constant torque)
   3. `kV * rpm` (the main speed-vs-voltage relationship)
 
-* We call `basicPID.setSetPoint(...)` every time.
-  * That's fine — it keeps the PID target synchronized with whatever `rpm` is currently supplying.
-
 ## Override isFinished()
-The caller decides when to stop by providing a `BooleanSupplier`.
+The caller decides when to stop by providing a `BooleanSupplier`, which we will just pass on.  The command can be ended in three ways: interrupting it (another Command that uses the same subsystem runs), canceling it (you can cancel any command if you have a reference to it or cancel all commands in the subsystem), or by returning `true` this `BooleanSupplier`. 
 
 Add:
 
@@ -81,13 +66,11 @@ Add:
         }
 ```
 
-That's it.  When this command ends (or is interrupted), the default command (`cmdStop`) will take over and stop the flywheel.
+That's it.  When this command ends (or is interrupted), either the next command will take over speed control, or the default command (`cmdStop`) will take over and stop the flywheel.
 
 # Add cmdSetIPS
 
-Many of the speeds we care about are really about the **surface velocity** of the flywheel.  That's because the ball touches the flywheel surface, not the motor shaft.
-
-So we'll accept inches/second (IPS) and convert to RPM.
+Sometimes it's more convenient to give the flywheel speed as a **surface velocity**.  So we'll write another command that accept inches/second (IPS) and convert to RPM.
 
 ## Create the method
 Add:
@@ -98,7 +81,6 @@ public Command cmdSetIPS(DoubleSupplier ips, BooleanSupplier isFinished) {
 }
 ```
 
-
 ### Why that conversion works
 * Flywheel circumference = `π * diameter` (inches per rotation)
 * rotations per second = `IPS / (π * diameter)`
@@ -108,11 +90,6 @@ So:
 
 `RPM = IPS / (π * diameter) * 60`
 
-And that's exactly what we are doing.
-
 # Compare your code
 
-Compare what you wrote against my example:
-
-[FlywheelSubsystem.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/23-Add-cmdSetRPM-and-cmdSetIPS/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
-
+Compare what you wrote against [my example.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/25-Create-cmdSetRPM-and-cmdSetIPS/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java)
