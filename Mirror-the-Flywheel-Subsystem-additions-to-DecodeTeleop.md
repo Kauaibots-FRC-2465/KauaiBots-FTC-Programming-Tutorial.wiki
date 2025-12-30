@@ -1,4 +1,5 @@
-* Put the FlywheelSubsystem VoltageSensor and variables under the PedroPathingSubsystem variable
+Following the example from the prior lesson,
+* Declare FlywheelSubsystem VoltageSensor variables with the same names used in the prior lesson under the PedroPathingSubsystem variable
 * Add the try/catch block for getting the voltage sensor
 * initials fs below pps
 
