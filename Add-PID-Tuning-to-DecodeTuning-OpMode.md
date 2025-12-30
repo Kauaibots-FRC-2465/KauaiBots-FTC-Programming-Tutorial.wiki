@@ -7,56 +7,30 @@ In the last lesson we created a `DecodeTuning` OpMode that can find motor consta
 
 ## Add new GamepadButtons
 
-We already have buttons for finding motor constants and stopping.  Now we need three more:
-* One to start/stop the tuning command while held
-* One to increase P
-* One to decrease P
+We already have buttons for finding motor constants and stopping.  Now we need one to start/stop the tuning command while held, one to increase P, and one to decrease P
 
-* Under the existing button member variables (`findMotorConstantsButton` and `stopButton`), add three more:
+* Under the existing button member variable declaration for `stopButton`, add `private GamepadButton`s for `tuneButton`, `increasePButton, and `decreasePButton`.
 
-```
-private GamepadButton tuneButton;
-private GamepadButton increasePButton;
-private GamepadButton decreasePButton;
-```
+* Under the existing assignment `stopButton = new GamepadButton`, add new assignments for each new button.  Use `SQUARE` (aka X) for `tuneButton` and `DPAD_UP`/`DPAD_DOWN` for  `increasePButton`/`decreasePButton`.
 
-## Create the new buttons in initialize()
+* Under the existing `stopButton.whenPressed` binding, add new bindings for `.whenHeld(fs.cmdTuneWithTelemetry(1500d))`, `.whenPressed(fs.cmdIncreaseP())`, and `.whenPressed(fs.cmdDecreaseP())`
 
-We want all of these on the driver's controller (`gamepad1`), so we'll create them using `driverGamepad`.
-
-* Just below the `stopButton = ...` line, add:
-```
-    tuneButton = new GamepadButton(driverGamepad, GamepadKeys.Button.SQUARE); // aka X
-    increasePButton = new GamepadButton(driverGamepad, GamepadKeys.Button.DPAD_UP);
-    decreasePButton = new GamepadButton(driverGamepad, GamepadKeys.Button.DPAD_DOWN);
-```
-
-## Bind the buttons to FlywheelSubsystem commands
-
-We already bind:
-* `findMotorConstantsButton` to `cmdFindMotorConstants()`
-* `stopButton` to `cmdStop()`
-
-Now add three more bindings:
-* Holding the tune button should run a tuning command at a target RPM
-* Pressing dpad up/down should adjust the PID P term
-
-* After the `stopButton.whenPressed(fs.cmdStop());` line, add:
-
-```
-    tuneButton.whenHeld(fs.cmdTuneWithTelemetry(1500d));
-    increasePButton.whenPressed(fs.cmdIncreaseP());
-    decreasePButton.whenPressed(fs.cmdDecreaseP());
-```
-
-`whenHeld(...)` schedules the command while you keep the button held down, and cancels it when you release the button.  That makes it a convenient way to "try tuning for a moment" without needing another stop button.
+`whenHeld(...)` schedules the command while you keep the button held down and cancels it when you release the button.  That makes it a convenient way to "try tuning for a moment" without needing to press the stop button.  There's a similarly named `whileHeld(...)`  The difference is that if the command ends on its own, whileHeld will reschedule it, where as whenHeld will not.  Both will interrupt the command when the button is released.
 
 # Test the code
 
 1. Deploy and run `2025 Decode Tuning`.
-2. Press Circle/B to make sure the flywheel is stopped.
-3. Hold Square/X to run the tuning command at 1500 RPM.
-4. While holding Square/X, press dpad up/down to adjust P and watch how the flywheel responds.
-5. Release Square/X to stop the tuning command.  Press Circle/B any time for a hard stop.
+1. Press `CROSS` to run to find the kS and kV constants.  We already did this, but doing this will also set a sane guess for P.  Otherwise, P would be 0, and impossible to adjust without manually putting a guess in the code. 
+1. Connect to the robot via Wi-Fi and ADB
+1. Open [Panels](http://192.168.43.1:8001).
+1. Make a new screen (use the hamburger menu at the upper right), and add 3 graph panels.
+1. Tap `Square`/`X` to run the tuning command at 1500 RPM.
+1. Variable should populate in the 3 graph panels.  Select both measured and requested RPM in one, P value in another, and stableCount in the third.
+1. Hold `Square`/`X` and observe the behavior of the measured RPM as you adjust P.  If you make P too high, the measured rpm graph will start to become very noisy, and you will hear the chain "fighting" itself as it oscillates around the desired velocity.  If you make P too low, it will not run at the right speed.
+1. Select a P that is high but doesn't cause noise, and add it to the code.
 
-Compare your file to the expected result.
+You should end up with something close to 
+
+```
+    private double pidP = 0.02;
+```
