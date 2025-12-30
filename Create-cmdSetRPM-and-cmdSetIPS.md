@@ -15,7 +15,7 @@ We want a command that:
 * continuously computes the voltage we should apply to the motor (PID + feedforward)
 
 ## Create the method
-Add this new public method to `FlywheelSubsystem` (near your other command factory methods like `cmdStop()` and `cmdFindMotorConstants()`):
+Add this new public method to `FlywheelSubsystem` below the `cmdFindMotorConstants` factory method:
 
 ```
 public Command cmdSetRPM(DoubleSupplier rpm, BooleanSupplier isFinished) {
