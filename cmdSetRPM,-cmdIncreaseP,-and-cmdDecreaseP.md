@@ -23,17 +23,25 @@ If the library has online documentation, check that first.  Good docs usually sh
 * how to get an instance
 * one or two short examples
 
-In this case, the online documenation isn't quite enough because it happens to be written in Kotlin, which is a different language that can interoperate with Java.  You can still learn a lot from them, including finding important keywords.  If the docs are missing or unclear, you can try finding a working example online or in the code of your own project.  One of the best ways to get help if the documentation fails you is to ask for it from another student, either in real life, the FTC Discord, or on Chief Delphi.  Of course, you can always ask a mentor for help.
+In this case, the online documentation isn't quite enough because Panels happens to be written in a language called Kotlin.  Kotlin can interoperate with Java, which is why it's possible to use Panels from Java.  You can still learn a lot from its online documentation, including finding important keywords.  
 
-In this case, you already have a perfect example hiding in the `pedroPathing/Tuning.java` file.
+If you look at the Panels documentation for [Graph](https://panels.bylazar.com/docs/com.bylazar.graph/), note it shows the line "private val panelsTelemetry = PanelsTelemetry.telemetry".  This is Kotlin, but the key here is PanelsTelemetry.telemetry.  You could learn about [Calling Kotlin from Java](https://kotlinlang.org/docs/java-to-kotlin-interop.html#static-methods), in which case you would learn that Kotlin classes often have an associated INSTANCE member variable, and from there you could type `PanelsTelemetry.INSTANCE.` and see that there is a `.getTelemetry` object that returns a TelemetryManager.
+
+But let's be honest.  That's a difficult way to figure it out.
+
+Often, a better way is just to figure out how other people did the same thing.  In this case, you already have a perfect example hiding in the `pedroPathing/Tuning.java` file.
 
 ```
+static TelemetryManager telemetryM;
+...
 telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
 ```
 
-When you know the feature name but not the exact method call, use **Ctrl-Shift-F** (Find in Files) and try different keywords.  For instance, you could search for "PanelsTelemetry" or "Panels Telemetry".  If you happen to know some text that is involved, that's often a good thing to search for.  Finding this particular answer is tough.  In this case, we already knew PedroPathing uses Panels.  And the PedroPathing documentation told us about the Drawing class it uses.  That's a searchable bit of text we can steal straight from documentation.  You can search for "class Drawing", which will take you to the Tuning.java file.  From there it's just a matter of detective work to find the relevant line of code.  Remember to keep an eye out for breadcrumbs like this, because sometimes you have to get creative to find answers.  It's important you copy any relevant imports.  You might even need to add dependences and imports to the Gradle files if the library is not already available to you.
+When you know the feature name but not the exact method call, press **shift** twice in a row (Find Eveywhere) and try different keywords.  In this case, you know that the documentation involves `PanelsTelemetry`, and searching for that term takes you straight to the PedroPathing example.
 
-Remember, you don't need to understand everything you see. You're just trying to find one example to get you going.
+If the docs are missing or unhelpful, you can try finding a working example online, too.  One of the best ways to get help if the documentation fails you is to ask for it from another student, either in real life, the FTC Discord, or on Chief Delphi.  Of course, you can always ask a mentor for help.  When you find an example, don't forget to copy any relevant imports.  If the example wasn't from your own project, you might even need to install a library by adding dependencies and possibly imports to the Gradle files.
+
+Remember, you don't need to understand everything you see. You just need to find an example to get you going.
 
 # Add a command to run the flywheel while streaming telemetry
 
