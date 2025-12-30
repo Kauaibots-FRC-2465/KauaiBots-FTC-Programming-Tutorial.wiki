@@ -9,13 +9,13 @@
     }
 ```
 
-* Add a new private local double `requestedVoltage`.
+* Add a new private member variable inside the anonymous class named `requestedVoltage`.
 * Add an `@Override` for `public void initialize()`
 
 We're going to start our test by applying 2 volts.  That enough to guarantee we break static friction, but not very high.  Because commands can be reused, we need to reset all the variables to their starting values inside of initialize().
 
-* Inside initiailize(), set requestedvoltage to 2
-* Set the class's `stableRPMSupplier` member `stop`.  We don't even know what RPM we will be spinning at.
+* Inside initiailize(), set requestedVoltage to 2
+* Set the class's `stableRPMSupplier` member to `stop`.  We don't even know what RPM we will be spinning at.
 * Set the class's `motorVoltageSupplier` member to a lambda that returns `requestedVoltage`.
 
 As soon as `initialize()` runs, the flywheel will spin up.
@@ -49,7 +49,7 @@ As we take measurements, we'll need to put them into an instance of the linear r
             private final SimpleRegression regression = new SimpleRegression();
 ```
 
-Continue resetting `totalRPM`, `lastRPM`, `peakCount`, and `measurementCount` to `0` inside of initialize().
+Return to initialize(), and continue by resetting the variables `totalRPM`, `lastRPM`, `peakCount`, and `measurementCount` to `0`.
 
 * Set them all at the same time with:
 
@@ -67,52 +67,74 @@ That's because lastRPM and totalRPM are `double` and `measurementCount` is an `i
 ```
 but that won't work because `(int) lastRPM = lastRPM` doesn't make any sense.  You can always split up the assignment into multiple lines if you can't figure out what order things should be in... single line assignment is just to save a little space on the screen.
 
-* Initialize  `lastRPM = 0` and `stabilityCount = 0` in `initialize()`
+* Initialize  `lastRPM = 0` and `peakCount = 0` in `initialize()`
 
 We also need to `clear()` the regression object to remove any data it had from a prior run:
 ```
                 regression.clear();
 ```
 
-Go back to the execute() override and
+Now we can return to the execute() override and
 
-* Add a new local `private double currentRPM` as set it equal to the currentRPM.  (Remember the helper function we wrote?)
-* Increment `stabilityCount` if `currentRPM` is less `lastRPM`.
-* set `lastRPM` to `currentRPM` for the next time through the loop
+* Add a new local `double measuredRPM` as set it equal to `getMeasuredRPM()`.
+Note that the `private` is missing.  This is a local variable: it doesn't belong to an instance of anything.  It will only stick around until the enclosing block is done executing, and then it will vanish.  Remember, if you make a local _class_ variable, that the class variable itself will vanish along with the reference it contains, but any object you created and assigned to that variable will only vanish if you didn't pass it out to another function that kept a copy of the reference for itself.
+* Increment `peakCount` if `measuredRPM` is less `lastRPM`.
+* set `lastRPM` to `measuredRPM` for the next time through the loop
 
-`stabilityCount` will now keep rising every time we see a higher velocity reading followed by a lower velocity reading.  We won't be stable until we've reached our counting threshold, so...
+`peakCount` will now keep rising every time we see a higher velocity reading followed by a lower velocity reading.  We won't be stable until we've reached our counting threshold, so...
 
-* Add a check that returns from the method if `stabilityCount` is less than the `TUNING_STABILITY_REQUIREMENT`
+* Add a check that returns from the method if `peakCount` is less than the `TUNING_STABILITY_REQUIREMENT`
 
-Returning here helps keep out code less complicated.  We could have turned the logic around and put everything else inside an if{} block, but this way we have one fewer block levels to deal with.  Next, we need a similar count to keep track of how many velocity measurements we have taken.
+Returning here helps keep out code less complicated.  If we don't have anything else to do, we might as well leave now.  We could have turned the logic around and put everything else inside an if{} block by writing...
 
-* Add to the anonymous class the private member variables `int measurementCount` and `double totalRPM` and a `private final int SAMPLES_TO_AVERAGE = 200`
-* In execute, now that we are stable, increase `totalRPM` by `currentRPM`
+```
+                if (measurementCount >= SAMPLES_TO_AVERAGE) {
+                   // do stuff here;
+                }
+   
+```
+
+but then we would just have one more level of indentation to deal with.
+
+Next, we need to start collecting and counting data points.
+
+* increase `totalRPM` by `measuredRPM`
 * Increment `measurementCount`
 * Add an `if` statement that returns from the method if `measurementCount` is less than `SAMPLES_TO_AVERAGE`
 
-At this point in the code, we have stabilized, and collected SAMPLES_TO_AVERAGE samples in totalRPM.  We just need add the datapoint into our linear regression object... which we don't have yet.  Go back to the anonymous class member varaiale list and add...
+Again, if we didn't return here, we'd be adding yet another level of indentation, making our code ever harder to read, even if it was correct.
 
-```
-            private final SimpleRegression regression = new SimpleRegression();
-```
-Remember, we need to reset every variable in initialize(), so...
+At this point in the code, we have stabilized and collected `SAMPLES_TO_AVERAGE` samples in `totalRPM`.  Now we can average the data and add it to `regression`.
 
-* In initialize(), add `regression.clear();`
-
-This will reset the regression object each time the command is run.
-
-* Back in execute(), add
 ```
                 regression.addData(totalRPM / measurementCount, requestedVoltage);
 ```
-This adds the average RPM to the x-axis, and the voltage we used on the y-axis.
-* Reset `stabilityCount`, `measurementCount`, and `totalRPM` all to `0`.
+
+This adds the average RPM to the x-axis, and the voltage used to get it on the y-axis.  Because this data collection process takes a while and we want to see what's going on, let's send some text to the log so we can watch the data being collected.  In Linux based operating systems, which Android is, there is a system-wide log that you can write to and read.  One of the programs used to read this log is called "logcat", and a copy of it runs inside of Android Studio.  You can see the log by clicking on the "cat" icon at the bottom-left of the screen, blue in the below photo because it is already selected:
+
+<img width="241" height="322" alt="image" src="https://github.com/user-attachments/assets/1d03ae21-6b6a-4da8-8c0b-b6032bc8ca51" />
+
+In the next column over there are several helpful buttons.  There's trashcan, pause, restart (when disconnected and you aren't getting any data), and a really useful one, "scroll to the end".  When you click this button, the log will scroll down as new data comes in automatically.  It's really useful for seeing what's happening as it happens.
+
+At the top of the logcat window there is a drop-down box to choose what device to monitor (`REV Robotics Control Hub v1.0` is what you want) and a filter textbox.  Only log entries that contain the text in this box will be shown.  We'll prefix all our log messages with `FTC20311` --- so if you type that into the filter box, you'll only see log messages from our code.  If you put extra unique tags in your log messages, you can filter to see just those tags.
+
+* Add the log line:
+                Log.i("FTC20311", "recorded (RPM <tab> volts) = " +
+                        totalRPM / measurementCount + "\t" + requestedVoltage);
+The first paramter, `"FTC20311"`, is the **topic** of the log entry.  The Andriod Studio version of logcat can't filter by just the topic, but other log readers can.  `Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
+* `.i` means **info**
+* `.w` means **warning**
+* `.e` means **error**
+* `.d` means **debug**
+* `.v` means **verbose**
+* `.wtf` is only use for errors that are really bad and should never, ever, happen.
+
+* Reset `totalRPM`, `peakCount` and `measurementCount` back to `0` so we can collect another datapoint.  
 * Increase `requestedVoltage` by 1d.
 
-Now we've reset all the counters and made the flywheel spin faster.  At this point, we'll have to go through the stability and sum process again, then we'll add another data point, and keep repeating.
+That's the end of `execute()`.  We have everything we need to repeatedly increase the voltage and collect data points as we go.
 
-Think about what we've done so far and see if predict how we'll stop this process and get a final result.
+Can you predict how we'll stop this process and get a final result?
 
 # Override isFinished()
 
@@ -127,17 +149,29 @@ We are ready to print our results.
 # Override onEnd(interrupted)
 
 * Add an `@Override` for `void end (boolean interrupted)`
-* Print the results.  Write:
+There's a chance that our command will be interrupted before it's finished.  If that happens, we don't want to print out garbage data, so we need to return if we know the process didn't run to completion.
+* Add an `if` statement that returns if `requestedVoltage` is less than or equal to 10d.
+* Print the results to logcat.  Write:
 ```
                 Log.i("FTC20311", "detected kS = " + regression.getIntercept());
                 Log.i("FTC20311", "detected kV = " + regression.getSlope());
 ```
-`Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
-* `.i` means **info**
-* `.w` means **warning**
-* `.e` means **error**
-* `.d` means **debug**
-* `.v` means **verbose**
-* `.wtf` is only use for errors that are really bad and should never, ever, happen.
 
-For now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdFindMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
+As a convenience while tuning, we can set `kS` and `kV` right here with our results.  That way we can move straight to tuning our PIDs, or testing the motor `kS` and `kV` results if we wish.  Write:
+```
+                if (kS == 0) kS = regression.getIntercept();
+                if (kV == 0) kV = regression.getSlope();
+```
+
+We'll also want to write out a sane guess for the PID's `P` term from this data.  Since we're going to need the PID very soon anyway, let's add it now so we can set the `P` term while we're here.  At the top of the subsystem class, under `// motor control`, add:
+```
+    private double pidP = 0;
+    private PIDController basicPID = new PIDController(pidP, 0, 0);
+```
+and then, back at the bottom of the `end()` override, add 
+```
+                if (pidP==0) basicPID.setP(pidP = kV*8);
+```
+Notice we're using right-associative assignment again.  First we set `pidP` to `kV*8`, and then we pass `pidP` into `basicPID.setP`.
+
+Whew!  That was a lot of work.  Subsystems are a lot to write.  Soon, we're going to test out some of these new commands, but, for now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdFindMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
