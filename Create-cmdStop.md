@@ -9,6 +9,6 @@ Earlier we set our default command to `cmdStop`.  Now we have what we need to wr
     }
 ```
 * Add an `@Override` for `public void initialize()`
-* Inside initialize, set `motorVoltageSupplier` to `stop`
+* Inside initialize, set `stableRPMSupplier` to `stop` and `motorVoltageSupplier` to `stop`.
 
 [Compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/21-Create-cmdStop/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
