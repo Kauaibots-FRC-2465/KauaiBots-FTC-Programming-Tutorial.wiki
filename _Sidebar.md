@@ -53,3 +53,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Find kS and kP](Find-kS-and-kP) 
 1. [Create cmdSetRPM and cmdSetIPS](Create-cmdSetRPM-and-cmdSetIPS)
 1. [Create cmdSetRPM, cmdIncreaseP, and cmdDecreaseP](cmdSetRPM,-cmdIncreaseP,-and-cmdDecreaseP)
+1. [Add PID Tuning to DecodeTuning OpMode](Add-PID-Tuning-to-DecodeTuning-OpMode)
