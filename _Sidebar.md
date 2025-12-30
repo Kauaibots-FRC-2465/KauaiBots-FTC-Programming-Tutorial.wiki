@@ -50,5 +50,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create cmdTuneMotorConstants](Create-cmdTuneMotorConstants)
 1. [Create a DecodeTuning OpMode](Create-a-DecodeTuning-OpMode)
 1. [Mirror the Flywheel Subsystem additions to DecodeTeleop](Mirror-the-Flywheel-Subsystem-additions-to-DecodeTeleop)
-1. [Tune kS, kP, and the PID's P](Tune-kS,-kP,-and-the-PID's-P) 
+1. [Find kS and kP](Find-kS-and-kP) 
 1. [Create cmdSetRPM and cmdSetIPS](Create-cmdSetRPM-and-cmdSetIPS)
