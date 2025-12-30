@@ -11,7 +11,7 @@ FlywheelSubsystem's `periodic()` will be responsible for:
     private double[] voltageHistory = {12d, 12d, 12d, 12d, 12d, 12d, 12d, 12d};
 ```
 
-The `d` means `double`.  You could also write 12.0.  The `[]` means that voltageHistory isn't just one double, it's several (an **array**) of them.  Arrays are similar to Lists, just a little more primitive: you can't make them longer without creating a new array.  But that's ok, we don't need our list to grow.  We're initializing it with 12d, because that's how many volts our battery will typically be.  Our goal is to shift all the values over by one slot, write in a new value that we measure in the first slot, then average the values.  That way the battery voltage we use in our calculations will be a short running average of measured values to reduce any measurement noise.
+The `d` means `double`.  You could also write 12.0.  The `[]` means that voltageHistory isn't just one double, it's several (an **array**) of them.  Arrays are similar to Lists, just a little more primitive: you can't make them longer without creating a new array.  But that's ok, we don't need our list to grow.  We're initializing it with 12d, because that's how many volts our battery will typically be.  Our goal is to shift all the values one index toward the end, write in a new value that we measure in the first (0) index, then average the values.  That way the battery voltage we use in our calculations will be a short running average of measured values to reduce any measurement noise.
 
 * Add another private member variable `double batteryVoltage = 12d`.
 
@@ -52,7 +52,7 @@ to the dependencies block of that file, then do a `Sync Project with Gradle File
 The motor is controlled by voltage, but we'll still need to get the RPM the flywheel is supposed to going so we know when it's stable.  We'll need to get the voltage that we want to apply to the motor.  But... from where?  Remember that this is a command-based library.  We don't actually know what command will be _supplying_ us with voltages yet.  Hmm... "_supply_"...  When someone is going to be giving you values, you should let them do it through a supplier!  So let's...
 
 * Create a new variable category comment at the top of the class called `// command inputs`
-* Create a default `private final DoubleSupplier stop` that just returns 0 and add it to the category, and two `private DoubleSuppplier` variables `stableRPMSupplier` and `motorVoltageSupplier` that are initialized to hold a reference to `stop`.  Write:
+* Create a default `private final DoubleSupplier stop` that just returns 0 and add it to the category, and two `private DoubleSupplier` variables `stableRPMSupplier` and `motorVoltageSupplier` that are initialized to hold a reference to `stop`.  Write:
 
 ```
     // command inputs
@@ -63,14 +63,13 @@ The motor is controlled by voltage, but we'll still need to get the RPM the flyw
 
 We want `stop` to be `final` so nobody changes `stop` to do something different.  We'll require our commands to update the other two variables with their own suppliers in their initialize(), so we made a comment about it to reminder ourselves of that later.
 
-* Create a `double motorVoltage` in `// motor control` to hold a copy of whatever is currently being applied to the motor.
+* Create a `double motorVoltage` in `// motor control` to hold the voltage is currently being applied to the motor.
 
 ```
     private double motorVoltage;
 ```
 
-* Create a `double stableRPM` in `// behavior Monitoring` to hold a copy of whatever is currently being applied to the motor.
-
+* Create a `double stableRPM` in `// behavior monitoring` to hold the current target RPM used to determine stability.
 ```
     // behavior monitoring
     private double stableRPM;
@@ -93,13 +92,16 @@ for (Double thisDouble : listOfDoubles) {...}
 * Loop through the list of `DcMotorEx` inside `flywheelMotors`.  Write:
 ```
         for (DcMotorEx flywheelMotor : flywheelMotors) {
+        }
 ```
-Now we need to send voltages to each `flywheelMotor`.  But there's a little trick we need to observe: the "power" we set on a motor isn't a voltage or a power, it is equivalent to a fraction of the _current battery voltage_.  The problem is that the battery voltage changes over time, and what we need to do is send an exact number of volts out.  We already calculated the `batteryVoltage`: how do we use it to find the fraction we need to send to each motor?  That's just the fraction of the _batteryVoltage_ that is _motorVoltage_, which is just...
+Now we need to send voltages to each `flywheelMotor`.  But there's a little trick we need to observe: the "power" we set on a motor isn't a voltage or a power, it is equivalent to a fraction of the _current battery voltage_.  The problem is that the battery voltage changes over time, and what we need to do is send an exact number of volts out.  We already calculated the `batteryVoltage`: how do we use it to find the fraction we need to send to each motor?  That's just the fraction of the _batteryVoltage_ that is _motorVoltage.
+
+* Inside the for loop write:
 ```
-            flywheelMotor._you figure out what to put here_(motorVoltage / batteryVoltage);
+            flywheelMotor.setPower(motorVoltage / batteryVoltage);
 ```
 
-We need to monitor to see if the motor has jammed.  We'll count how many times we see a driven motor not spin at some minimum rate, and when the count is at least equal to some threshold, we'll consider the flywheel jammed.  The loop runs about 50-100 times every second, so a count of 50 would mean we have been jammed for at least a half-second.  When we first apply power, it may take a moment for the flywheel to start spinning, and we don't want to consider that a jam.  Under the category `// Behavior Monitoring` add the new member variables `jamCount` to keep track of how many cycles we think we've been jammed for.  Add a 'isJammed' to remember whether or not we are jammed.  Also add some constants: `JAMMED_WHEN_COUNT_IS` to tell us how large we should let jamCount get before we consider ourselves jammed, and `JAMMED_WHEN_RPM_BELOW` which tells us how slow we need to be going to be before we count it as a jam event.  Write:
+We need to monitor to see if the motor has jammed.  We'll count how many times we see a driven motor not spin at some minimum rate, and when the count is at least equal to some threshold, we'll consider the flywheel jammed.  The loop runs about 50-100 times every second, so a count of 50 would mean we have been jammed for at least a half-second.  When we first apply power, it may take a moment for the flywheel to start spinning, and we don't want to consider that a jam.  Under the category `// behavior monitoring` add the new member variables `jamCount` to keep track of how many cycles we think we've been jammed for.  Add an 'isJammed' to remember whether or not we are jammed.  Also add some constants: `JAMMED_WHEN_COUNT_IS` to tell us how large we should let jamCount get before we consider ourselves jammed, and `JAMMED_WHEN_RPM_BELOW` which tells us how slow we need to be going to be before we count it as a jam event.  Add these to the top of the class in `// behavior monitoring`:
 ```
     private int jamCount = 0;
     private boolean isJammed = false;
@@ -109,11 +111,12 @@ We need to monitor to see if the motor has jammed.  We'll count how many times w
 
 `final` means that a variable cannot be reassigned after this initial assignment.  When we're talking about a _native type_, like `int`, that means the variable is effectively a constant.  We use ALL_CAPS_WITH_UNDERSCORES for constants.  Note that an object variable can also be made final, but that just means that the reference can't be changed, not that the object itself can't be manipulated.  Even though a variable that is non-native might be final, it's not automatically a constant.
 
-Back in `periodic()`, we'll need to see if the current velocity of the motor is below JAMMED_WHEN_RPM_BELOW.  We'll need to exclude the case where the motor is simply turned off.  The motor constant `kS` tells us how many volts it takes to get the motor moving at all.  Let's only check for jamming if we're at least at 2x that value.  We don't know what kS is right now, so for now, set it to 0 and we'll measure it later.  Go ahead and it, and another constant we'll need later, `kV`...
+Back in `periodic()`, we'll need to see if the current velocity of the motor is below JAMMED_WHEN_RPM_BELOW.  We'll need to exclude the case where the motor is simply turned off.  The motor constant `kS` tells us how many volts it takes to get the motor moving at all.  Let's only check for jamming if we're at least at 2x that value.  We don't know what kS is right now, so for now, set it to 0 and we'll measure it later.  Add `kS`, and another variable we'll need later, `kV`...
 * Add a private member doubles for `kS = 0` and `kV = 0` under `// motor control`.
 
 The DcMotorEx `getVelocity()` method works on counts per second, not RPM, so we'll write a utility method in a moment to convert it for us.  For now, let's just pretend we already wrote it, and write:
 ```
+        double measuredRPM = getMeasuredRPM();
         boolean possibleJam = (motorVoltage > kS * 2d && measuredRPM < JAMMED_WHEN_RPM_BELOW);
 ```
 
@@ -148,7 +151,16 @@ Here, we want the `jamCount` to go up if `possibleJam` is true, otherwise we wan
 
 Now let's go back and add almost identical code for determining if the flywheel is stable.
 
-* Under the `boolean possibleJam = ` line, add a new line for `boolean rpmWithinTolerance =` lisk so:
+* Add more member variables under `// behavior monitoring`:
+```
+    private int stableCount = 0;
+    private boolean isStable = false;
+    private final int STABLE_WHEN_AT_SETPOINT_COUNT = 6;
+    private double stabilityTolerance = 60;
+```
+Being below 1 rotation per second to consider something jammed is probably not going to change from flywheel design to flywheel design, but we'll let the tolerance be a variable so the user can adjust it if they want.  
+
+* Under the `boolean possibleJam = ` line, add a new line for `boolean rpmWithinTolerance =` that computes whether the measured RPM is within stabilityTolerance of the target stableRPM.
 
 ```
         boolean rpmWithinTolerance = Math.abs(_you decide what to put here_) < _and here_;
@@ -157,12 +169,24 @@ Now let's go back and add almost identical code for determining if the flywheel 
 * Under `jamCount =` add a parallel `stableCount =` statement.
 * Under `isJammed =` add a parallel `isStable =` statement.
  
-Finally, we need to write a quick function to return RPM.  There's a possibility this could be called before the user ever adds a motor.  If that happens, we'd crash if we don't catch it.  If there's no encoder motor, just return 0.  Write: 
+We need to write a quick function to return RPM.  There's a possibility this could be called before the user ever adds a motor.  If that happens, we'd crash if we don't catch it.  If there's no encoder motor, just return 0.  Write: 
 ```
-    private double getCurrentRPM() {
+    private double getMeasuredRPM() {
         if (encoderMotor == null) return 0;
         return encoderMotor.getVelocity() / countsPerFlywheelRotation * 60d;
     }
 ```
+
+The users of the library will want to be able to see the contents of isJammed and isStable, but we don't want them to have the ability to alter these variables from outside the subsystem.  Rather than make them public, we'll follow the standard Java practice of creating **getter** functions for them.
+
+* Write:
+
+```
+    public boolean getIsJammed() {
+        return isJammed;
+    }
+```
+
+* And then write a parallel version for isStable.
 
 Compare what you've written against [my example](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/19-Create-the-FlywheelSubsystem-periodic/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java).
