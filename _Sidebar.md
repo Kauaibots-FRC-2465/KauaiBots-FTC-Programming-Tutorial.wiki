@@ -52,3 +52,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Mirror the Flywheel Subsystem additions to DecodeTeleop](Mirror-the-Flywheel-Subsystem-additions-to-DecodeTeleop)
 1. [Find kS and kP](Find-kS-and-kP) 
 1. [Create cmdSetRPM and cmdSetIPS](Create-cmdSetRPM-and-cmdSetIPS)
+1. [Create cmdSetRPM, cmdIncreaseP, and cmdDecreaseP](cmdSetRPM,-cmdIncreaseP,-and-cmdDecreaseP)
