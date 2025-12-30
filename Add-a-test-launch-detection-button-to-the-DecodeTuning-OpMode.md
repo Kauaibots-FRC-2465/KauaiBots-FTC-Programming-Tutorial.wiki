@@ -49,6 +49,7 @@ We'll use function composition to do this.  Write:
 We want to spin the flywheel while we run the detection sequence, but we want the whole thing to stop once detection finishes.  This is exactly what `raceWith(...)` is for: it runs both commands at the same time, but as soon as one command ends, the other is canceled.  We can't include `launch` in our `.andThen()` sequence, because it never ends and we'd never even start detectLaunch.  `raceWith` will stop `launch` once `detectLaunch` has completed.  There is a related `.alongWith()` that doesn't cancel the slower Command.
 
 * write:
+```
         testLaunchDetectionButton.whenPressed(launch.raceWith(detectLaunch));
 ```
 
