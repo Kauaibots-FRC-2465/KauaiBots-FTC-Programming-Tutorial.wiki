@@ -67,16 +67,16 @@ is the unnamed equivalent of this:
 
 The problem with this is that anonymous class version is confusing because it has all those annoying unused lambdas floating around inside our subsystem source file.  We can avoid that mess by creating a new class called `OverrideCommand` that doesn't need any of those lambdas, but which still lets us override the interior of the method.  We are creating **syntactic sugar**.
 
-Add a new JavaClass to the TeamCode package called `OverrideCommand`, and modify it to look like this:
+Add a new Java Class to the `org.firstinspires.ftc.teamcode` package called `OverrideCommand` that extends `FunctionalCommand`, and modify it to look like this:
 ```
-    public class OverrideCommand extends FunctionalCommand {
-        public OverrideCommand(Subsystem... requirements) {
-           super (()->{},
-                   ()->{},
-                   (interrupted)->{},
-                   ()->false, requirements);
-        }
+public class OverrideCommand extends FunctionalCommand {
+    public OverrideCommand(Subsystem... requirements) {
+        super (()->{},
+                ()->{},
+                (interrupted)->{},
+                ()->false, requirements);
     }
+}
 ```
 
 Now we get all the benefits of writing a new class (we can instantiate new variables) with the compactness of using a helper class:
