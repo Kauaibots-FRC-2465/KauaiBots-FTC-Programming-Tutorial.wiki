@@ -48,7 +48,8 @@ Remember, you don't need to understand everything you see. You just need to find
 We already have `cmdSetRPM(...)`, which runs the flywheel based on a requested RPM and an `isFinished` supplier.  We'll build on that.
 
 ## Create cmdTuneWithTelemetry
-To tune the PID, we just need to be able to spin to a specific speed and watch the behavior of the flywheel at that speed.  We'll take the speed to test at as a parameter.
+To tune the PID, we just need to be able to spin to a specific speed and watch the behavior of the flywheel at that speed.  We'll take the speed to test at as a parameter.  Note this command won't end by itself, so you'll want to bind it in such a way that it only runs when a button is held down, or you'll have to interrupt or cancel the command.
+
 * Add a new public command:
 
 ```
@@ -77,7 +78,7 @@ But, remember, lambdas don't have to be that short.  They can include an entire 
             , () -> {
                     // You can do whatever you want here
                     // so long as you
-                return false
+                return false;
             });
 ```
 
@@ -87,7 +88,7 @@ But the second lambda, the one that checks if we are finished, is just passed al
 
 Now, we can't guarantee that will be the behavior forever, so whatever we put inside this lambda can't cause a problem if it runs more than once, or doesn't run at all, in any given cycle.  But we can still take advantage of this behavior by leveraging it to send telemetry.
 
-Everything we send to Panels will be available to graph and view in Panels with any web browser on the same network as the robot.
+We'll put our telemetry code inside the `isFinished` lambda because we expect `SolversLib` to call it exactly once per cycle.  Everything we send to Panels will be available to graph and view in Panels with any web browser on the same network as the robot.
 
 * Add some telemetry to the isFinished lambda:
 ```
@@ -105,13 +106,15 @@ Everything we send to Panels will be available to graph and view in Panels with 
         });
     }
 ```
+The strings, like "FlywheelSubsystem/stableRPM", don't mean anything.  You could put anything you want there.  I just chose this notation so I nkow what subsystem each value belongs to.
+
 There's no need to calculate anythything.  `stableRPM` `stabilityCount`, `isStable`, and `isJammed` are all updated each cycle by periodic().  Panels only updates values a few times each second, so rapidly changing data like stableCount needs to be sent via the log.  However, logging a lot of data can eat up a lot of bandwidth, can even overflow the logs buffer.  It's important not to send unnecessary data, which is why we only send it when we're not stable.  This way we can see show the stableCount evolves and alter STABLE_WHEN_AT_SETPOINT_COUNT if we think it's necessary.  Once we've added everything we want to add, `panelsTelemetry.update()` pushes the data out to Panels.
 
-Telemetry updates are CPU intensive, so you shouldn't add or send data to panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely intendant of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a ".sendTelemetry(TelemetryManager panelsTelemetry)" method in the subsystem that was regularly called from the OpMode.
+Telemetry updates are CPU intensive, so you shouldn't send data to panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely intendant of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a ".sendTelemetry(TelemetryManager panelsTelemetry)" method in the subsystem that was regularly called from the OpMode.
 
 # Add cmdIncreaseP
 
-We want to be able to increase and decrease `P` so we can tune it.  Rather than increasing or decreasing it by a fixed amount, we'll adjust it by 2% each time the command is called.  Notice this command can _not_ require the subsystem.  If it did, every time we increased `P`, it would cancel our tuning command.  That's why there's no `, this` in parameter list of `new InstantCommand`. 
+We want to be able to increase and decrease `P` so we can tune it.  Rather than increasing or decreasing it by a fixed amount, we'll adjust it by 2% each time the command is called.  This command cannot require the subsystem.  If it did, every time we increased `P`, it would cancel our tuning command.  That's why there's no `, this` in parameter list of `new InstantCommand`. 
 
 * Add the new public command:
 
@@ -124,6 +127,6 @@ We want to be able to increase and decrease `P` so we can tune it.  Rather than 
     }
 ```
 
-* And now add a second, parallel, cmdDecreaseP.
+* And now add a second, parallel, cmdDecreaseP that implements `pidP/=1.02;`.
 
 Compare what you've written against [this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-cmdSetRPM%2C-cmdIncreaseP%2C-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
