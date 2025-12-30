@@ -54,3 +54,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create cmdSetRPM and cmdSetIPS](Create-cmdSetRPM-and-cmdSetIPS)
 1. [Create cmdSetRPM, cmdIncreaseP, and cmdDecreaseP](cmdSetRPM,-cmdIncreaseP,-and-cmdDecreaseP)
 1. [Add PID Tuning to DecodeTuning OpMode](Add-PID-Tuning-to-DecodeTuning-OpMode)
+1. [Write resetStabilityTolerance, setStabilityTolerance, cmdWaitUntilStable, cmdWaitLaunchStart. and cmdWaitLaunchEnd](Write-resetStabilityTolerance,-setStabilityTolerance,-cmdWaitUntilStable,-cmdWaitLaunchStart.-and-cmdWaitLaunchEnd)
