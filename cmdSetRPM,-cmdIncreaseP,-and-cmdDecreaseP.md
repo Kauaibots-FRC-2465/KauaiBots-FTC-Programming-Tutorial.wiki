@@ -1,4 +1,4 @@
-We are going to start tuning the flywheel PID.  But tuning a PID without good telemetry is frustrating.  We’re going to add a few commands that:
+We are going to start tuning the flywheel PID.  To tune the PID, it's necessary to have telemetry so we can see how the flywheel is behaving.  We're going to add a few commands that:
 
 * Run the flywheel at a fixed RPM while streaming live data to Panels
 * Let us bump the PID P gain up and down while the flywheel is running
@@ -15,7 +15,7 @@ private TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry
 
 # Add a command to run the flywheel while streaming telemetry
 
-We already have `cmdSetRPM(...)`, which runs the flywheel based on a requested RPM and an `isFinished` supplier.  We’ll build on that.
+We already have `cmdSetRPM(...)`, which runs the flywheel based on a requested RPM and an `isFinished` supplier.  We'll build on that.
 
 ## Create cmdTuneWithTelemetry
 Add a new public command:
@@ -61,7 +61,7 @@ A few notes:
 
 # Add commands to bump the P gain up and down
 
-We want quick “nudge” buttons for tuning.  We’re going to change `pidP` by about 2% each tap.
+We want quick “nudge” buttons for tuning.  We're going to change `pidP` by about 2% each tap.
 
 ## Create cmdIncreaseP
 Add a new public command:
@@ -89,7 +89,7 @@ Add a new public command:
 
 Notice that these are `InstantCommand`s: they do one quick action and then finish immediately.
 
-Compare what you’ve written against RESULT 26.
+Compare what you've written against RESULT 26.
 
 
 
