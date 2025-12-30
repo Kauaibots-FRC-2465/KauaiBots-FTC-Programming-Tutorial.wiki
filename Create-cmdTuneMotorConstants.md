@@ -116,6 +116,8 @@ This adds the average RPM to the x-axis, and the voltage used to get it on the y
 
 In the next column over there are several helpful buttons.  There's trashcan, pause, restart (when disconnected and you aren't getting any data), and a really useful one, "scroll to the end".  When you click this button, the log will scroll down as new data comes in automatically.  It's really useful for seeing what's happening as it happens.
 
+<img width="518" height="110" alt="image" src="https://github.com/user-attachments/assets/3c94fd29-a67a-43ca-8046-e4d76f43e464" />
+
 At the top of the logcat window there is a drop-down box to choose what device to monitor (`REV Robotics Control Hub v1.0` is what you want) and a filter textbox.  Only log entries that contain the text in this box will be shown.  We'll prefix all our log messages with `FTC20311` --- so if you type that into the filter box, you'll only see log messages from our code.  If you put extra unique tags in your log messages, you can filter to see just those tags.
 
 * Add the log line:
