@@ -92,4 +92,4 @@ So:
 
 # Compare your code
 
-Compare what you wrote against [my example.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/25-Create-cmdSetRPM-and-cmdSetIPS/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java)
+Compare what you wrote against [my example.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/25-Create-cmdSetRPM-and-cmdSetIPS/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
