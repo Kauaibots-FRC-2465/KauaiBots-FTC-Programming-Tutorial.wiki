@@ -18,7 +18,7 @@ In a flywheel, there isn't much constant external torque, but it does exist: it'
 
 This is an important fact to keep in mind:  a lot of teams think that a heavier flywheel is always better.  But a heavier flywheel takes longer to spin up, and when it launches a ball, it still slows down, just not as much.  And crucially, it takes _just as much energy to return the flywheel to the prior speed_!  What a heavier flywheel does for you is to reduce the change in speed of the flywheel as the object launches.  You want just enough mass to be able to launch the ball at a sufficient speed, and no more.
 
-If you plot the speed of the flywheel vs the applied voltage, you can draw a mostly straight line through the values.  Here's a real plot I took from our robot:
+If you plot the applied voltage vs the speed of the flywheel, you can draw a mostly straight line through the values.  Here's a real plot I took from our robot:
 
 <img width="714" height="496" alt="image" src="https://github.com/user-attachments/assets/b38dae78-e0da-4d3b-ab2f-715115cd8a50" />
 
