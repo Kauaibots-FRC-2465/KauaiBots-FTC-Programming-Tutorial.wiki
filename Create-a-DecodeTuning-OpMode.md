@@ -1,8 +1,8 @@
 * Write a `DecodeTuning` OpMode that appears in the menu as `2025 Decode Tuning` under the group `20311`.
-* Add `VoltageSensor` variables named `controlHubVSensor`
+* Add a `VoltageSensor` variable named `controlHubVSensor`
 * Add a single FlywheelSubsystem named `fs`.  The flywheel has 28 counts per revolution, and is 3 inches in diameter.  Both motors should be reversed.
 * Add a `GamepadEx` named `driverGamepad`
-* Add `GamepadButtons` named `findMotorConstantsButton` and `stopButton`
+* Add `GamepadButton` instances named `findMotorConstantsButton` bound to `CROSS` and `stopButton` bound to `CIRCLE`.
 * Use this code to get the Control Hub voltage sensor:
 ```
         try {
@@ -14,7 +14,7 @@
         }
 
 ```
-* Bind the buttons via `whenPressed` to the appropriate commands
+* Bind the buttons via `whenPressed` to their intended commands
 
 Refer to `DecodeTeleop.java` if you need help.
 
