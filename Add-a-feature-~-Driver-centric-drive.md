@@ -75,14 +75,14 @@ We're going to assume that we are playing _red_ and that the robot is starting o
 ```
         pps = new PedroPathingSubsystem(hardwareMap, new Pose(0+17.2/2, 24, 0));
 ```
-The 17.2 represents the length of the robot.  The center of the robot is where the Pose is located.  We want it on the edge of the field in the x direction, and sitting on top of the first tile junction in the y direction.
+The 17.2 represents the length of the robot.  The center of the robot is where the Pose is located.  We want it on the edge of the field in the x direction, and sitting on top of the first tile junction in the y direction.  The heading is in radians, and in PedroPathing, 0 radians points in the +x direction which runs from the red player station to the blue player station (in Decode, anyway.)
 
 ## Bind the new button
 * Just below the `reorientButton =` line, write:
 ```
-        driverCentricButton = new GamepadButton(driverGamepad, GamepadKeys.Button.B);
+        driverCentricButton = new GamepadButton(driverGamepad, GamepadKeys.Button.CIRCLE); // aka B
 ```
-Here we are simply creating a GamepadButton for the driver's **B** button and giving it the name `driverCentricButton`.
+Here we are simply creating a GamepadButton for the driver's circle/B button and giving it the name `driverCentricButton`.
 
 ## Add an instance of cmdGoDriverCentric
 * Just below the `Command goFieldOriented =` we wrote last time, write:
@@ -108,17 +108,17 @@ Now we're standing in the red driving position.
 
 ## Modify the reorientButton binding so we can get back to field-oriented drive.
 Once we switch to driver-centric mode, the field-oriented command will be canceled.  If we want to get back to it, we'll have to have a button for it.  We'll modify the reorient button so that it takes us back to field-oriented mode at the same time it reorients.
-* Right after `reorientButton.whenPressed(reorient)` and before the `;` write:
+* Replace the line `reorientButton.whenPressed(reorient);` with:
 ```
-.whenPressed(goFieldOriented)
+        reorientButton.whenPressed(reorient).whenPressed(goFieldOriented);
 ```
-This causes both commands to fire, not just one.
+These operations are **chained**.  That is, each method returns the same object it was called upon.  (It returns `this`.)  Not all API methods support chaining, but these methods do.  Every call to whenPressed adds another action.  You cannot remove actions.  This causes both commands to fire, not just one.
 
 ## A note on .andThen for those of you who know about that
 It turns out we can chain commands together.  You might be tempted to write... `Command reorient = pps.cmdSetFieldForwardDirection().andThen(pps.cmdGoFieldOriented(...));` but this won't work.  The reason it won't work is that `cmdGoFieldOriented` never ends unless it is interrupted.  And because reorient contains `cmdGoFieldOriented`, that means reorient would never end.  And commands cannot interrupt themselves, so reorient couldn't run again because it would already be running.  Adding `.whenPressed(goFieldOriented)` causes both commands to be scheduled separately when the button is pressed: `reorient` is instant, and runs again, and `goFieldOriented` only runs if it wasn't already running.
 
 ## Bind goDriverCentric to driverCentricButton
-After `reorientButton.whenPressed(reorient);`, write:
+After `reorientButton.whenPressed(reorient).whenPressed(goFieldOriented);`, write:
 ```
         driverCentricButton.whenPressed(goDriverCentric);
 ```
