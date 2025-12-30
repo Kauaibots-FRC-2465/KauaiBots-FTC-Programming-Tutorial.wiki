@@ -39,8 +39,8 @@ Again, this command doesn't need to "require" the subsystem, because it's only w
 
 1. Read the current RPM into a local `double measuredRPM`
 1. If either:
-  * the RPM is rising (current RPM > last RPM), OR
-  * the flywheel is already stable (`isStable` is true)
+  1. the RPM is rising (current RPM > last RPM), OR
+  1. the flywheel is already stable (`isStable` is true)
   then increment `launchVelocityRiseCount`.
 
 1. Finally, store `measuredRPM` into `lastVelocity` so the next cycle can compare to it.
