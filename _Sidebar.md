@@ -49,4 +49,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create cmdStop](Create-cmdStop)
 1. [Create cmdTuneMotorConstants](Create-cmdTuneMotorConstants)
 1. [Create a DecodeTuning OpMode](Create-a-DecodeTuning-OpMode)
-1. [Mirror-the-Flywheel-Subsystem-additions-to-the-DecodeTeleop](Mirror-the-Flywheel-Subsystem-additions-to-the-DecodeTeleop)
+1. [Mirror the Flywheel Subsystem additions to DecodeTeleop](Mirror-the-Flywheel-Subsystem-additions-to-DecodeTeleop)
