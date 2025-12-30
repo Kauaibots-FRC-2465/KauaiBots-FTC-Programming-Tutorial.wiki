@@ -1,5 +1,3 @@
-# Override initialize()
-
 * Add a new public Command cmdFindMotorConstants
 ```
     public Command cmdFindMotorConstants() {
@@ -9,12 +7,12 @@
     }
 ```
 
-* Add a new private member variable inside the anonymous class named `requestedVoltage`.
+* Add a new private member double inside the anonymous class named `requestedVoltage`.
 * Add an `@Override` for `public void initialize()`
 
 We're going to start our test by applying 2 volts.  That enough to guarantee we break static friction, but not very high.  Because commands can be reused, we need to reset all the variables to their starting values inside of initialize().
 
-* Inside initiailize(), set requestedVoltage to 2
+* Inside initialize(), set requestedVoltage to `2d`.
 * Set the class's `stableRPMSupplier` member to `stop`.  We don't even know what RPM we will be spinning at.
 * Set the class's `motorVoltageSupplier` member to a lambda that returns `requestedVoltage`.
 
@@ -44,7 +42,7 @@ Once we believe we the flywheel is stable, we need to take several hundred veloc
             private final int SAMPLES_TO_AVERAGE = 200;
 ```
 
-As we take measurements, we'll need to put them into an instance of the linear regression class.  the Apache Commons Math library class that does linear regression is called `SimpleRegression`.  Add:
+As we take measurements, we'll need to put them into an instance of the linear regression class.  The Apache Commons Math library class that does linear regression is called `SimpleRegression`.  Add:
 ```
             private final SimpleRegression regression = new SimpleRegression();
 ```
@@ -66,8 +64,6 @@ That's because lastRPM and totalRPM are `double` and `measurementCount` is an `i
                 peakCount = measurementCount = (int) totalRPM = lastRPM = 0;
 ```
 but that won't work because `(int) lastRPM = lastRPM` doesn't make any sense.  You can always split up the assignment into multiple lines if you can't figure out what order things should be in... single line assignment is just to save a little space on the screen.
-
-* Initialize  `lastRPM = 0` and `peakCount = 0` in `initialize()`
 
 We also need to `clear()` the regression object to remove any data it had from a prior run:
 ```
@@ -121,8 +117,10 @@ In the next column over there are several helpful buttons.  There's trashcan, pa
 At the top of the logcat window there is a drop-down box to choose what device to monitor (`REV Robotics Control Hub v1.0` is what you want) and a filter textbox.  Only log entries that contain the text in this box will be shown.  We'll prefix all our log messages with `FTC20311` --- so if you type that into the filter box, you'll only see log messages from our code.  If you put extra unique tags in your log messages, you can filter to see just those tags.
 
 * Add the log line:
+```
                 Log.i("FTC20311", "recorded (RPM <tab> volts) = " +
                         totalRPM / measurementCount + "\t" + requestedVoltage);
+```
 The first paramter, `"FTC20311"`, is the **topic** of the log entry.  The Andriod Studio version of logcat can't filter by just the topic, but other log readers can.  `Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
 * `.i` means **info**
 * `.w` means **warning**
@@ -133,7 +131,7 @@ The first paramter, `"FTC20311"`, is the **topic** of the log entry.  The Andrio
 
 Back to programming...
 
-* Reset `totalRPM`, `peakCount` and `measurementCount` back to `0` so we can collect another datapoint.  
+* Reset `totalRPM`, `peakCount` and `measurementCount` back to `0` so we recheck stability and collect new datapoints.  
 * Increase `requestedVoltage` by 1d.
 
 That's the end of `execute()`.  We have everything we need to repeatedly increase the voltage and collect data points as we go.
@@ -150,11 +148,11 @@ We can end the data collection process when the voltage has risen high enough.  
 
 We are ready to print our results.
 
-# Override onEnd(interrupted)
+# Override end(interrupted)
 
-* Add an `@Override` for `void end (boolean interrupted)`
+* Add an `@Override` for `public void end (boolean interrupted)`
 There's a chance that our command will be interrupted before it's finished.  If that happens, we don't want to print out garbage data, so we need to return if we know the process didn't run to completion.
-* Add an `if` statement that returns if `requestedVoltage` is less than or equal to 10d.
+* Add an `if` statement that returns if interrupted is true
 * Print the results to logcat.  Write:
 ```
                 Log.i("FTC20311", "detected kS = " + regression.getIntercept());
@@ -172,7 +170,7 @@ We'll also want to write out a sane guess for the PID's `P` term from this data.
     private double pidP = 0;
     private PIDController basicPID = new PIDController(pidP, 0, 0);
 ```
-and then, back at the bottom of the `end()` override, add 
+Not we have to put the `pidP` assignment before the PIDController use of `pidP`, since field initializers run top-to-bottom.  Back at the bottom of the `end()` override, add 
 ```
                 if (pidP==0) basicPID.setP(pidP = kV*8);
 ```
