@@ -1,70 +1,39 @@
-In this lesson we’re going to build a quick “launch detection test” inside DecodeTuning.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we need an OpMode that can run those commands and print timestamps so we can see if our detection logic works.
-
-Students are responsible for adding any imports needed.
+We don't yet have a BallHandlingSubsystem to handle our new flywheel subsystem, so we’re going to build a quick launch detection test inside DecodeTuning.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we need just need to build a command to tie them all together so we can see if our detection logic works.
 
 # Modify DecodeTuning.java
 
-## Add a new button to trigger the test
-We want a button that runs our launch detection sequence without interfering with the existing tuning controls.
+* Add a new `GamepadButton testLaunchDetectionButton` to the class.
+* In `initialize()`, assign it to the `LEFT_BUMPER`
 
-* Add a new member variable:
-cpp
-Copy code
-private GamepadButton testLaunchDetectionButton;
-css
-Copy code
+# Create a small logging command
+Let's add the ability to quickly print debug messages.  At the bottom of the class, add this command:
 
-* In `initialize()`, create the button.  Use the left bumper:
-ini
-Copy code
-    testLaunchDetectionButton = new GamepadButton(driverGamepad, GamepadKeys.Button.LEFT_BUMPER);
-vbnet
-Copy code
-
-## Create a small logging command
-We’re going to print messages into logcat at key moments.  We want these messages to be written by commands so we can insert them into a command sequence.
-
-* Add a new helper method at the bottom of the class:
-pgsql
-Copy code
+```
 public Command cmdLog (String info) {
     return new InstantCommand(()-> Log.i("FTC20311", info));
 }
-sql
-Copy code
+```
 
-This returns a command that logs a single message and ends immediately.
-
-## Create the commands used for the test
-Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run while you are actually firing.  At the moment we don’t have firing logic yet, so we need to simulate the “we’re already running” part of the sequence.
-
-If we start watching for launch immediately after scheduling a spin-up, the flywheel RPM hasn’t had time to become clean and stable.  The velocity signal is noisy, and right at startup that noise alone can cause:
-* `cmdWaitLaunchStart(...)` to trigger early (it sees a dip), and then
-* `cmdWaitLaunchEnd(...)` to trigger early (it sees a rise)
-
-So we insert a short delay before we start watching the “launch” conditions.  This delay is not for “convenience” — it is required to prevent false triggers when used without real firing logic.
-
-### Create a command that keeps the flywheel spinning
-* Create a command named `launch` that spins the flywheel at 1500 RPM and never ends:
-rust
-Copy code
+# Create a `launch` command that spins the flywheel at 1500 RPM.
+```
     Command launch = fs.cmdSetRPM(()->1500, ()->false);
-markdown
-Copy code
+```
 
-### Create the detection sequence
-* Create a command named `detectLaunch` that performs our detection sequence:
-  * Wait long enough for the flywheel’s measured velocity to stop immediately triggering the launch logic
-  * Wait until the flywheel is stable
+# Create a `detectLaunch` Command
+
+Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run at the moment you decide to launch an object.  In that case, the flywheel is already spinning and you provide cmdWaitLaunchStart.  At the moment we don’t have firing logic yet, so we need insert a small delay before running these commands, so they don't false trigger noise from the isStable already being true while stopped.
+
+We want our command to:
+  * Wait 50ms, just long enough for the flywheel's isStable flag to turn false
+  * run cmdWaitUntilStable
   * Log “stable”
-  * Wait for launch start (drop by at least 200 RPM from 1500)
+  * run cmdWaitLaunchStart expecting a 200 RPM drop from 1500 rpm
   * Log “launch started”
-  * Wait for launch end (recovery for 5 cycles)
+  * Wait for launch end (5 cycles of rise)
   * Log “launch ended”
 
-Write:
-pgsql
-Copy code
+We'll use function composition to do this.  Write:
+```
     Command detectLaunch =
         new WaitCommand(50).andThen(
         fs.cmdWaitUntilStable(),
@@ -73,30 +42,38 @@ Copy code
         cmdLog("Launch started at "+System.nanoTime()),
         fs.cmdWaitLaunchEnd(5),
         cmdLog("Launch ended at "+System.nanoTime()));
-vbnet
-Copy code
+```
+.andThen( is the same as writing `new SequentialCommandGroup(cmd1, cmd2, cmd3 ...);`  Each command will be scheduled when the previous command finishes.
 
-Notes:
-* `WaitCommand(50)` is here to avoid false triggers caused by startup measurement noise, since we don’t have real firing logic yet.
-* `System.nanoTime()` gives a high-resolution timestamp.  We’re not doing math with it yet — we just want to see ordering and rough timing.
-* `.andThen(...)` runs the listed commands in order.
+# Bind `testLaunchDetectionButton` so it runs a **race** between the flywheel spin command and the detection sequence
+We want to spin the flywheel while we run the detection sequence, but we want the whole thing to stop once detection finishes.  This is exactly what `raceWith(...)` is for: it runs both commands at the same time, but as soon as one command ends, the other is canceled.  We can't include `launch` in our `.andThen()` sequence, because it never ends and we'd never even start detectLaunch.  `raceWith` will stop `launch` once `detectLaunch` has completed.  There is a related `.alongWith()` that doesn't cancel the slower Command.
 
-## Bind the test button
-We want to spin the flywheel while we run the detection sequence, but we want the whole thing to stop once detection finishes.  This is exactly what `raceWith(...)` is for: it runs both commands at the same time and ends the combined command when either one ends.
+* write:
+        testLaunchDetectionButton.whenPressed(launch.raceWith(detectLaunch));
+```
 
-* Bind left bumper so it runs the flywheel spin command “raced” with the detection sequence:
-less
-Copy code
-    testLaunchDetectionButton.whenPressed(launch.raceWith(detectLaunch));
-kotlin
-Copy code
+We could have written this as one very long command, but it would have been hard to read.  It's better to break up your commands into named pieces so you don't end up with a "rats' nest" of commands.  That would have looked like this:
+
+```
+        testLaunchDetectionButton.whenPressed(
+                fs.cmdSetRPM(()->1500, ()->false).raceWith(
+                    new WaitCommand(50).andThen(
+                    fs.cmdWaitUntilStable(),
+                    cmdLog("Stable "+System.nanoTime()),
+                    fs.cmdWaitLaunchStart(1500, 200),
+                    cmdLog("Launch started at "+System.nanoTime()),
+                    fs.cmdWaitLaunchEnd(5),
+                    cmdLog("Launch ended at "+System.nanoTime()))
+                ));
+```
 
 Now deploy and run DecodeTuning.
-1) Press left bumper to start the test.
-2) Launch a ball by hand (or by running your feeder subsystem if you already have it).
-3) Watch logcat for:
+1. Preload a ball so it's not quite touching the launcher
+2. Press left bumper to start the test.
+3. Run the injection wheel forward by hand carefully so as not to get your hand caught in the flywheel
+4. Watch logcat for:
    * Stable ...
    * Launch started at ...
    * Launch ended at ...
 
-Compare your file to the final code for this lesson.
+[Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/29-Add-a-test-launch-detection-button-to-the-DecodeTuning-OpMode/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTuning.java)
