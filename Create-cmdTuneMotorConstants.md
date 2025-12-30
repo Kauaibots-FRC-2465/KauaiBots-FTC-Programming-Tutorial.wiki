@@ -1,8 +1,8 @@
 # Override initialize()
 
-* Add a new public Command cmdTuneMotorConstants
+* Add a new public Command cmdFindMotorConstants
 ```
-    public Command cmdTuneMotorConstants() {
+    public Command cmdFindMotorConstants() {
         return new OverrideCommand(this) {
             
         };
@@ -15,6 +15,7 @@
 We're going to start our test by applying 2 volts.  That enough to guarantee we break static friction, but not very high.  Because commands can be reused, we need to reset all the variables to their starting values inside of initialize().
 
 * Inside initiailize(), set requestedvoltage to 2
+* Set the class's `stableRPMSupplier` member `stop`.  We don't even know what RPM we will be spinning at.
 * Set the class's `motorVoltageSupplier` member to a lambda that returns `requestedVoltage`.
 
 As soon as `initialize()` runs, the flywheel will spin up.
@@ -25,15 +26,53 @@ Now we need to collect data and increase the voltage in `execute`.
 
 * Add an `@Override` for `public void execute()`
 
-We need to know when the flywheel becomes stable before we take a velocity reading.  Velocity readings are naturally a bit noisy, but as the wheel spins up, the velocity will constantly increase.  Once the flywheel reaches full speed, velocity readings will start to bounce around their average value.  We can know that the flywheel is stable simply by watching for the velocity to drop, counting how many times we see it happen, and assuming we are stable once we've seen the velocity drop enough times.  It's necessary to see several velocity drops so we don't accidentally trigger on noise right when the motor starts or when it is almost, but not quite, at equilibrium.  To do this, we'll need variables for holding a counter, a constant to compare it to, and the last velocity of the motor.
+We need to know when the flywheel becomes stable before we take a velocity reading.  Velocity readings are naturally a bit noisy, but as the wheel spins up, the velocity will constantly increase.  Once the flywheel reaches full speed, velocity readings will start to bounce around their average value.  We can know that the flywheel is stable simply by watching for the velocity to drop, counting how many times we see the measured RPM peak, and assuming we are stable once we've seen the enough velocity peaks.  It's necessary to see several velocity peaks so we don't accidentally trigger on noise right when the motor starts or when it is almost, but not quite, at equilibrium.  To do this, we'll need variables for holding the last cycle's measured RPM, a peak counter, and a constant to compare it to.
 
-* Add to the anonymous class the private member variables `double lastRPM` and `final int TUNING_STABILITY_REQUIREMENT = 10`
-* Add to the `FlywheelSubsystem` class the private member variable `int stabilityCount = 0` under `// Behavior Monitoring` 
-  This is so we can monitor it from outside the command.  Other commands will need to use it anyway.
+* Add these variables to top of the anonymous class
 
-Go back to initialize() and
+```
+            private double lastRPM;
+            private int peakCount;
+            private final int TUNING_STABILITY_REQUIREMENT = 10;
+```
 
-* Reset `lastRPM = 0` and `stabilityCount = 0` in `initialize()`
+Once we believe we the flywheel is stable, we need to take several hundred velocity reading and average them all together.  Add:
+
+```
+            private int measurementCount;
+            private double totalRPM;
+            private final int SAMPLES_TO_AVERAGE = 200;
+```
+
+As we take measurements, we'll need to put them into an instance of the linear regression class.  the Apache Commons Math library class that does linear regression is called `SimpleRegression`.  Add:
+```
+            private final SimpleRegression regression = new SimpleRegression();
+```
+
+Continue resetting `totalRPM`, `lastRPM`, `peakCount`, and `measurementCount` to `0` inside of initialize().
+
+* Set them all at the same time with:
+
+```
+                totalRPM = lastRPM = peakCount = measurementCount = 0;
+```
+
+Assignment is **right associative**, which means that it works right-to-left.  First Java assigns 0 to `measurementCount`.  It then assigns `measurementCount` (which is 0) to `peakCount`, etc.  Notice that if you put the `integers` on the right and the `doubles` on the left, java won't complain, but if you put the `doubles` on the right and the `integers` on the left, Java will complain because they can't be auto cast.
+```
+                peakCount = measurementCount = totalRPM = lastRPM = 0; // You'll get an error
+```
+That's because lastRPM and totalRPM are `double` and `measurementCount` is an `int`.  Java wants to see the `double` cast to an `int`, and you might try
+```
+                peakCount = measurementCount = (int) totalRPM = lastRPM = 0;
+```
+but that won't work because `(int) lastRPM = lastRPM` doesn't make any sense.  You can always split up the assignment into multiple lines if you can't figure out what order things should be in... single line assignment is just to save a little space on the screen.
+
+* Initialize  `lastRPM = 0` and `stabilityCount = 0` in `initialize()`
+
+We also need to `clear()` the regression object to remove any data it had from a prior run:
+```
+                regression.clear();
+```
 
 Go back to the execute() override and
 
@@ -47,8 +86,7 @@ Go back to the execute() override and
 
 Returning here helps keep out code less complicated.  We could have turned the logic around and put everything else inside an if{} block, but this way we have one fewer block levels to deal with.  Next, we need a similar count to keep track of how many velocity measurements we have taken.
 
-* Add to the anonymous class the private member variables `int measurementCount` and `double velocitySum` and a `private final int SAMPLES_TO_AVERAGE = 200`
-* Set `measurementCount` and `totalRPM` to 0 in `initialize()`
+* Add to the anonymous class the private member variables `int measurementCount` and `double totalRPM` and a `private final int SAMPLES_TO_AVERAGE = 200`
 * In execute, now that we are stable, increase `totalRPM` by `currentRPM`
 * Increment `measurementCount`
 * Add an `if` statement that returns from the method if `measurementCount` is less than `SAMPLES_TO_AVERAGE`
@@ -102,4 +140,4 @@ We are ready to print our results.
 * `.v` means **verbose**
 * `.wtf` is only use for errors that are really bad and should never, ever, happen.
 
-For now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdTuneMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
+For now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdFindMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
