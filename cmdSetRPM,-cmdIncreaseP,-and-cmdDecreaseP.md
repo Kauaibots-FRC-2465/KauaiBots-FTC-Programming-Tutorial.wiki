@@ -5,13 +5,35 @@ We are going to start tuning the flywheel PID.  To tune the PID, it's necessary 
 
 # Add Panels telemetry support to FlywheelSubsystem
 
-## Add a telemetry member variable
+## Add a new telemetry member variable
 Add a new category comment `// Telemetry` near the other categories at the top of the class, and add a member variable under it to get the Panels telemetry instance:
 
 ```
 // Telemetry
 private TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 ```
+
+We know we wanted to use Panels telemetry, but how could you have found out about `TelemetryManager` and `PanelsTelemetry.INSTANCE.getTelemetry()`?
+
+In Java, you usually don’t have to guess how to call a library.  You can almost always find one real example and copy the pattern.
+
+## Start with the official docs
+If the library has online documentation, check that first.  Good docs usually show:
+* what class you should use
+* how to get an instance
+* one or two short examples
+
+In this case, the online documenation isn't quite enough because it happens to be written in Kotlin, which is a different language that can interoperate with Java.  You can still learn a lot from them, including finding important keywords.  If the docs are missing or unclear, you can try finding a working example online or in the code of your own project.  One of the best ways to get help if the documentation fails you is to ask for it from another student, either in real life, the FTC Discord, or on Chief Delphi.  Of course, you can always ask a mentor for help.
+
+In this case, you already have a perfect example hiding in the `pedroPathing/Tuning.java` file.
+
+```
+telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
+```
+
+When you know the feature name but not the exact method call, use **Ctrl-Shift-F** (Find in Files) and try different keywords.  For instance, you could search for "PanelsTelemetry" or "Panels Telemetry".  If you happen to know some text that is involved, that's often a good thing to search for.  Finding this particular answer is tough.  In this case, we already knew PedroPathing uses Panels.  And the PedroPathing documentation told us about the Drawing class it uses.  That's a searchable bit of text we can steal straight from documentation.  You can search for "class Drawing", which will take you to the Tuning.java file.  From there it's just a matter of detective work to find the relevant line of code.  Remember to keep an eye out for breadcrumbs like this, because sometimes you have to get creative to find answers.  It's important you copy any relevant imports.  You might even need to add dependences and imports to the Gradle files if the library is not already available to you.
+
+Remember, you don't need to understand everything you see. You're just trying to find one example to get you going.
 
 # Add a command to run the flywheel while streaming telemetry
 
