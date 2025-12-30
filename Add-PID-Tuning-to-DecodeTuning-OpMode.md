@@ -24,10 +24,10 @@ We already have buttons for finding motor constants and stopping.  Now we need o
 1. Connect to the robot via Wi-Fi and ADB
 1. Open [Panels](http://192.168.43.1:8001).
 1. Make a new screen (use the hamburger menu at the upper right), and add 3 graph panels.
-1. Tap `Square`/`X` to run the tuning command briefly in order to send telemetry to Panels.
-1. Variables should populate in the 3 graph panels.  Select both measured and requested RPM in one, P value in another, and stableCount in the third.
+1. Momentarilly hold `Square`/`X` to run the tuning command briefly in order to send telemetry to Panels.
+1. Variables should populate in the 3 graph panels.  Select both `getMeasuredRPM` and `stableRPM` in one, `pidP` in another, and `stableCount` in the third.
 1. Hold `Square`/`X` and observe the behavior of the measured RPM as you adjust P.  If you make P too high, the measured rpm graph will start to become very noisy, and you will hear the chain "fighting" itself as it oscillates around the desired velocity.  If you make P too low, it will not run at the right speed.
-1. Select a P that is high but doesn't cause noise, and add it to the code.
+1. Select a P that is high but doesn't cause noise and add it to the code.
 
 You should end up with something close to 
 
