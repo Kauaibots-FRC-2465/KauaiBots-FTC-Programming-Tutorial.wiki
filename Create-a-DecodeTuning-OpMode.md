@@ -1,8 +1,8 @@
 * Write a `DecodeTuning` OpMode that appears in the menu as `2025 Decode Tuning` under the group `20311`.
 * Add `VoltageSensor` variables named `controlHubVSensor`
 * Add a single FlywheelSubsystem named `fs`.  The flywheel has 28 counts per revolution, and is 3 inches in diameter.  Both motors should be reversed.
-* Add a `GampadEx` named `driverGamePad`
-* Add `GamepadButtons` named `flywheelTuneMotorConstantsButton` and `flywheelIdleButton`
+* Add a `GamepadEx` named `driverGamepad`
+* Add `GamepadButtons` named `findMotorConstantsButton` and `stopButton`
 * Use this code to get the Control Hub voltage sensor:
 ```
         try {
