@@ -31,4 +31,4 @@ ElapsedTime is a Java class that acts like a stopwatch.  We can `.reset()` and g
                     return unjamVoltage;
 ```
 
-Check your code against mine and take a deep breath... we're done with the flywheel subsystem!
+Check [your code against mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/30-Write-cmdUnjam/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTuning.java) and take a deep breath... we're done with the flywheel subsystem!
