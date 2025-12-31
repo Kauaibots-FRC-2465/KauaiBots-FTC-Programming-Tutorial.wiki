@@ -1,4 +1,4 @@
-We don't yet have a BallHandlingSubsystem to handle our new flywheel subsystem, so we’re going to build a quick launch detection test inside DecodeTuning.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we need just need to build a command to tie them all together so we can see if our detection logic works.
+We don't yet have a BallHandlingSubsystem to handle our new flywheel subsystem, so we’re going to build a quick launch detection test inside DecodeTuning.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we just need to build a command to tie them all together so we can see if our detection logic works.
 
 # Modify DecodeTuning.java
 
@@ -21,7 +21,7 @@ public Command cmdLog (String info) {
 
 # Create a `detectLaunch` Command
 
-Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run at the moment you decide to launch an object.  In that case, the flywheel is already spinning and you provide cmdWaitLaunchStart.  At the moment we don’t have firing logic yet, so we need insert a small delay before running these commands, so they don't false trigger noise from the isStable already being true while stopped.
+Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run at the moment you decide to launch an object.  In that case, the flywheel is already spinning and you provide cmdWaitLaunchStart.  At the moment we don’t have firing logic yet, so we need to insert a small delay before running these commands, so they don't false trigger from the isStable already being true while stopped.
 
 We want our command to:
   * Wait 50ms, just long enough for the flywheel's isStable flag to turn false
