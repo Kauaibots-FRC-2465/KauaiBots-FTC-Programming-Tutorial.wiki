@@ -56,3 +56,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add PID Tuning to DecodeTuning OpMode](Add-PID-Tuning-to-DecodeTuning-OpMode)
 1. [Write resetStabilityTolerance, setStabilityTolerance, cmdWaitUntilStable, cmdWaitLaunchStart. and cmdWaitLaunchEnd](Write-resetStabilityTolerance,-setStabilityTolerance,-cmdWaitUntilStable,-cmdWaitLaunchStart.-and-cmdWaitLaunchEnd)
 1. [Add a test launch detection button to the DecodeTuning OpMode](Add-a-test-launch-detection-button-to-the-DecodeTuning-OpMode)
+1. [Write cmdUnjam](Write-cmdUnjam)
+1. [Add cmdUnjam to DecodeTeleop](Add-cmdUnjam-to-DecodeTeleop)
