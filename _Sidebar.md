@@ -58,3 +58,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add a test launch detection button to the DecodeTuning OpMode](Add-a-test-launch-detection-button-to-the-DecodeTuning-OpMode)
 1. [Write cmdUnjam](Write-cmdUnjam)
 1. [Add cmdUnjam to DecodeTeleop](Add-cmdUnjam-to-DecodeTeleop)
+# Learn about motors in FTC
+1. [DcMotor, DcMotorEx, Motor, MotorEx](DcMotor,-DcMotorEx,-Motor,-MotorEx)
