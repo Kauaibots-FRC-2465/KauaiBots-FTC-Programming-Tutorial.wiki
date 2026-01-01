@@ -21,6 +21,8 @@ As for the DcMotorEx class, there are some important things you need to know tha
 5. In `RUN_TO_POSITION` mode, the `setTargetPosition` hardware controller is what is known as a **cascaded controller**.  The output of the PID feeds the _input_ of the _code_ for the above velocity controller.  The output of the _velocity controller_ is then clamped by _setPower_.  This is very different behavior from `RUN_USING_ENCODER`.  If the _velocity controller_ has a non-zero P value set, it allows the controller to more accurately home in on the setpoint, but it does so at the expense of introducing a jittering behavior near the setpoint.  This behavior can be detrimental to handling objects, so it's usually best to just set the velocity PID P to 0 when using this mode.  Doing this has the effect of turning the `RUN_TO_POSITION` controller into a P only PID, because the only remaining velocity controller PID value is F, which just scales the output of the position PID.  That is, output becomes `error * constant` where `constant = (position P) * (velocity F)`.  Unfortunately, all this means if you want to switch between `RUN_USING_ENCODER` and `RUN_TO_POSITION`, you need to adjust the PID values each time to either use P or set it to 0 accordingly.  You also have to set the Position P value for the position controller and set an appropriate Power.  The position PID _only supports P_, so set I, D, and F to 0.  The lack of an F term in the position PID is why we had to write our own custom PID for the flywheel.  Remember, a motor will spin at some steady-state speed according to the voltage that is applied, so you can see that setPower puts a limit on how fast the actuator can rotate, while P adjusts how rapidly the voltage, and thus torque, increases away from the setpoint.
 6. The PID values can be set in one of two ways.  There is a `setPIDFCoefficients` in which you supply coefficients along with the RunMode to apply them to.  That is, you would set coefficients for `RUN_USING_ENCODER` if you wanted to set the velocity PID coefficients, and `RUN_TO_POSITION` if you wanted to set the position PID coefficient.  There are two helper functions that make your code easier to read.  They are `setVelocityPIDFCoefficients` and `setPositionPIDFCoefficients`.  All they do is call `setPIDFCoeffiients` with the appropriate constant and forward your values, but the function names make your intent much clearer. 
 7. Switching modes and adjusting PID values can cause the motor controller to briefly output 0 for one cycle causing your actuator to "hiccup".  If you are `COAST` you probably won't notice, but if you are in `BRAKE` this can be quite noticeable.  Be aware of this.
+8. `getVelocity` is reported in ticks per second, but computed from a window of 50ms.  This means that it is reported in steps of 20 ticks per second.  If you convert this to steps per minute, you get step sizes of 1200 ticks per minute.
+9. `setVelocity` takes a float, but behind the scenes in [LynxDcMotorController.java](https://github.com/OpenFTC/OpenRC-Turbo/blob/master/Hardware/src/main/java/com/qualcomm/hardware/lynx/LynxDcMotorController.java), it converts this to an integer number of ticks per second.  It is believed (without proof) that the internal controller can only compare this value against `getVelocity` value, so effectively only step sizes of 20 ticks per second matter when calling `setVelocity`.
 
 In summary:
 
@@ -28,10 +30,11 @@ In summary:
   * use `setPower` to apply some specific fraction of battery voltage, nothing else matters
 * `RUN_USING_ENCODER`
   * **avoid** `setPower`
-  * Use `setVelocityPIDFCoefficients` to set P and F, but let I=0, D=0
-  * use `setVelocity`
+  * use `setVelocityPIDFCoefficients` to set P and F, but let I=0, D=0
+  * use `setVelocity`, only cares about increments of 20 ticks per second even though it is a float
+  * use `getVelocity`, only reports in increments of 20 ticks per second even though it is a float
 * `RUN_TO_POSITION`
-  * Use `setVelocityPIDFCoefficients` to set velocity F=same as `RUN_USING_ENCODER`, but let P=0, I=0, D=0.  (makes position controller a "simple P-PID")
-  * Use `setPositionPIDFCoefficients` to set position P
+  * use `setVelocityPIDFCoefficients` to set velocity F=same as `RUN_USING_ENCODER`, but let P=0, I=0, D=0.  (makes position controller a "simple P-PID")
+  * use `setPositionPIDFCoefficients` to set position P
   * use `setPower` to set the maximum possible torque/free spin rate
 
