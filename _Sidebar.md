@@ -62,3 +62,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Learn about DcMotor and DcMotorEx](Learn-about-DcMotor-and-DcMotorEx)
 # Write a Generic Motor subsystem
 1. [Create DcMotorExCache inside GenericMotorSubsystem](Create-DcMotorExCache-inside-GenericMotorSubsystem)
+1. [Add fields and a constructor to GenericMotorSubsystem](Add-fields-and-a-constructor-to-GenericMotorSubsystem)
