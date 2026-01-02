@@ -54,7 +54,7 @@ So, for example, `.setVelocity(14)` would be quantized to (int) round(14/20) -> 
  returns the cached value in steps.
 - `getRotations()`: returns the last value divided by `countsPerRotation` (assume `countsPerRotation` is defined in the parent class). This is useful when you want to know how many motor rotations the value represents.
 - `get()`: returns the raw last value.
-## lose the class
+## Close the class
 Don't forget the closing brace for the nested class.  This nested class is now ready to be used by `GameElementMotorSubsystem` for more efficient motor control loops.
 
 [Compare this code to mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/32-Create-DcMotorExCache-inside-GenericMotorSubsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java).
