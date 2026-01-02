@@ -6,6 +6,7 @@ We need to keep track of the motor itself and some sensible defaults for our con
 
 * Inside the `GenericMotorSubsystem` class, but above the `DcMotorExCache` class, add:
 
+
 ```
      private double countsPerRotation;
      private final DcMotorEx motor;
@@ -25,6 +26,7 @@ We're defaulting to `BRAKE` because, for game element manipulators like intake a
 Now we create the cache objects. Each one needs a specific **quantization** value based on what the REV Hub hardware actually "sees."
 
 * Below the default values, add these cache and state variables:
+
 
 '''
     // RunMode cache
@@ -51,25 +53,26 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
 
 * Add the constructor:
 
+
 '''
-     public GenericMotorSubsystem(HardwareMap hardwareMap, String motorName, DcMotorSimple.Direction direction, double countsPerRotation) {
-         this.countsPerRotation = countsPerRotation;
-         try {
-             motor = hardwareMap.get(DcMotorEx.class, motorName);
-         }
-         catch (Exception ignored) {
-             throw new IllegalArgumentException("Failed to get motor " + motorName + ".  You may" +
-                     " need to power cycle the Robot.    (Did you verify the name you gave matches" +
-                     " what you set in the robot configuration?)");
-         }
-         motor.setDirection(direction);
-         motor.setZeroPowerBehavior(defaultZPB);
-         lastZPB = defaultZPB;
-        
-         // Reset the encoder to 0 and set the mode
-         motor.setMode(STOP_AND_RESET_ENCODER);
-         lastRunMode = STOP_AND_RESET_ENCODER;
-     }
+      public GenericMotorSubsystem(HardwareMap hardwareMap, String motorName, DcMotorSimple.Direction direction, double countsPerRotation) {
+          this.countsPerRotation = countsPerRotation;
+          try {
+              motor = hardwareMap.get(DcMotorEx.class, motorName);
+          }
+          catch (Exception ignored) {
+              throw new IllegalArgumentException("Failed to get motor " + motorName + ".  You may" +
+                      " need to power cycle the Robot.    (Did you verify the name you gave matches" +
+                      " what you set in the robot configuration?)");
+          }
+          motor.setDirection(direction);
+          motor.setZeroPowerBehavior(defaultZPB);
+          lastZPB = defaultZPB;
+               
+          // Reset the encoder to 0 and set the mode
+          motor.setMode(STOP_AND_RESET_ENCODER);
+          lastRunMode = STOP_AND_RESET_ENCODER;
+      }
 '''
 
 Note that we are manually updating our `lastZPB` and `lastRunMode` variables. Since this is the constructor, we are "priming" the cache so it matches the initial state of the hardware.
