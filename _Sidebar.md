@@ -60,3 +60,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add cmdUnjam to DecodeTeleop](Add-cmdUnjam-to-DecodeTeleop)
 # Learn about motors in FTC
 1. [Learn about DcMotor and DcMotorEx](Learn-about-DcMotor-and-DcMotorEx)
+# Write a Generic Motor subsystem
+1. [Create DcMotorExCache inside GenericMotorSubsystem](Create-DcMotorExCache-inside-GenericMotorSubsystem)
