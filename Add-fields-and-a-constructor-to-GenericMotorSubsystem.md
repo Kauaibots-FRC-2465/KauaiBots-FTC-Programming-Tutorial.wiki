@@ -43,7 +43,7 @@ Now we create the cache objects. Each one needs a specific **quantization** valu
     private DcMotor.ZeroPowerBehavior lastZPB;
 '''
 
-Notice the `lastRWEpower` quantization: `1d/32767d`. The motor controller treats "power" as an integer between -32767 and 32767. If you change your power by less than that fraction, the hardware literally won't do anything different, so why bother the I2C bus with it?
+Notice the `lastRWEpower` quantization: `1d/32767d`. The motor controller, at a low level, treats "power" as an integer between -32767 and 32767, so the -1 to 1 you are used to seeing is scaled by that much before it is sent to the controller.  Thus, a single step is 1/32767.  If you change your power by less than that fraction, the hardware literally won't do anything different.
 
 # Write the Constructor
 
