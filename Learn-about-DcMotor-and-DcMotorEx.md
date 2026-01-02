@@ -30,7 +30,7 @@ In summary:
   * use `setPower` to apply some specific fraction of battery voltage, nothing else matters
 * `RUN_USING_ENCODER`
   * **avoid** `setPower`
-  * use `setVelocityPIDFCoefficients` to set P and F, but let I=0, D=0
+  * use `setVelocityPIDFCoefficients` to set P and F, but let I=0, D=0 (at least for our use case)
   * use `setVelocity`, only cares about increments of 20 ticks per second even though it is a float
   * use `getVelocity`, only reports in increments of 20 ticks per second even though it is a float
 * `RUN_TO_POSITION`
