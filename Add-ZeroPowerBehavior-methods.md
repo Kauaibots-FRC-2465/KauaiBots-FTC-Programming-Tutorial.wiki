@@ -8,7 +8,7 @@ Next on our list is **Zero Power Behavior (ZPB)**. Sometimes when there is no po
     }
 ```
 
-Next, add a method to actually update the hardware. Remember our talk about **I2C spamming**? We don't want to tell the motor to brake if it is already braking. We'll use our `lastZPB` cache variable to "gate" the command.
+Next, add a method to actually update the hardware. We don't want to tell the motor to brake if it is already braking to avoid I2C spam. We'll use our `lastZPB` cache variable to "gate" the command.
 
 * Below the previous method, add:
 
@@ -20,7 +20,7 @@ Next, add a method to actually update the hardware. Remember our talk about **I2
     }
 ```
 
-Finally, we need a way to "go back to normal." This is the core of our state management.
+Finally, we need a way to "go back to normal."
 
 * Below that, add:
 
