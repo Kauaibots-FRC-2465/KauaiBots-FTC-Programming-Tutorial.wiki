@@ -1,0 +1,77 @@
+Now that we have our `DcMotorExCache` utility class ready to go, it's time to build the actual `GenericMotorSubsystem` around it. We are going to implement the "gating" logic we talked about to ensure we only send data over that slow I2C bus when it actually represents a meaningful change for the hardware.
+
+# Add the hardware references and default PID values
+
+We need to keep track of the motor itself and some sensible defaults for our control loops. 
+
+* Inside the `GenericMotorSubsystem` class, but above the `DcMotorExCache` class, add:
+
+'''
+    private double countsPerRotation;
+    private final DcMotorEx motor;
+
+    // Default values
+    private double positionP = 10d;
+    private double positionPower = 1d;
+    private double velocityP = 0d;
+    private double velocityF = 0d;
+    private DcMotor.ZeroPowerBehavior defaultZPB = BRAKE;
+'''
+
+We're defaulting to `BRAKE` because, for game element manipulators like intake arms or lifts, you usually want them to stay where you put them!
+
+# Initialize the Caches
+
+Now we create the cache objects. Each one needs a specific **quantization** value based on what the REV Hub hardware actually "sees."
+
+* Below the default values, add these cache and state variables:
+
+'''
+    // RunMode cache
+    private DcMotor.RunMode lastRunMode;
+
+    // RUN_USING_ENCODER cache - hardware quantizes to 20 ticks/sec
+    private final DcMotorExCache lastRUEcps = new DcMotorExCache(20d);
+
+    // RUN_WITHOUT_ENCODER cache - hardware uses a 16-bit signed integer (32767 steps)
+    private final DcMotorExCache lastRWEpower = new DcMotorExCache(1d/32767d);
+
+    // RUN_TO_POSITION cache - hardware quantizes to individual encoder ticks
+    private final DcMotorExCache lastRTPcounts = new DcMotorExCache(1d);
+
+    // ZeroPowerBehavior cache
+    private DcMotor.ZeroPowerBehavior lastZPB;
+'''
+
+Notice the `lastRWEpower` quantization: `1d/32767d`. The motor controller treats "power" as an integer between -32767 and 32767. If you change your power by less than that fraction, the hardware literally won't do anything different, so why bother the I2C bus with it?
+
+# Write the Constructor
+
+We need to grab the motor from the `hardwareMap` and put it into a known starting state. We'll use the same `try-catch` pattern we used in the Flywheel subsystem to catch configuration errors early and "loudly."
+
+* Add the constructor:
+
+'''
+    public GenericMotorSubsystem(HardwareMap hardwareMap, String motorName, DcMotorSimple.Direction direction, double countsPerRotation) {
+        this.countsPerRotation = countsPerRotation;
+        try {
+            motor = hardwareMap.get(DcMotorEx.class, motorName);
+        }
+        catch (Exception ignored) {
+            throw new IllegalArgumentException("Failed to get motor " + motorName + ".  You may" +
+                    " need to power cycle the Robot.    (Did you verify the name you gave matches" +
+                    " what you set in the robot configuration?)");
+        }
+        motor.setDirection(direction);
+        motor.setZeroPowerBehavior(defaultZPB);
+        lastZPB = defaultZPB;
+        
+        // Reset the encoder to 0 and set the mode
+        motor.setMode(STOP_AND_RESET_ENCODER);
+        lastRunMode = STOP_AND_RESET_ENCODER;
+    }
+'''
+
+Note that we are manually updating our `lastZPB` and `lastRunMode` variables. Since this is the constructor, we are "priming" the cache so it matches the initial state of the hardware.
+
+Compare your file to the final code for this lesson.
