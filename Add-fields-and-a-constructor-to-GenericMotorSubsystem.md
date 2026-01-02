@@ -53,7 +53,6 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
 
 * Add the constructor:
 
-
 ```
     public GenericMotorSubsystem(HardwareMap hardwareMap, String motorName, DcMotorSimple.Direction direction, double countsPerRotation) {
         this.countsPerRotation = countsPerRotation;
@@ -65,10 +64,20 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
                     " need to power cycle the Robot.    (Did you verify the name you gave matches" +
                     " what you set in the robot configuration?)");
         }
+```
+
+Now we need to initialize the motor.
+
+* Set the direction of the motor according to what was passed in, set the ZeroPowerBehavior and record it in the cache.
+```
         motor.setDirection(direction);
         motor.setZeroPowerBehavior(defaultZPB);
         lastZPB = defaultZPB;
-             
+```
+
+* Every time we start the code, we need to reset the encoder.  If we don't, after a very long period of time the encoder might eventually overflow (go past its position limits) and then run suddenly run the wrong direction.  If you want to have a motor zeroed at a specific point, remember that this zero happens at **INIT**, and you'll want to re-zero again at start.  That way you can move the motor into position by hand during **INIT** and still get it zeroed before the robot starts to move.  We're not going to add a method to zero the encoder, but if can do so if you'd like! 
+
+```
         // Reset the encoder to 0 and set the mode
         motor.setMode(STOP_AND_RESET_ENCODER);
         lastRunMode = STOP_AND_RESET_ENCODER;
@@ -77,4 +86,4 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
 
 Note that we are manually updating our `lastZPB` and `lastRunMode` variables. Since this is the constructor, we are "priming" the cache so it matches the initial state of the hardware.
 
-Compare your file to the final code for this lesson.
+[Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/33-Add-fields-and-a-constructor-to-GenericMotorSubsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
