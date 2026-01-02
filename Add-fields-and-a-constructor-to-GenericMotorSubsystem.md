@@ -28,7 +28,7 @@ Now we create the cache objects. Each one needs a specific **quantization** valu
 * Below the default values, add these cache and state variables:
 
 
-'''
+```
     // RunMode cache
     private DcMotor.RunMode lastRunMode;
 
@@ -43,7 +43,7 @@ Now we create the cache objects. Each one needs a specific **quantization** valu
 
     // ZeroPowerBehavior cache
     private DcMotor.ZeroPowerBehavior lastZPB;
-'''
+```
 
 Notice the `lastRWEpower` quantization: `1d/32767d`. The motor controller, at a low level, treats "power" as an integer between -32767 and 32767, so the -1 to 1 you are used to seeing is scaled by that much before it is sent to the controller.  Thus, a single step is 1/32767.  If you change your power by less than that fraction, the hardware literally won't do anything different.
 
@@ -54,7 +54,7 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
 * Add the constructor:
 
 
-'''
+```
       public GenericMotorSubsystem(HardwareMap hardwareMap, String motorName, DcMotorSimple.Direction direction, double countsPerRotation) {
           this.countsPerRotation = countsPerRotation;
           try {
@@ -73,7 +73,7 @@ We need to grab the motor from the `hardwareMap` and put it into a known startin
           motor.setMode(STOP_AND_RESET_ENCODER);
           lastRunMode = STOP_AND_RESET_ENCODER;
       }
-'''
+```
 
 Note that we are manually updating our `lastZPB` and `lastRunMode` variables. Since this is the constructor, we are "priming" the cache so it matches the initial state of the hardware.
 
