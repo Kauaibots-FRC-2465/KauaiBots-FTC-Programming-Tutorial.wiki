@@ -6,15 +6,17 @@ We need to keep track of the motor itself and some sensible defaults for our con
 
 * Inside the `GenericMotorSubsystem` class, but above the `DcMotorExCache` class, add:
 
-    private double countsPerRotation;
-    private final DcMotorEx motor;
+```
+     private double countsPerRotation;
+     private final DcMotorEx motor;
 
-    // Default values
-    private double positionP = 10d;
-    private double positionPower = 1d;
-    private double velocityP = 0d;
-    private double velocityF = 0d;
-    private DcMotor.ZeroPowerBehavior defaultZPB = BRAKE;
+     // Default values
+     private double positionP = 10d;
+     private double positionPower = 1d;
+     private double velocityP = 0d;
+     private double velocityF = 0d;
+     private DcMotor.ZeroPowerBehavior defaultZPB = BRAKE;
+```
 
 We're defaulting to `BRAKE` because, for game element manipulators like intake arms or lifts, you usually want them to stay where you put them!
 
