@@ -7,6 +7,7 @@ We need to keep track of the motor itself and some sensible defaults for our con
 * Inside the `GenericMotorSubsystem` class, but above the `DcMotorExCache` class, add:
 
 '''
+
     private double countsPerRotation;
     private final DcMotorEx motor;
 
