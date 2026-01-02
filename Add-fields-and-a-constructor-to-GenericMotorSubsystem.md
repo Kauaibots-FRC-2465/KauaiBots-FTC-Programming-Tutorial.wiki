@@ -18,7 +18,7 @@ We need to keep track of the motor itself and some sensible defaults for our con
      private DcMotor.ZeroPowerBehavior defaultZPB = BRAKE;
 ```
 
-We're defaulting to `BRAKE` because, for game element manipulators like intake arms or lifts, you usually want them to stay where you put them!
+We're defaulting to `BRAKE` because, for game element manipulators like intake arms or lifts, you usually want them to stay where you put them.  The user can always change this behavior.
 
 # Initialize the Caches
 
