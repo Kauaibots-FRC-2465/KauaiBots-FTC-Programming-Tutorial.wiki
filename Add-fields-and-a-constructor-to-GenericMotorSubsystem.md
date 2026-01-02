@@ -9,9 +9,7 @@ We need to keep track of the motor itself and some sensible defaults for our con
 '''
     private double countsPerRotation;
     private final DcMotorEx motor;
-'''
 
-'''
     // Default values
     private double positionP = 10d;
     private double positionPower = 1d;
