@@ -4,11 +4,10 @@ Now that we have our `DcMotorExCache` utility class ready to go, it's time to bu
 
 We need to keep track of the motor itself and some sensible defaults for our control loops. 
 
-* Inside the `GenericMotorSubsystem` class, but above the `DcMotorExCache` class, add:
+* Inside the `GenericMotorSubsystem` class after `private double countsPerRotation;`, add:
 
 
 ```
-    private double countsPerRotation;
     private final DcMotorEx motor;
 
     // Default values
@@ -85,5 +84,7 @@ Now we need to initialize the motor.
 ```
 
 Note that we are manually updating our `lastZPB` and `lastRunMode` variables. Since this is the constructor, we are "priming" the cache so it matches the initial state of the hardware.
+
+
 
 [Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/33-Add-fields-and-a-constructor-to-GenericMotorSubsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
