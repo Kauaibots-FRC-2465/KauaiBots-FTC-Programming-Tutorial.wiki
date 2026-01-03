@@ -40,7 +40,7 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add a feature ~ Reorient the robot when you press triangle](Add-a-feature-~-Reorient-the-robot-when-you-press-triangle)
 1. [Add a feature ~ Driver-centric drive](Add-a-feature-~-Driver-centric-drive)
 
-# Write an Intake subsystem
+# Write a Flywheel subsystem
 1. [Consider what the subsystems should be](Consider-what-the-subsystems-should-be)
 1. [Design the Flywheel subsystem](Design-the-Flywheel-subsystem)
 1. [Start creating a Flywheel subsystem](Start-creating-a-Flywheel-subsystem)
