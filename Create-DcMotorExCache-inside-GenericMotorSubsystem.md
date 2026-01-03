@@ -37,7 +37,7 @@ The **quantized step size** is the smallest change the hardware sees between two
 Some actions we take, such as switching modes, might make the controller forget what the previous value was for the mode that was left.  For instance, if we are in velocity(5), and switch to power(0), then back to velocity(5), we can't promise the controller will remember it was previously set to 5.  We need to send the 5 again, even though we previously sent 5.  Invalidating the cache means, "no matter what, send the next value."
 ## Add cacheAndGate()
 * Write a `cacheAndGate` method that takes a `double newValue`.
-To gate an action means to decide whether or not to do the action.  We're going to cache the given value and re`turn `true` if the caller should a command to the motor, and `false` if it shouldn't bother.  Inside the function:
+To gate an action means to decide whether or not to do the action.  We're going to cache the given value and `return `true` if the caller should a command to the motor, and `false` if it shouldn't bother.  Inside the function:
 * Quantizes newValue into integer steps:
 ```
             int valueInSteps = (int) Math.round(newValue/quantization);
