@@ -1,34 +1,25 @@
-Now we are going to write the "mode switching" logic for our GenericMotorSubsystem.  We want this to happen "behind the scenes" as far as users of the subsystem are concerned.  This logic will handle the transition between Power, Velocity, and Position control, while ensuring the hardware has the correct PID coefficients and motor power.
+Now we're going to write the logic that handles switching between the different motor run modes. As we discussed earlier, switching modes in the FTC library is a relatively expensive operation that can cause the motor to "hiccup" or lose its previous PID settings. Our `switchModes` method will manage this process gracefully.  We will again follow the **DRY (Don't Repeat Yourself)** principle of switching from one routine, rather than writing mode switching code in multiple places.
 
-* Below the restoreZeroPowerBehavior method, add:
+One nasty requirement we have to meet is that we have to send a position update before we switch to `RUN_TO_POSITION`.  There's no really good way to meet this requirement.  We could pass the position into `switchModes`, but then we would require the user to send the same position request twice, one to `switchModes`, and once to the `moveTo` we will write later.  We could require that `moveTo` be called before `switchModes`.  We could have some sort of extra special-purpose mode switch built into `moveTo`.  None of those are great solutions.  We will go with the requirement to call `moveTo` before `switchModes`.  Since this only affects our internal subsystem code, it's not a large burden.
 
-&&& private void setMotorCoefficients(double positionP, double positionPower, double velocityP, double velocityF) { this.positionP = positionP; this.positionPower = positionPower; this.velocityP = velocityP; this.velocityF = velocityF; if(lastRunMode == RUN_TO_POSITION) motor.setPower(positionPower); motor.setPositionPIDFCoefficients(positionP); motor.setVelocityPIDFCoefficients(lastRunMode == RUN_USING_ENCODER ? velocityP : 0, 0, 0, velocityF); } &&&
+# Write the `switchModes` method
+* Add a comment to the top to help keep us from shooting ourselves in the foot later:
+```
+    /**
+     * Switch the mode of the motor correctly
+     * Warning: remember to moveTo() before you switchModes(), or the motor may jerk
+     */
+```
+* Create a `private void switchModes(DcMotor.RunMode runMode)` method.
+* Call `restoreZeroPowerBehavior` so we return to the default braking behavior if it has been changed from the default.
+* If `lastRunMode` is the same as `runMode`, there's nothing to do, so just return.  We don't want to switch modes unncessarilly.
+* Set `lastRunMode` to `runMode` so we remember the new mode.
+* If the new mode is RUN_TO_POSITION, set the motor's target position to `lastRTPcounts.getAsInt()`, as required.
+* Change the mode of the motor to `runMode`.
+* Call `setMotorCoefficients` with the stored position P and power, and velocit P and F.
+When we leave a mode, we can no longer trust that the hardware will "remember" the power or velocity we set once we return to it later. By invalidating the *other* caches, we force the next command that uses those modes to send a fresh I2C update, ensuring the robot doesn't rely on "stale" data.
+* If `runMode` isn't `RUN_WITHOUT_ENCODER` invalidate the `lastRWEpower` cache.
+* If `runMode` isn't `RUN_USING_ENCODER` invalidate the `lastRUEcps` cache.
+* If `runMode` isn't `RUN_TO_POSITION` invalidate the `lastRTPcounts` cache.
 
-Note the ternary operator in setVelocityPIDFCoefficients. As we discussed, when running in RUN_TO_POSITION, having a non-zero Velocity P can cause jitter. This logic ensures P is only active when we are actually in RUN_USING_ENCODER mode.
-
-Implement mode-switching methods
-We'll create three methods to switch the motor into our primary operating modes: RUN_WITHOUT_ENCODER (RWE), RUN_USING_ENCODER (RUE), and RUN_TO_POSITION (RTP).
-
-Every time we switch modes, we need to do three things:
-
-Restore ZPB: Ensure we start from our default braking/coasting state.
-
-Gating: If we are already in the requested mode, don't send the command again.
-
-Invalidate Caches: When we leave a mode, we can't be sure the hardware will remember the last value we sent. We must call invalidate() on the other mode caches so that the next time we switch back, the system is forced to send a fresh command.
-
-Add the goRWE method:
-
-&&& private void goRWE() { restoreZeroPowerBehavior(); if (lastRunMode == RUN_WITHOUT_ENCODER) return; motor.setMode(RUN_WITHOUT_ENCODER); lastRunMode = RUN_WITHOUT_ENCODER; lastRUEcps.invalidate(); lastRTPcounts.invalidate(); } &&&
-
-Add the goRUE method:
-
-&&& private void goRUE() { restoreZeroPowerBehavior(); if (lastRunMode == RUN_USING_ENCODER) return; lastRunMode = RUN_USING_ENCODER; motor.setMode(lastRunMode); setMotorCoefficients(positionP, positionPower, velocityP, velocityF); lastRWEpower.invalidate(); lastRTPcounts.invalidate(); } &&&
-
-Finally, add the goRTP method. This one is special because RUN_TO_POSITION requires a target before you set the mode.
-
-&&& private void goRTP(double rotations) { restoreZeroPowerBehavior(); if (lastRunMode == RUN_TO_POSITION) return; lastRTPcounts.cacheAndGate(rotations * countsPerRotation); motor.setTargetPosition(lastRTPcounts.getAsInt()); motor.setMode(RUN_TO_POSITION); lastRunMode = RUN_TO_POSITION; setMotorCoefficients(positionP, positionPower, velocityP, velocityF); lastRWEpower.invalidate(); lastRUEcps.invalidate(); } &&&
-
-Notice that in goRTP, we use our lastRTPcounts cache to turn rotations into integer ticks before calling setTargetPosition. By invalidating the other caches during these transitions, we guarantee that our "gating" logic stays synchronized with the hardware's internal state.
-
-Would you like me to help you write the Command factory methods that will utilize these mode-switchers to actually move the motor? */
+[Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/36-Add-mode-switch-methods/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
