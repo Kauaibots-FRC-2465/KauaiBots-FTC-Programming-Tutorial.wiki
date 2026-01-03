@@ -64,5 +64,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create DcMotorExCache inside GenericMotorSubsystem](Create-DcMotorExCache-inside-GenericMotorSubsystem)
 1. [Add fields and a constructor to GenericMotorSubsystem](Add-fields-and-a-constructor-to-GenericMotorSubsystem)
 1. [Add ZeroPowerBehavior methods](Add-ZeroPowerBehavior-methods)
-1, [Add setMotorCoefficients method](Add-setMotorCoefficients-method)
+1. [Add setMotorCoefficients method](Add-setMotorCoefficients-method)
 1. [Add mode switch methods](Add-mode-switch-methods)
