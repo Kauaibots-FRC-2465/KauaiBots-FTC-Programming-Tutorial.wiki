@@ -31,7 +31,7 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Install SolversLib to gain access to CommandOpMode](Install-SolversLib-to-gain-access-to-CommandOpMode)
 
 # Write a PedroPathing subsystem
-1. [Learn about Command Based Programming](Learn-about-Command-Based-programming)
+1. [Learn about Command Based programming](Learn-about-Command-Based-programming)
 1. [Copy in the PedroPathing Panels based Drawing class](Copy-in-the-PedroPathing-Panels-based-Drawing-class)
 1. [Create the PedroPathing Subsystem](Create-the-PedroPathing-Subsystem)
 
@@ -42,7 +42,7 @@ Follow ALL of these steps, in order, for the tutorial:
 
 # Write an Intake subsystem
 1. [Consider what the subsystems should be](Consider-what-the-subsystems-should-be)
-1. [Design the flywheel subsystem](Design-the-flywheel-subsystem)
+1. [Design the Flywheel subsystem](Design-the-Flywheel-subsystem)
 1. [Start creating a Flywheel subsystem](Start-creating-a-Flywheel-subsystem)
 1. [Create the FlywheelSubsystem periodic](Create-the-FlywheelSubsystem-periodic)
 1. [Learn about kS, kV, and anonymous classes, then create OverrideCommand](Learn-about-kS,-kV,-and-anonymous-classes,-then-create-OverrideCommand)
@@ -64,4 +64,5 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Create DcMotorExCache inside GenericMotorSubsystem](Create-DcMotorExCache-inside-GenericMotorSubsystem)
 1. [Add fields and a constructor to GenericMotorSubsystem](Add-fields-and-a-constructor-to-GenericMotorSubsystem)
 1. [Add ZeroPowerBehavior methods](Add-ZeroPowerBehavior-methods)
+1, [Add setMotorCoefficients method](Add-setMotorCoefficients-method)
 1. [Add mode switch methods](Add-mode-switch-methods)
