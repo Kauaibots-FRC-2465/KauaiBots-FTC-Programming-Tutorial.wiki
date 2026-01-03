@@ -66,3 +66,4 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Add ZeroPowerBehavior methods](Add-ZeroPowerBehavior-methods)
 1. [Add setMotorCoefficients method](Add-setMotorCoefficients-method)
 1. [Add mode switch methods](Add-mode-switch-methods)
+1. [Create cmdSetPower, cmdSetRPM, and cmdMoveTo](Create-cmdSetPower,-cmdSetRPM,-and-cmdMoveTo)
