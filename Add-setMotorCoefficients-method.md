@@ -1,3 +1,5 @@
+`setMotorCoefficients` will cache PIDF values and the only function from which we send send PIDF coefficients to the motor controllers.  When complicated switching needs to be done correctly every time, it's often best to put that code in a single function and call it from multiple places, if you can.  That way, any bug fixes or future behavior changes are concentrated at a single point in the code.
+
 * Write a `private void setMotorCoefficients` method that accepts and caches `double positionP, double positionPower, double velocityP, double velocityF` in `this.` equivalents.
 
 * `RUN_TO_POSITION` requires a motor power, so if that's our `lastRunMode`, set `motor.power` to positionPower.
