@@ -2,7 +2,7 @@
 
 * Write a `private void setMotorCoefficients` method that accepts and caches `double positionP, double positionPower, double velocityP, double velocityF` in the shadowed class variables with the same name using `this.`
 
-* `RUN_TO_POSITION` requires a motor power, so if that's our `lastRunMode`, set `motor.setPower` to positionPower.
+* `RUN_TO_POSITION` requires a motor power, and we'll treat it like a coefficient.  If `lastRunMode` is equal to `RUN_TO_POSITION` then set `motor.setPower` to positionPower.
 * Set the position coefficient like this:
 ```
         motor.setPositionPIDFCoefficients(positionP);
