@@ -1,4 +1,4 @@
-`setMotorCoefficients` will cache PIDF values and the only function from which we send send PIDF coefficients to the motor controllers.  When complicated switching needs to be done correctly every time, it's often best to put that code in a single function and call it from multiple places, if you can.  That way, any bug fixes or future behavior changes are concentrated at a single point in the code.
+`setMotorCoefficients` will cache PIDF values and the only function from which we send PIDF coefficients to the motor controllers.  When complicated tasks to be done from multiple places in your code, you should put that code in a single function and call it from multiple places.  That way, any bug fixes or future behavior changes are concentrated at a single point in the code.  This is a fundamental programming principle known as **[Don't Repeat Yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)**.
 
 * Write a `private void setMotorCoefficients` method that accepts and caches `double positionP, double positionPower, double velocityP, double velocityF` in the shadowed class variables with the same name using `this.`
 
