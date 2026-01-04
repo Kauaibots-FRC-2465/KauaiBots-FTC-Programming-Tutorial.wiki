@@ -2,11 +2,11 @@ Now that you have an understanding of how to tune a Position PID using only P an
 
 PedroPathing works by calculating where the robot **should be** on the along path, then uses a PID to push the robot toward that position.  The Translational PID uses perpendicular distance from the closest point on the path to the robot's position as its error input.  By adjusting the P, D, and F terms of the PID, your goal is to make the robot correct its strafing position as quickly and accurately as possible.
 
-When you did the PID tutorial, you didn't try to tune F because that tutorial didn't have "the right kind of F".  Here, F term adds a fixed amount of voltage to the motor in the direction the robot needs to go, which is helpful.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome static friction in the motor and start the robot moving.  We can use feedfoward to overcome this.
+When you did the PID tutorial, you didn't try to tune F because that tutorial didn't have "the right kind of F".  Here, F term adds a fixed amount of voltage to the motor in the direction the robot needs to go, which is helpful.  If the robot only needs to move a short distance, the P value alone may not be enough to overcome static friction in the motor and start the robot moving.  We can use feedforward to overcome this.
 
 PedroPathing supports something called **gain scheduling**.  It has two separate PID values, a primary and secondary, that can be used at different distances.  You can set the distance at which this switch takes place.
 
-# Tune the Translational PID of Peropathing
+# Tune the Translational PID of PedroPathing
 * Connected to the robot with Wi-Fi and ADB
 * Do a FULL TEAMCODE deploy of the app.  Panels does not play well with fast deploys and it can mess up the display completely.
 * Open Panels on your PC by opening [192.168.43.1:8001](http://192.168.43.1:8001/) on your browser.  192.168.43.1 is the IP for the robot, 8001 is the port for Panels.
@@ -19,7 +19,7 @@ PedroPathing supports something called **gain scheduling**.  It has two separate
 * The PID switch distance is found at
   * Tuning -> follower -> constants -> translationalPIDFSwitch (a little lower in the list)
 
-Try follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational).  (The instructions don't talk about translationalPIDFSwitch, but you are free to adjust it.  See if you can figure out a way to make the robot quickly close on in the correct position, and have less than 0.1 inches of error of from where odometry thinks we are!  Don't struggle too long with it...  Move on to the hints below if you get stuck.
+Try to follow the instructions for tuning the [Translation PID](https://pedropathing.com/docs/pathing/tuning/pids/translational).  (The instructions don't talk about translationalPIDFSwitch, but you are free to adjust it.)  See if you can figure out a way to make the robot quickly close in on the correct position, and have less than 0.1 inches of error from where odometry thinks we are!  Don't struggle too long with it...  Move on to the hints below if you get stuck.
 
 # HINTS PART ONE
 * Your goal is to get the robot to the correct position (controlled by P and D), without overshooting the destination, as quickly as possible
@@ -28,7 +28,7 @@ Try follow the instructions for tuning the [Translation PID](https://pedropathin
 
 # HINTS PART TWO
 * The instructions say to tune the primary PID, then the secondary PID.  It turns out, this advice isn't useful.  Using different P and D values at different distances can help if the system was _nonlinear_ (the amount of effort needed to move the robot were to change with distance), but that's not our situation.  You can't do any better than a single set of P and D values.
-* I isn't useful here and needs to be left at 0.  I can help with unexpected constant forces, like if gravity were pulling you in one direction because you were on an incline.  But that's not going to happen to us.
+* The I term isn't useful here and needs to be left at 0.  I can help with unexpected constant forces, like if gravity were pulling you in one direction because you were on an incline.  But that's not going to happen to us.
 * That leaves F.  Why might you want to change F?  When might you want to change F?
 
 # HINTS PART THREE
@@ -47,3 +47,4 @@ Remember to add the PID constants to the Constants.java file.  Since the instruc
 to the followerConstants variable.  Then do a full deploy of the code to ensure the translational PID settings are stored in the robot.
 
 When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+
