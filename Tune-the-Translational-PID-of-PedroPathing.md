@@ -42,7 +42,9 @@ Try to follow the instructions for tuning the [Translation PID](https://pedropat
 
 Remember to add the PID constants to the Constants.java file.  Since the instructions didn't say to do so, also add
 
-     .translationalPIDFSwitch(<whatever you set in the tuner>)
+```
+    .translationalPIDFSwitch(<whatever you set in the tuner>)
+```
 
 to the followerConstants variable.  Then do a full deploy of the code to ensure the translational PID settings are stored in the robot.
 
