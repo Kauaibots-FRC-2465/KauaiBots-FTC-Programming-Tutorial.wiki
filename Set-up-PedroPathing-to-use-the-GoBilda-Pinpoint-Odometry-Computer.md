@@ -4,12 +4,12 @@ Except for changing the name of the hardware from "pinpoint" to "odo1" that was 
 
 Remember to import the missing classes.
 
-Figure out a way to measure the distance from the center of the drive base (the center only considering the four drive wheels) to the center of each odometry pod wheel and change .forwardPodY (the Y location of the forward/backward odometry pod) and strafePodX (the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM (we did).
+Figure out a way to measure the distance from the center of the drive base (the center only considering the four drive wheels) to the center of each odometry pod wheel and change `.forwardPodY` (the Y location of the forward/backward odometry pod) and `.strafePodX` (the X location of the left/right odometry pod) to match.  If you prefer, you can change the units of measurement from Inches to MM (we did).
 
 WARNING: Look carefully at the diagram.  The "+x" direction is forward for the robot, and the "+y" direction is left for the robot.
 
-* How far left the _left_ (+) or _right_ (-) the forward/backward (forward) odometry pod is from center matters
-* How far _forward_ (+) or _backward_ (-) the left/right (strafing) odometry pod is from center matters
+* How far _left_ (+) or _right_ (-) that the forward/backward (named "forward") odometry pod is from center matters
+* How far _forward_ (+) or _backward_ (-) that the left/right (named "strafing") odometry pod is from center matters
 
 [Your file should now look something like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/2-Set-up-PedroPathing-to-use-the-goBILDA-Pinpoint-Odometry-Computer/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
 
@@ -22,3 +22,4 @@ The instructions for running the localization tester can be found at the bottom 
 During this testing, you should discover that one of the two 4-bar odometry pod encoders needs to be reversed.  Modify the code to reverse it.
 
 [Your file should now look like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/3-Set-up-PedroPathing-to-use-the-goBILDA-Pinpoint-Odometry-Computer-after-localization-test/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+
