@@ -27,4 +27,27 @@ Just like we did for the flywheel, we want to be able to "nudge" our PID values 
 * Add `private Command cmdChangeVelocityP(double scale)` that returns an `InstantCommand`
 * Have the `InstantCommand` multiplies `velocityP` by `scale` and call `setMotorCoefficients` to update the hardware (pass the new velocity P along with the other current values)`.  You don't need to log this value here.  We'll need to log it continuously during tuning.
 
+* Add a whole bunch of helper functions:
+```
+    public Command cmdStop() { return cmdSetPower(()->0); }
+    public Command cmdBrake() { return cmdBrakeOrFloat(BRAKE); }
+    public Command cmdFloat() { return cmdBrakeOrFloat(FLOAT); }
+    public Command cmdAdvanceFromHere(DoubleSupplier rotations) { return cmdMoveTo (() -> getMeasuredRotations() + rotations.getAsDouble()); }
+    public Command cmdAdvanceFromSetpoint(DoubleSupplier rotations) { return cmdMoveTo (() -> getMeasuredRotations() + rotations.getAsDouble()); }
+    public Command cmdRegressFromHere(DoubleSupplier rotations) { return cmdMoveTo (() -> getMeasuredRotations() - rotations.getAsDouble()); }
+    public Command cmdRegressFromSetpoint(DoubleSupplier rotations) { return cmdMoveTo (() -> lastRTPcounts.getRotations() - rotations.getAsDouble()); }
+    public Command cmdMoveToAndWait(double rotations) { return cmdMoveTo(()->rotations).raceWith(cmdWaitUntilInPosition(rotations)); }
+    public Command cmdAdvanceFromHereAndWait(double rotations) { return cmdMoveToAndWait (getMeasuredRotations() + rotations); }
+    public Command cmdAdvanceFromSetpointAndWait(double rotations) { return cmdMoveToAndWait (getMeasuredRotations() + rotations); }
+    public Command cmdRegressFromHereAndWait(double rotations) { return cmdMoveToAndWait (getMeasuredRotations() - rotations); }
+    public Command cmdRegressFromSetpointAndWait(double rotations) { return cmdMoveToAndWait (lastRTPcounts.getRotations() - rotations); }
+    public Command cmdIncreasePositionP() { return cmdChangePositionP(1.02); }
+    public Command cmdDecreasePositionP() { return cmdChangePositionP(1.0/1.02); }
+    public Command cmdIncreasePositionPower() { return cmdChangePositionPower(.05); }
+    public Command cmdDecreasePositionPower() { return cmdChangePositionPower(-.05); }
+    public Command cmdIncreaseVelocityP() { return cmdChangeVelocityP(1.02); }
+    public Command cmdDecreaseVelocityP() { return cmdChangeVelocityP(1.0/1.02); }
+
+```
+
 [Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/38-Create-cmdSetPower%2C-cmdSetRPM%2C-and-cmdMoveTo/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
