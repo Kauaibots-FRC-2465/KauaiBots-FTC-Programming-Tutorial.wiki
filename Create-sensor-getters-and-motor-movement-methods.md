@@ -20,7 +20,6 @@ To convert Revolutions Per Minute (RPM) into Counts Per Second, you need to perf
 
 * Add `setRPM(double rpm)` to spin the motor at a set speed.  `lastRUEcps.cacheAndGate` the number of counts per second, `rpm * countsPerRotation / 60.0d`, and `setVelocity` on the motor to `lastRUEcps.get()` if the gate is true.
 
-* Add is tells the motor to go to a specific rotation count. 
 * Add ` moveTo(double rotations)` to change the position setpoint.  `lastRTPcounts.cacheAndGate` the position in counts, `rotations * countsPerRotation`, and `setTargetPosition` on the motor to `lastRTPcounts.getAsInt()` if the gate is true.
 
 [Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/37-Create-sensor-getters-and-motor-movement-methods/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
