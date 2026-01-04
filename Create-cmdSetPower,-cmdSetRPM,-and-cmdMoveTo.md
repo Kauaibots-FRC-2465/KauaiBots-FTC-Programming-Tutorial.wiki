@@ -28,13 +28,9 @@ Because we called `switchModes` in `initialize`, we know the motor is in the rig
 
 # Create cmdSetRPM and cmdMoveTo
 
-Now it's your turn. Use the same pattern to create the next two commands.
+Now it's your turn. Use the same pattern to create the next command.
 
 * Create `public Command cmdSetRPM(DoubleSupplier rpm)`. 
   * It should switch the mode to `RUN_USING_ENCODER` in `initialize()` and call `setRPM()` in execute.
-
-* Create `public Command cmdMoveTo(DoubleSupplier rotations)`.
-  * It should call `moveTo()` _and_ switch the mode to `RUN_TO_POSITION` in `initialize()` and call `moveTo()` in execute.
-  * Don't forget the "nasty requirement" of this mode.  To prevent the motor from jerking, you must also call `moveTo()` immediately before you call `switchModes()` inside your `initialize()` method.
 
 [Compare your file to the final code for this lesson.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/38-Create-cmdSetPower%2C-cmdSetRPM%2C-and-cmdMoveTo/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/GenericMotorSubsystem.java)
