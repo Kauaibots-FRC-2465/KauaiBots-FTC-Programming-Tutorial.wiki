@@ -18,7 +18,7 @@ For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components o
 * `REV Hardware Client` on your **computer**
   * Allows your computer to send updates to the hubs
 * `Driver Station App` on the **Driver Hub**
-  * Provides the user interface you use to run programs on the robot as well as connect your controller to
+  * Provides the user interface you use to run programs on the robot and sends controller input to the robot
 * `Driver Hub OS` on the **Driver Hub**
   * The Android based operating system that runs on the Driver Hub
 * `Control Hub OS` on the **Control Hub**
