@@ -1,5 +1,4 @@
-LESSON
-Android Studio is the **IDE** (Integrated Development Environment) used to program FTC robots.  (FRC uses a different IDE, Microsoft Visual Studio Code.)   Each year you should check the FIRST website to find out if you should use the latest Android Studio or keep the previous year's IDE.
+Android Studio is the **IDE** (**Integrated Development Environment**) used to program FTC robots.  (FRC uses a different IDE, Microsoft Visual Studio Code.)   Each year you should check the FIRST website to find out if you should use the latest Android Studio or keep the previous year's IDE.
 
 This tutorial was written using the Otter (2025.2.1) version of Android Studio.  There's a good chance that if FIRST wants you to use a newer version of the IDE for the current competition year that everything will still work correctly in the tutorial.  Because having only one IDE makes it easy to do the tutorial and at the same time work on your own robot, I recommend you start with whatever the current version of Android Studio is and downgrade to Otter only if you run into a problem that stops you from completing the tutorial.
 
