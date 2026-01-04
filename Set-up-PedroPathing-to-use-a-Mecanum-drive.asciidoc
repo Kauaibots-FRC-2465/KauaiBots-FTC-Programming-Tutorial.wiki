@@ -16,7 +16,7 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
 
 # In PedroPathing...
 
-* the mass of the robot is needed to perform some physics calculations (did you add it?)
+* The mass of the robot is needed to perform some physics calculations (did you add it?)
 * `follower` is the object responsible for deciding how much power to send to each drive motor to follow a path or stay at a point.  It uses...
   * `pathConstraints` to decide when each (single segment) path in a (multi-segment) pathchain should be considered complete before moving on to the next path
   * `driveConstants` tells `follower` what motors it should be controlling.
@@ -28,3 +28,4 @@ Open `TeamCode\java\org.firstinspires.ftc.teamcode\pedroPathing\Constants.java` 
 * Did you set the motor names correctly?
 
 [Your file must look like this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/1-Add-MecanumConstants-to-the-PedroPathing-constants.java-file/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
+
