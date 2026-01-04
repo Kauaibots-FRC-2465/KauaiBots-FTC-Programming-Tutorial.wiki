@@ -1,17 +1,17 @@
-Using the standard FTC library, your robot can be written using one of two opmode types:
+Using the standard FTC library, your robot can be written using one of two OpMode types:
 
 * LinearOpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
   * The easiest to understand and get started with, but the least powerful and results in messy code for all but the simplest robots
   * Has one method you implement that behaves like a traditional program that starts at the top and runs to the bottom
 * OpMode (see https://gm0.org/en/latest/docs/software/getting-started/linear-opmode-vs-opmode.html)
-  * A more advanced opmode, but not the most advanced opmode
+  * A more advanced OpMode, but not the most advanced OpMode
   * Runs a loop repeatedly, and you only run code that is necessary depending on the circumstances each loop
-  * Has multiple methods you implement to provide different functionality at different opmode stages
+  * Has multiple methods you implement to provide different functionality at different OpMode stages
 
-We will be using SolversLib to gain access to an additional opmode type:
+We will be using SolversLib to gain access to an additional OpMode type:
 * CommandOpMode (see https://docs.seattlesolvers.com/command-base/command-system/robot-and-commandopmode)
-  * The most advanced opmode
-  * Has multiple methods you implement to provide different functionality at different opmode stages
+  * The most advanced OpMode
+  * Has multiple methods you implement to provide different functionality at different OpMode stages
   * Instead of using an **imperative** style of programming where you give step-by-step instructions to the robot
     * Set drive mode to RUN_WITHOUT_ENCODER
     * Set drive power to 0.3
