@@ -27,7 +27,9 @@ Just like we did for the flywheel, we want to be able to "nudge" our PID values 
 * Add `private Command cmdChangeVelocityP(double scale)` that returns an `InstantCommand`
 * Have the `InstantCommand` multiplies `velocityP` by `scale` and call `setMotorCoefficients` to update the hardware (pass the new velocity P along with the other current values)`.  You don't need to log this value here.  We'll need to log it continuously during tuning.
 
-* Add a whole bunch of helper Commands:
+Readability is very important when writing code.  When we write our BallhandlerSubsystem, we want our instructions to be as clear as possible.  That's why we're now going to write multiple "helper" Commands to make use of our "Don't Repeat Yourself" commands that we wrote above, even though they are so closely related.
+ 
+* Add this slew of helper Commands:
 ```
     public Command cmdStop() { return cmdSetPower(()->0); }
     public Command cmdBrake() { return cmdBrakeOrFloat(BRAKE); }
