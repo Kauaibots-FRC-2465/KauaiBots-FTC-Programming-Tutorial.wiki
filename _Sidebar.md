@@ -18,7 +18,7 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Set up PedroPathing to use a Mecanum drive](Set-up-PedroPathing-to-use-a-Mecanum-drive)
 1. [Set up PedroPathing to use the GoBilda Pinpoint Odometry Computer](Set-up-PedroPathing-to-use-the-GoBilda-Pinpoint-Odometry-Computer)
 1. [Perform the Automatic Tuning steps for PedroPathing](Perform-the-Automatic-Tuning-steps-for-PedroPathing)
-1. [Learn how tune a 'position PID' using only P and D](Learn-how-tune-a-'position-PID'-using-only-P-and-D)
+1. [Learn how to tune a 'position PID' using only P and D](Learn-how-to-tune-a-'position-PID'-using-only-P-and-D)
 1. [Enable dual PID tuning in PedroPathing](Enable-dual-PID-tuning-in-PedroPathing)
 1. [Tune the Translational PID of PedroPathing](Tune-the-Translational-PID-of-PedroPathing)
 1. [Tune the Heading PID of PedroPathing](Tune-the-Heading-PID-of-PedroPathing)
