@@ -6,10 +6,10 @@ Since we will want to use the internet at the same time we are working with the 
 * In the bottom right corner of Windows, click the Wi-Fi icon
 <img width="227" height="44" alt="image" src="https://github.com/user-attachments/assets/805ff950-755d-49ee-8083-5eed36507dac" />
 
-* Click the blue right arrow next to the Wi-Fi name.  
+* Click the blue right arrow next to the Wi-Fi name.  (Windows 11)
 <img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
 
-* Click the drop box and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
+* Click the dropdown menu and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
 <img width="365" height="114" alt="image" src="https://github.com/user-attachments/assets/31ef5ad8-3ad7-4b30-a0f0-7e0406c3fdee" />
 <img width="373" height="116" alt="image" src="https://github.com/user-attachments/assets/42452663-3feb-462c-bb42-2f081c5df323" />
 
@@ -34,6 +34,6 @@ Since we will want to use the internet at the same time we are working with the 
 
 In the future you can just press up-arrow in the terminal window to "remember" the adb connect line without having to retype it.  Each time you press up-arrow you will go back one command.
 
-_Note_: if adb cannot connect, or if later Android Studio says it cannot connect to the robot, you may need to turn the robot off and on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working
+_Note_: if adb cannot connect, or if later Android Studio says it cannot connect to the robot, you may need to turn the robot off and on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working.
 
 <img width="1381" height="120" alt="image" src="https://github.com/user-attachments/assets/e66941d5-62b4-45c8-9a19-5a55e65dc3cb" />
