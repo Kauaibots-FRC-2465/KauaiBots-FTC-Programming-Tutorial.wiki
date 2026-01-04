@@ -2,7 +2,7 @@ Each robot's Control Hub has one or more **Robot Configurations** that describe 
 
 Each motor or sensor you add to the Robot Configuration must have a type and a name, and it is **_extremely important_** that you name these devices correctly.  The exact name you choose doesn't matter, but you must use the exact same name in your code, or your program won't be able to find the device.  Thus, you must write down the name exactly as it is written in the Robot Configuration, including any underscores, spaces, or capital letters.  If you misname a motor, it can cause big problems later.  For instance, if the _front right_ motor is attached to port 1 of the Control Hub, and you name the device on port 1 of the Control Hub in the Robot Configuration as `rearRight`, the robot might still drive straight, might even properly turn to the right or left, but it won't strafe correctly!  Misnamed motor problems can be surprisingly hard to track down, and getting it wrong now can cost you days of confusion later.  So be sure you get it right!
 
-A special note about the **goBILDA PinPoint Localization Computer**: don't attach it to I2C port 0.  The internal IMU is hardwired to this bus and the two devices would have to share the bus.
+A special note about the **goBILDA PinPoint Odometry Computer**: don't attach it to I2C port 0.  The internal IMU is hardwired to this bus and the two devices would have to share the bus.
 
 Read the instructions at [Configuring Your Hardware](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/getting_started/getting-started.html) to learn how to configure the robot.
 
@@ -37,10 +37,12 @@ Add or rename the following devices using the exact capitalization shown:
       * I2C Bus 1
         * 0 -> `goBILDA Pinpoint Odometry Computer` named `odo1`
 
-Then click Save and name your configuration \<yourname\>_Tutorial_Robot
+Click Save and name your configuration \<yourname\>_Tutorial_Robot.
+
+Click Activate and close the window.
 
 ### How to add a new device type to the Driver Hub so it shows up during Robot Configuration
 
-One potentially confusing detail is that the types of hardware that the Driver Hub knows about can be updated by the FtcRobotController app running on the Control Hub.  (Remember, FtcRobotController is modified with YOUR code for YOUR robot!)  If you happen to have some piece of hardware that the Control Hub has never seen before --- like the first time a **goBILDA PinPoint Localization Computer** is used, for instance --- then that hardware type _will not show_ up in the list of available hardware types when editing the Robot Configuration.  You must build, deploy, and run, at least once, a copy of your FtcRobotController app that has that hardware's "driver" already installed before the device type will be available in the configuration screen.  The program will crash when run because you haven't yet added the device to the Robot Configuration, but that doesn't matter.  The device will now show up in the Robot Configuration screen.  Exactly how to add the driver to the FtcRobotController project for a given device can be found on that device's manufacturer's website.
+One potentially confusing detail is that the types of hardware that the Driver Hub knows about can be updated by the FtcRobotController app running on the Control Hub.  (Remember, FtcRobotController is modified with YOUR code for YOUR robot!)  If you happen to have some piece of hardware that the Control Hub has never seen before --- like the first time a **goBILDA PinPoint Odometry Computer** is used, for instance --- then that hardware type _will not show_ up in the list of available hardware types when editing the Robot Configuration.  You must build, deploy, and run, at least once, a copy of your FtcRobotController app that has that hardware's "driver" already installed before the device type will be available in the configuration screen.  The program will crash when run because you haven't yet added the device to the Robot Configuration, but that doesn't matter.  The device will now show up in the Robot Configuration screen.  Exactly how to add the driver to the FtcRobotController project for a given device can be found on that device's manufacturer's website.
 
 If for some reason this happens to you during this tutorial, ignore the problem for now.  Add everything you are able, and once you get to a point where you deploy the app for the first time, come back and add the missing devices at that time.
