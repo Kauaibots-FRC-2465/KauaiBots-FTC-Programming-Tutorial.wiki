@@ -47,4 +47,3 @@ Remember to add the PID constants to the Constants.java file.  Since the instruc
 to the followerConstants variable.  Then do a full deploy of the code to ensure the translational PID settings are stored in the robot.
 
 When you are done, [compare your results here.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/6-Tune-the-Translational-PID-of-PedroPathing/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java)
-
