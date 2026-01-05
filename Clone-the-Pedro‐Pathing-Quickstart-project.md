@@ -1,39 +1,28 @@
-In order to **build** the **FtcRobotController** program from its source files and **deploy** them to your robot, you must connect to the robot via Wi-Fi and run the Android Debug Bridge program on Windows.  If you are setting up a new robot, you'll need to [configure its Control Hub](https://ftc-docs.firstinspires.org/programming_resources/shared/managing_control_hub/Managing-a-Control-Hub.html#) before you can connect to it.
+Software projects are usually worked on by teams of people.  They all need access to the latest code and the ability to share changes with each other.  **Version Control Systems (VCS)** are programs that make this possible.
 
-Since we will want to use the internet at the same time we are working with the robot, it's best to use an external Wi-Fi adapter to connect to the robot.
+**Git** is the name of the version control system that KauaiBots and most other teams use.  Git stores code in a **repository**, which is a directory structure (ask a mentor if you don't know what that means) that contains a history of every change made to the code over time.  Each project has its own repository.  Repositories can be stored on your own computer or hosted on a server so they can be shared by the team.  **GitHub** is a public Git server and website that many FTC teams use to host their repositories.
 
-* Make sure your USB Wi-Fi adapter is installed and the robot has a battery and is turned on.
-* In the bottom right corner of Windows, click the Wi-Fi icon
-<img width="227" height="44" alt="image" src="https://github.com/user-attachments/assets/805ff950-755d-49ee-8083-5eed36507dac" />
+To **clone** a repository means to make a local copy of a repository.  You can modify your own copy of a repository, but you need permission to send changes back to someone else's repository.
 
-* Click the blue right arrow next to the Wi-Fi name.  (Windows 11)
-<img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
+The app that runs on the Control Hub and controls the robot is called **Robot Control App**, and it is built from an Android Studio project named **FtcRobotController**.  This project contains both the code you write (which FIRST calls **TeamCode**) and the core code provided by FIRST.  The "standard" way of creating a robot program is to clone FIRST's FtcRobotController project as a template, then modify it by adding custom code specific to your robot. FIRST updates this template every year, and you must use the version that matches the season in which you are competing.
 
-* Click the dropdown menu and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
-<img width="365" height="114" alt="image" src="https://github.com/user-attachments/assets/31ef5ad8-3ad7-4b30-a0f0-7e0406c3fdee" />
-<img width="373" height="116" alt="image" src="https://github.com/user-attachments/assets/42452663-3feb-462c-bb42-2f081c5df323" />
+But FIRST is not the only place to get a copy of this template project.  There are many libraries available that offer extra functionality to robots, and most of them offer a modified version of the official FtcRobotController that has their library _preinstalled_.
 
-* Select the Wi-Fi for the robot you are connecting to, in this case `20311-RC`
+We will be using a path-following library called **PedroPathing**.  There is also RoadRunner and other software, but we prefer PedroPathing because it is easy to use and fast to set up.  PedroPathing is a library that makes it easy to write autonomous programs where the robot moves on its own using odometry.  In the world of software, it is best not to reinvent the wheel, so we will clone PedroPathing's version of FtcRobotController instead of the official FIRST version.
 
-<img width="367" height="191" alt="image" src="https://github.com/user-attachments/assets/2873f6c5-7e62-449a-bbc0-eb582c47ed53" />
+_Note_:   There's no reason not to use the PedroPathing version of FtcRobotController, because any TeamCode written for FIRST’s version of FtcRobotController will work unchanged with PedroPathing’s version, and vice versa, as long as the code does not explicitly use PedroPathing features.  Starting with PedroPathing preinstalled makes it much easier to use PedroPathing later because it doesn't need to be manually added.
 
-* Click **Connect automatically** so the computer reconnects if the robot is power cycled, and then click **Connect**.
-<img width="298" height="81" alt="image" src="https://github.com/user-attachments/assets/eefde0ab-e016-4460-9261-512d8e1da351" />
+### Clone the `Pedro-Pathing Quickstart` project
 
-* Enter the Wi-Fi password `Voyagers`
-* After connecting, you will get an **Internet unavailable** message for the connection.  This is normal.
-* In the bottom left corner of Android Studio, click the **Terminal** (console) button.
+1. Create a folder in your **Documents** folder called `FTC`, and inside that a folder named `2025-Decode-Tutorial`.
+1. Start **Android Studio**.
+  1. If the setup wizard appears, click **Next**, choose _Custom_, deselect **Performance** and **Android Virtual Device**, then finish the installation.
+1. Click **Clone Repository** on the _Welcome to Android Studio_ screen.  Alternatively, click the **hamburger** (the four horizontal lines in the upper left corner), go to File → New → Project from Version Control...
+1. With version control set to **Git** (the default), enter the URL of the repository you wish to clone, in this case `https://github.com/Pedro-Pathing/Quickstart.git`
+1. Change the directory to point at the `2025-Decode-Tutorial` folder you made earlier.  (This is where the clone will be saved.)
+1. If the clone button is disabled, click the blue **Download and Install** button to install **Git**.
+1. Click **Clone**
+1. Check the **Trust all projects in 'FTC' folder** box, and then click the blue **Trust 'FTC' Folder** button.
 
-<img width="45" height="284" alt="image" src="https://github.com/user-attachments/assets/8551b62f-3145-4c7d-86b9-76e36f35bd13" />
-
-* In the terminal window, type: `adb connect 192.168.43.1:5555`
-  * `adb` is the filename for the program **Android Debug Bridge**
-  * `connect` is a command given to Android Debug Bridge to connect to your robot
-  * `192.168.43.1` is the network IP address of the robot.  Each device on the network (usually) has one IP address.
-  * `5555` is the port to connect to.  Different programs use different ports.  5555 is the port number for ADB.
-
-In the future you can just press up-arrow in the terminal window to "remember" the adb connect line without having to retype it.  Each time you press up-arrow you will go back one command.
-
-_Note_: if adb cannot connect, or if later Android Studio says it cannot connect to the robot, you may need to turn the robot off and on, and follow this procedure again.  Unfortunately, the Android Debug Bridge can be flakey at times, and you will find it necessary to reset the robot now and then to get it working.
-
-<img width="1381" height="120" alt="image" src="https://github.com/user-attachments/assets/e66941d5-62b4-45c8-9a19-5a55e65dc3cb" />
+### How to add PedroPathing to an existing project
+If you already have an FTC project and want to add PedroPathing to it, follow the **Manually** subheading instructions on the [PedroPathing.com website.](https://pedropathing.com/docs/pathing/installation)
