@@ -3,7 +3,7 @@ Tune the gain scheduled [Heading PID](https://pedropathing.com/docs/pathing/tuni
 Remember to add the PID constants to the Constants.java file.  Since the instructions didn't say to do so, also add
 
 ```
-     .headingPIDFSwitch(<whatever you set in the tuner>)
+    .headingPIDFSwitch(<whatever you set in the tuner>)
 ```
 
 to the followerConstants variable.  Then do a full deploy of the code to ensure the heading PID settings are stored in the robot.
