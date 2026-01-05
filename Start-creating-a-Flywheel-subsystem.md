@@ -51,7 +51,7 @@ Don't worry that `cmdStop` is in red for now.
 
 Notice that in the constructor we didn't take the name of any motors.  That's because we don't know how many motors might be involved with the flywheel.  Each motor you add to the flywheel increases the total power that can be used to spin it up.  You never know if someday someone might want to have three motors running their flywheel!
 
-Rather than creating lots of variables for different motors and trying to manage them all, we're going to take the easy way out and just create a java `List` of motors.  Java has lots of utility classes that do stuff programmers often find themselves wanting to do, and keeping a list of things is a very common need.
+Rather than creating lots of variables for different motors and trying to manage them all, we're going to take the easy way out and just create a Java `List` of motors.  Java has lots of utility classes that do stuff programmers often find themselves wanting to do, and keeping a list of things is a very common need.
 
 * Add the member variable to the top of the class in the appropriate category:
 ```
