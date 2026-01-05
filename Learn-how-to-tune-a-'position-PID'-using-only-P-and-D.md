@@ -74,7 +74,7 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
 * Used to overcome friction, counteract gravity, or drive the system predictively
 
 # Experiment with PIDs
-* Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.  Drag the red dot with the mouse to adjust the set point and watch the purple dot (process value) see how the system responds.
+* Visit [Tuning a turret - Pure Feedback Control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html#pure-feedback-control) and adjust ONLY the kP (P term) and kD (D term) values.  Drag the red dot with the mouse to adjust the set point and watch the purple dot (process variable) and see how the system responds.
   * In this demo, kV is the F term for this PID.  The V in kV stands for velocity (of the setpoint).  kV is multiplied by the velocity of the setpoint and added to the effort.  For many reasons, we almost never write robot PIDs using kV, so just leave it set to 0.
   * The circle has a discontinuity on the left side.  If you move past 180, the setpoint jumps from 180 degrees to -180 degrees.
   * Every time you click on the circle, the position of the purple dot resets.
@@ -87,8 +87,8 @@ When discussing PIDs, words like "input" and "output" can be ambiguous, and that
   * Set P back to 0 and change D to 0.01
     * Move the red dot clockwise slowly
     * Move the red dot clockwise abruptly
-    * Move the red dot counter clockwise slowly
-    * Move the red dot counter clockwise abruptly
+    * Move the red dot counterclockwise slowly
+    * Move the red dot counterclockwise abruptly
   * With P at 0, set D to 0.2 and move the red dot
   * With P at 0, set D to 0.3.  What's going on?!
     * High P and high D values are both unstable!
