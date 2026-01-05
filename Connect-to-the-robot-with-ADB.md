@@ -1,4 +1,4 @@
-In order to **build** the **FtcRobotController** program from its source files and **deploy** them to your robot, you must connect to the robot via Wi-Fi and run the Android Debug Bridge program.  If you are setting up a new robot, you'll need to [configure its Control Hub](https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/managing_control_hub/Managing-a-Control-Hub.html#) before you can connect to it.
+In order to **build** the **FtcRobotController** program from its source files and **deploy** them to your robot, you must connect to the robot via Wi-Fi and run the Android Debug Bridge program on Windows.  If you are setting up a new robot, you'll need to [configure its Control Hub](https://ftc-docs.firstinspires.org/programming_resources/shared/managing_control_hub/Managing-a-Control-Hub.html#) before you can connect to it.
 
 Since we will want to use the internet at the same time we are working with the robot, it's best to use an external Wi-Fi adapter to connect to the robot.
 
@@ -17,7 +17,7 @@ Since we will want to use the internet at the same time we are working with the 
 
 <img width="367" height="191" alt="image" src="https://github.com/user-attachments/assets/2873f6c5-7e62-449a-bbc0-eb582c47ed53" />
 
-* Click **Connect automatically** so the computer reconnects if the robot is power cycled, and then click **Connect**.
+* Click **Connect automatically** so the computer reconnects if the robot is power-cycled, and then click **Connect**.
 <img width="298" height="81" alt="image" src="https://github.com/user-attachments/assets/eefde0ab-e016-4460-9261-512d8e1da351" />
 
 * Enter the Wi-Fi password `Voyagers`
