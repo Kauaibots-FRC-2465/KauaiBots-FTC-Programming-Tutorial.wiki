@@ -33,3 +33,4 @@ If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it mus
 * v11.0 of `Driver Station App` on the Driver Hub
 * v1.1.6 of `Control Hub Operating System` on the Control Hub
 * v1.8.2 of `Expansion/Control Hub Firmware` on the Control Hub and the Expansion Hub
+
