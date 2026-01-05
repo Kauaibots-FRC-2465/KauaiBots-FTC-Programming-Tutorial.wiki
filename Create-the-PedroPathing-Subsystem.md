@@ -1,3 +1,10 @@
+(13->14) Create the PedroPathing Subsystem
+
+========================================================================================================== PRIOR CODE
+
+
+============================================================================================================== LESSON
+
 We are _finally_ ready to start writing actual code.  (Whew!)
 
 # Design the subsystem
@@ -26,12 +33,13 @@ To achieve this, our drive subsystem must be able to:
 
 * Tell PedroPathing when we switch to manual driving mode, since PedroPathing requires us to do that.
 * Send updates from PedroPathing to the FTC Dashboard.
-* Drive the robot forward and to the side, where forward is defined by some offset that defines what _forward_ is.
+* Drive the robot forward and to the side relative to either the robot, the player, or the field.
+* Redefine "forward" for the field.
 * Be able to switch between braking and float modes.
 
 # Write the PedroPathingSubsystem class
 ## Create a package to hold our subsystems
-* Right-click on `TeamCode\java\org.firstinspires.ftc.teamcode`
+* Right-click on `TeamCode/java/org.firstinspires.ftc.teamcode`
 * Click **New → Package**
   * Name it `subsystems`.
 
@@ -39,23 +47,23 @@ To achieve this, our drive subsystem must be able to:
   * All package names should be all-lower-case.
   * The package line must be the first non-comment line, and it must not have any leading spaces
   * A package is a directory folder, but it's also a "namespace": a sort of virtual "Java Folder" for **identifiers** (the name of a variable, class, etc.).  This keeps identical identifier names in different classes from interfering with each other.  That way you can have an "add" method in two different libraries, and they don't interfere with each other.
-  * Watch https://www.youtube.com/watch?v=j49mg31jTWE
-  * When we `import` a class, we are importing it from its **namespace**.  That's the `com.arcrobotics.<whatever>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whatever>;` line.
+  * Watch this video on [Java namespaces](https://www.youtube.com/watch?v=j49mg31jTWE)
+  * When we `import` a class, we are importing it from its **namespace**.  That's the `com.<someauthor>.<somepackage>.Classname` bit to the left of the Classname --- in the file for that class, there would be a corresponding `package com.arcrobotics.<whatever>;` line.
   * You can import everything from a namespace with _namespace_.*, or just a single thing by naming it.
   * Importing a class or namespace lets you use a class name without writing its full package path.
   * The `package` statement at the top of each file identifies the namespace to which it belongs.  Our subsystems will belong to the  `org.firstinspires.ftc.teamcode.subsystems` namespace, and that's why we just created the `subsystems` namespace.
 
 ## Create the class and the file that holds it
-* Right click on TeamCode\java\org.firstinspires.ftc.teamcode\subsystems
+* Right click on TeamCode/java/org.firstinspires.ftc.teamcode/subsystems
 * Click New -> Java Class
   * Name the class `PedroPathingSubsystem` and add it to Git.
-  * Remember how to do this: **In the future, I'm just going to say, Create the class `PedroPathingSubsystem` in `teamcode\subsystems` package.**
+  * Remember how to do this: **In the future, I'm just going to say, Create the class `PedroPathingSubsystem` in `teamcode/subsystems` package.**
 
 _**If you get stuck, check my example file at the bottom of this page.**_
 
 ## Inherit SubsystemBase
-  * We're going to use a template to write our subsystem.  To do that, we're going to **inherit** the behavior and data from another class written specifically for subsystems called `SubsystemBase`.  We do this by _extending_ the class.
-     * add `extends SubsystemBase` after public class PedroPathingSubsystem
+We're going to use a template to write our subsystem.  To do that, we're going to **inherit** the behavior and data from another class written specifically for subsystems called `SubsystemBase`.  We do this by _extending_ the class.
+* Add `extends SubsystemBase` after public class PedroPathingSubsystem
 
 ```
 public class PedroPathingSubsystem extends SubsystemBase {
@@ -91,7 +99,7 @@ You'll have to import Constants this time.  This creates a PedroPathing follower
 
 There are also other **types** of variables, called **primitive** **types**, that are _not classes_.  These primitive types are all lower case (float is primitive, Float is a class), and they are _not referred to by reference_.  When these are assigned, they are _copied_.  The difference is that if you hold multiple references to a class, and something inside the class changes, all the references see that change.  But if you have multiple **primitive** variables, and they are all set equal, changing one does not change the others.  
 
-This is **_important_**, and you should try to remember it.  If a type name is all lower case, is a single word, and looks like it's something "simple", like int, float, double, it's probably **primitive** and it will be a **copy of the value**.  But if the name is long or unusual, or starts with a capital letter like racehorse, Follower, Float, Integer, or Double, it's a class, and will be **copy of the reference**.
+This is **_important_**, and you should try to remember it.  If a type name is all lower case, is a single word, and looks like it's something "simple", like int, float, double, it's probably **primitive** and it will be a **copy of the value**.  If it starts with capital letter, like `Follower`, `Float`, `Integer`, or `Double`, it's a class, and will be **copy of the reference**.  We can't control what identifiers other authors choose for their classes, so if you see a type name that starts with a lower case letter but is also long or unusual, like `racehorse`, it's probably a class named by someone who didn't use standard Java naming conventions.
 
 ## Create the periodic method
 
@@ -143,7 +151,7 @@ Instead, we record an error message using `Log.e(...)`.
 * You must be connected to the robot over Wi-Fi to see it.
 * The robot can keep driving even if the dashboard drawing fails.
 
-The `Drawing` class comes from the PedroPathing library.
+The `Drawing` class was the one we previously copied and from the PedroPathing website.
 
 * `Drawing.drawDebug(follower)` draws the robot position, path, and heading.
 * `Drawing.sendPacket()` sends that information to the FTC Dashboard.
@@ -169,7 +177,7 @@ Just above the `public PedroPathingSubsystem(final HardwareMap hardwareMap) {`, 
 
 Everything after the `//` is ignored by the compiler.  These are called **comments**.  A comment can also look like `/* comments go here */`.  These are called multi-line comments because they don't have to end on the same line.
 
-We don't want anyone outside our subsystem to be able to modify these variables, so they are marked private.  Normally in Java we would use a Double for numbers that aren't integers, like 3.13159..., but PedroPathing wants a float, which holds the same kind of number except it isn't as precise as a double.  It's unusual, but it's what PedroPathing wants.  A boolean can be true or false, and that's it.
+We don't want anyone outside our subsystem to be able to modify these variables, so they are marked private.  Normally in Java we would use a Double for numbers that aren't integers, like 3.14159..., but PedroPathing wants a float, which holds the same kind of number except it isn't as precise as a double.  It's unusual, but it's what PedroPathing wants.  A boolean can be true or false, and that's it.
 
 And now we can write a method to talk to the drive
 
@@ -185,7 +193,7 @@ Now write a statement to call startTeleopDrive when necessary.  It's necessary w
        if (!teleopActive || teleopBraking != withBraking) follower.startTeleopDrive(withBraking);
 ```
 
-**if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** mean _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withBraking)."
+**if** checks to see if what is inside () is true or not.  **teleopActive** starts out false.  The **!** means _not_, and the **||** means _or_.  (Notice there are two |, not one, don't forget this when you write an _or_ statement!) The != means _not equal to_.  So, in English, this statement reads, "if not teleopActive or teleopBraking is not equal to withBraking then call follower.startTeleopDrive(withBraking)."
 
 If we sent startTeleopDrive, then we're now in teleop mode and either braking or not braking as we're supposed to be.  If we didn't need to send startTeleopDrive, then we must have already been in teleop mode and we were also already in the right braking mode.  Either way, it's safe to set our memory variables now.  Write:
 
@@ -201,7 +209,7 @@ Finally, we can send the powers that were passed to us from outside the method:
         follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
 ```
 
-The `false` is in "isRobotCentric" parameter slot for the PedroPathing library.  We want field-oriented, so we put `false` here.
+The `false` value is in the "isRobotCentric" parameter slot, which lets PedroPathing know to drive in a field-oriented manner and not a robot-centric manner.
 
 We're done writing the function, but let's document it for later to help us remember what this function does.  Move your cursor to just above the function declaration and write...
 
@@ -248,7 +256,7 @@ Here we are passing the lambda
 ```
 ()-> this.fieldForwardRadians=fieldForwardRadians
 ```
-There are two fieldForwardRadians variables at this level of the code, and Java assumes if you type fieldForwardRadians that you mean the one that was most recently defined.  That's the fieldForwardRadians that was passed in as a parameter.  Our PedroPathingSubsystem instance also has a member variable called fieldForwardRadians, but to get to it we need to prefix fieldForwardRadians with name of the object that contains it.  We don't have a variable that contains a reference to the PedroPathingSubsystem instance.  Instead, we have `this`: a special object in Java that always means "the object that the code running inside of right now."  In other words, when this code is run, it will be running inside an instance of our subsystem.  ``this`` will be a reference to that subsystem, so this.fieldForwardRadians means the member variable inside the instance of PedroPathingSubsystem.  Note these are of type `float`, so they will be copied by value because a `float` is primitive.
+There are two fieldForwardRadians variables at this level of the code, and Java assumes if you type fieldForwardRadians that you mean the one that was most recently defined.  That's the fieldForwardRadians that was passed in as a parameter.  Our PedroPathingSubsystem instance also has a member variable called fieldForwardRadians, but to get to it we need to prefix fieldForwardRadians with name of the object that contains it.  We don't have a variable that contains a reference to the PedroPathingSubsystem instance.  Instead, we have `this`: a special object in Java that always means "the object that the code is running inside of right now."  In other words, when this code is run, it will be running inside an instance of our subsystem.  ``this`` will be a reference to that subsystem, so this.fieldForwardRadians means the member variable inside the instance of PedroPathingSubsystem.  Note these are of type `float`, so they will be copied by value because a `float` is primitive.
 
 Now add this documentation above the method:
 ```
@@ -295,7 +303,7 @@ So, what we are saying is, this function takes a lambda which is supposed to ret
         );
 ```
 
-This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  Commands can take a list of one or more subsystems as its **requirements**.  Requirements keep commands from interfering with each other.  Because this command causes the robot to drive, we don't want it interfering with other commands that cause the robot to drive.  That's why you see the `this` at the end.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
+This time we are using a ``RunCommand`` instead of an ``InstantCommand``.  It's also a subclass of ``Command``, except that it will run every loop until the command is canceled.  Commands can take a list of one or more subsystems as its **requirements**.  Requirements keep commands from interfering with each other.  Because this command causes the robot to drive, we don't want it interfering with other commands that cause the robot to drive.  That's why you see the `this` as the last Command parameter.  `this`, again, is the object the code runs in, and this code runs in the PedroPathingSubsystem object.  Giving a command a requirement ensures that only one command that requires that (or those) subsystem(s) can run at a time.  In this case, if we are driving in teleop, we can't also follow a path, and can't also autoaim.  And if we're autoaiming, we can't also be doing pure teleop.
 
 Notice that instead of passing forward, strafe, or turn directly, we have to call get() on each.  Remember, these are not Floats, they are **functional interfaces** that are of type `Supplier`.  The .get() method will call the supplier's lambda and get the Float returned by it.  subDriveRobot takes a float and not a Float, but these types are known to Java and it will automatically **unbox** the Float into a float in order to pass it.
 
@@ -318,3 +326,91 @@ Congratulations, you've written the beginnings of your first subsystem!  Now let
 But first, check your code [against mine](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/14-Create-the-PedroPathing-Subsystem/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java).
 
   
+
+====================================================================================================== RESULTING CODE
+
+package org.firstinspires.ftc.teamcode.subsystems;
+
+import android.util.Log;
+
+import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.RunCommand;
+import com.seattlesolvers.solverslib.command.SubsystemBase;
+import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.Drawing;
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+
+import java.util.function.Supplier;
+
+public class PedroPathingSubsystem extends SubsystemBase {
+    private final Follower follower;
+    private float fieldForwardRadians = 0;  // The field heading considered to be "forward"
+    private boolean teleopActive = false, teleopBraking = true; // Did we already send startTeleopDrive? Are we in braking mode?
+
+    public PedroPathingSubsystem(final HardwareMap hardwareMap) {
+        follower = Constants.createFollower(hardwareMap);
+    }
+
+    @Override
+    public void periodic() {
+        follower.update();
+        try {
+            Drawing.drawDebug(follower);
+            Drawing.sendPacket();
+        } catch (Exception e) {
+            Log.e("20311", "Attempting to draw the robot position in FTC Dashboard failed.", e);
+        }
+    }
+
+    /**
+     * Applies forward/strafe/rotate power with a heading offset to the robot's drive
+     *
+     * @param forward          The power applied in the direction of {@code headingOffset} [Range: -1.0 to 1.0].
+     * @param strafe           The power applied 90° CCW of {@code headingOffset} [Range: -1.0 to 1.0].
+     * @param turn             The power applied to rotate the robot CW/CCW [Range: -1.0 to 1.0].
+     * @param headingOffset    The direction, in radians, that defines "forward"
+     * @param withBraking      Whether to enable ZeroPowerBehavior.BRAKE (true) or FLOAT (false).
+     */
+    private void subDriveRobot(float forward, float strafe, float turn, float headingOffset, boolean withBraking) {
+        if (!teleopActive || teleopBraking != withBraking) follower.startTeleopDrive(withBraking);
+        teleopBraking = withBraking;
+        teleopActive = true;
+        follower.setTeleOpDrive(forward, strafe, turn, false, headingOffset);
+    }
+
+    /** Create command to set the field-oriented "forward" direction to a fixed value.
+     * @param fieldForwardRadians The new forward heading in radians.
+     * @return An {@link InstantCommand}
+     */
+    public Command cmdSetFieldForwardDirection(float fieldForwardRadians) {
+        return new InstantCommand( ()-> this.fieldForwardRadians=fieldForwardRadians );
+    }
+
+    /** Create command to set the field-oriented "forward" direction to the robot's heading, taken at the time the command is scheduled
+     * @return An {@link InstantCommand}
+     */
+    public Command cmdSetFieldForwardDirection() {
+        return new InstantCommand( ()-> this.fieldForwardRadians=(float)follower.getHeading());
+    }
+
+    /** Create command to initiate field-oriented driving.
+     * @param forward     Supplier for the backward/forward driving power [-1.0, 1.0].
+     * @param strafe      Supplier for the right/left strafing power [-1.0, 1.0].
+     * @param turn        Supplier for the cw/ccw rotational power [-1.0, 1.0].
+     * @param withBraking If true, the robot will use active braking when inputs are neutral.
+     * @return An interruptible {@link RunCommand}
+     * @see #cmdSetFieldForwardDirection(float)
+     * @see #cmdSetFieldForwardDirection()
+     */
+    public Command cmdGoFieldOriented(Supplier<Float> forward, Supplier<Float> strafe,
+                                        Supplier<Float> turn, boolean withBraking) {
+        return new RunCommand(
+                () -> this.subDriveRobot(forward.get(), strafe.get(), turn.get(), fieldForwardRadians, withBraking),
+                this // Require this subsystem to run this command
+        );
+    }
+}
+
