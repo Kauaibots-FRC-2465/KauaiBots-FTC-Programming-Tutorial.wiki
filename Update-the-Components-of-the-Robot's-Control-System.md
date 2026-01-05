@@ -13,7 +13,7 @@ You do *not* need to update the:
   * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
 
 ### Update your competition robot
-For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the following upgrades:
+For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the following upgrades:
 
 * `REV Hardware Client` on your **computer**
   * Allows your computer to send updates to the hubs
@@ -33,4 +33,3 @@ If you or someone else updates the Tutorial robot or Tutorial Driver Hub, it mus
 * v11.0 of `Driver Station App` on the Driver Hub
 * v1.1.6 of `Control Hub Operating System` on the Control Hub
 * v1.8.2 of `Expansion/Control Hub Firmware` on the Control Hub and the Expansion Hub
-
