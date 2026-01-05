@@ -1,6 +1,6 @@
 One of the single most important skills you will need when setting up a robot is the ability to properly **tune** a **PID**.
 
-The PID controller was an important invention that was made in 1922 and is used in many engineering applications, and not just for mechanical devices.  It can be used to control temperature, the concentration of chemical reagents... just about anywhere that you have a quantity that can both be measured and changed indirectly by some other control.
+The PID controller was an important invention that was first formally analyzed in 1922 and is used in many engineering applications, and not just for mechanical devices.  It can be used to control temperature, the concentration of chemical reagents... just about anywhere that you have a quantity that can both be measured and changed indirectly by some other control.
 
 PIDF stands for
 * **P**roportional
@@ -8,7 +8,7 @@ PIDF stands for
 * **D**erivative
 * **F**eed Forward
 
-You will often hear or read PID when the device is actually a PIDF, simply because "Pid" is easy and quick to say.  A PID is a PIDF without feedforward.
+You will often hear or read PID when the device is actually a PIDF, simply because "Pid" is easy and quick to say.  A PID is a PIDF without feedforward, though many people say PID when they mean PIDF.
 
 The PIDF controller obeys a simple formula that makes it possible for engineers to analyze systems mathematically, though in FTC and FRC most teams don't bother to do those calculations.  Instead, we just experiment until we get reasonable values.  Some advanced teams use a program called SysId to help determine some of these constants.
 
