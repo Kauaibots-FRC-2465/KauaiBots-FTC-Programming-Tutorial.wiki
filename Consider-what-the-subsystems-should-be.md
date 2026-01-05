@@ -11,11 +11,11 @@ This robot has an intake motor, a transfer motor, a gate servo, and two tandem f
 
 ### During ball launch:
 1. Wait until the flywheel is at speed.
-2. Freeze the flywheel in shooting mode.  Speed adjustments are allowed, but stopping, reversing, or switching to eject mode is not.
-3. The transfer wheel rotates forward to start injecting a ball.
-4. A moment later, the intake motor advances to move remaining balls into firing position.
-5. Wait until the next ball is in firing position.
-6. Unfreeze the flywheel from shooting mode.
+1. Freeze the flywheel in shooting mode.  Speed adjustments are allowed, but stopping, reversing, or switching to eject mode is not.
+1. The transfer wheel rotates forward to start injecting a ball.
+1. A moment later, the intake motor advances to move remaining balls into firing position.
+1. Wait until the next ball is in firing position.
+1. Unfreeze the flywheel from shooting mode.
 
 So how should we design our next subsystem (or subsystems)?
 
@@ -59,7 +59,7 @@ It turns out, you don't have to give up the benefits of having separate subsyste
 
 _There's nothing preventing a subsystem from privately owning its own set of subsystems._
 
-That means we can have separate subsystems for each actuator, and then combine them into a single virtual BallHandlerSubsystem.
+That means we can have separate subsystems for each actuator, and then combine them into a single virtual `BallHandlerSubsystem`.
 
 Ultimately, the goal is to have public commands and subsystems such that:
 
@@ -69,4 +69,4 @@ Ultimately, the goal is to have public commands and subsystems such that:
 
 The important thing is that whatever controls you expose make it easy for the user to do the right thing—and hard to do the wrong one.
 
-In our case, we're going to write a virtual BallHandlerSubsystem that is composed of several smaller subsystems.
+In our case, we're going to write a virtual `BallHandlerSubsystem` that is composed of several smaller subsystems.
