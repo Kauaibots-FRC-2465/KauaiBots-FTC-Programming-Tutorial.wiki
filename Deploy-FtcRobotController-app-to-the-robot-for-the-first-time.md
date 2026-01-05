@@ -1,8 +1,8 @@
-Once you have connected the to the robot via Wi-Fi and ADB, send the project to the robot:
+Once you have connected to the robot via Wi-Fi and ADB, send the project to the robot:
 
 * Select "REV Robotics Control Hub v1.0" as current device on the Device Dropdown in the center of the Android Studio title bar.
 * Make sure `TeamCode` is selected as the current build configuration (to the right of the device you just set).
-* Click the green "restart" button to the right of the build configuration.
+* Click the green "Rerun" button to the right of the build configuration.
 
 <img width="425" height="39" alt="image" src="https://github.com/user-attachments/assets/e5dda5a5-404c-4aba-b4d6-19c12b6e39fc" />
 
