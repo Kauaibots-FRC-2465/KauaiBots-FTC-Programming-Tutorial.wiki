@@ -3,7 +3,7 @@ We need to make changes to both the subsystem and OpMode to introduce this new f
 # Modify PedroPathingSubsystem.java
 
 ## Add a pose for the driver
-Our goal is to have "forward" be directly away from the driver at all times, no matter where the robot is. To do that, we need to know where the driver is standing so we can compare it to where the robot currently is.  We'll give it a default value of (0, 0).
+Our goal is to have "forward" on the controller drive the robot directly away from the driver at all times, no matter where the robot is. To do that, we need to know where the driver is standing so we can compare it to where the robot currently is.  We'll give it a default value of (0, 0).
 * Just below `private boolean teleopActive = false, teleopBraking = true;` write:
 ```
     private Pose driverPose = new Pose(0, 0);
@@ -124,7 +124,7 @@ After `reorientButton.whenPressed(reorient).whenPressed(goFieldOriented);`, writ
 ```
 
 # Test the code
-Put the robot directly in front of you, facing away from you.  Press `START`, then press Circle/B on the controller.  Drive forward a bit, then try driving all the way around yourself by holding the joystick to the right!  This driving mode works best if you continuously turn your body toward the robot as you are driving.
+Put the robot directly in front of you, facing away from you.  Press `PLAY` on the Driver Hub, then press Circle/B on the controller.  Drive forward a bit, then try driving all the way around yourself by holding the joystick to the right!  This driving mode works best if you continuously turn your body toward the robot as you are driving.
 
 My [PedroPathingSubsystem.java](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/17-add-feature-driver-centric/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/PedroPathingSubsystem.java)
 
