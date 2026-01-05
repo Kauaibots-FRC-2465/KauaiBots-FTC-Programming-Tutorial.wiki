@@ -1,6 +1,6 @@
 You may have noticed it takes a long time to deploy the software to the robot.
 
-If you are lucky and the library has been updated for the year in which you are completing, there is a library called "FTC Fast Load" that reduces the deployment time from 1+ minutes down to about 10+ seconds.  If you deploy 30 times in one day this will save you about 25 minutes!
+If you are lucky and the library has been updated for the year in which you are competing, there is a library called "FTC Fast Load" that reduces the deployment time from 1+ minutes down to about 10+ seconds.  If you deploy 30 times in one day this will save you about 25 minutes!
 
 There are some things you must know:
 * FTC Fast Load has _been_ updated every year for a while, but not always at the _beginning_ of each year.  You might not be lucky enough to use it on your own robot at the beginning of the season.
@@ -109,4 +109,3 @@ At the top, you can now select a configuration before you deploy
 Note that if the robot isn't showing up with reloadFastLoad selected, you may need to briefly switch back to TeamCode to get it showing again.  Also, as a reminder, sometimes reloadFastLoad stops working correctly.  When that happens you can try power cycling the robot and doing another fast deploy, or you can try doing a full deploy.
 
 <img width="535" height="157" alt="image" src="https://github.com/user-attachments/assets/054830c6-a7ff-4811-9f43-4303fb13a6b7" />
-
