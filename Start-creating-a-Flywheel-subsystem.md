@@ -1,4 +1,4 @@
-The steps will now be more condensed.  If you have trouble with a step that isn't detailed, refer back to the instructions for PedroPathingSubsystem.
+Coding steps will now sometimes require you to write the code yourself.  If you have trouble with a step that isn't detailed, refer back to the instructions for PedroPathingSubsystem.
 
 # Create `FlywheelSubsystem` and write a constructor for it
 
@@ -24,9 +24,9 @@ When I ask you to add a member variable, add it at the top of the class, but gro
                 " countsPerFlywheelRotation cannot be 0.");
 ```
 
-It's important that when someone uses FlywheelSubsystem they pass all the information we require.  if the user doesn't give us a valid countsPerFlywheelRotation, there's no way for us to calculate flywheel RPM.  If they don't give us the flywheel diameter, there's no way for us to calculate the surface velocity of the flywheel.
+It's important that when someone uses FlywheelSubsystem they pass all the information we require.  If the user doesn't give us a valid countsPerFlywheelRotation, there's no way for us to calculate a flywheel motor speed from a user supplied RPM.  If they don't give us the flywheel diameter, there's no way for us to calculate the surface velocity of the flywheel.
 
-We could ignore it if we're not provided this information.  But then the program would crash and probably give an error that's hard to understand.  Or the Flywheel might just refuse to spin.  Instead, here we're going to intentionally cause a crash right away (that's what throwing an Exception generally does) and tell the user what they did wrong.
+We could ignore it if we're not provided this information.  But then the program behavior would be unpredictable and troubleshooting the problem could be difficult.  Instead, here we're going to intentionally cause a crash right away (that's what throwing an Exception generally does) and tell the user what they did wrong.
 
 When you _assert_ something, you are saying it is true.  In the world of programming an _assertion_ is a test that should _always be true_ if the program is operating normally.  By saying _ASSERTION FAILED_, we are saying that something that should have been true wasn't.
 
@@ -36,7 +36,7 @@ When a problem isn't critical, and probably isn't due to a programming error, th
 
 But in this case, there's no way this is anything but a programming bug.
 
-When Commands finish, we want to be sure to spend the flywheel back down, so let's set the default command for our subsystem right now, even though we don't have the command written yet.
+When Commands finish, we want to be sure to spin the flywheel back down, so let's set the default command for our subsystem right now, even though we don't have the command written yet.
 
 * Write:
 
@@ -58,7 +58,7 @@ Rather than creating lots of variables for different motors and trying to manage
     private ArrayList<DcMotorEx> flywheelMotors = new ArrayList<>();
 ```
 
-In Java **List** is an **abstract** type that other types of lists extend.  This makes the different kinds of list compatible with each other for all the operations available on a **List**.  An **ArrayList** is the simplest kind of list there is in Java.  An ArrayList can keep a list of any kind of object.  In this case, we want a list of `DcMotorEx`.  Since the variable flywheelMotors only keeps a reference to an object of this type, we need to create a new object and store its reference, and that what new ArrayList<>() does.  We could also write `new ArrayList<DcMotorEx>()`, but Java is smart enough to figure out what goes inside the `<>` because that's the kind of `ArrayList` that `flywheelMotors` holds references to.  The `()` is the parameter list, and we don't need to pass any, so it's just empty.
+In Java **List** is an **interface** that other types of lists implement.  An interface is similar to a base class, except the methods are only listed, not defined.  That means you can't instantiate it.  This makes the different kinds of list compatible with each other for all the operations available on a **List**.  An **ArrayList** is the simplest kind of list there is in Java.  An ArrayList can keep a list of any kind of object.  In this case, we want a list of `DcMotorEx`.  Since the variable flywheelMotors only keeps a reference to an object of this type, we need to create a new object and store its reference, and that's what new ArrayList<>() does.  We could also write `new ArrayList<DcMotorEx>()`, but Java is smart enough to figure out what goes inside the `<>` because that's the kind of `ArrayList` that `flywheelMotors` holds references to.  The `()` is the parameter list, and we don't need to pass any, so it's just empty.
 
 # Create the `addFlywheelMotor` method,
 ```
@@ -66,7 +66,7 @@ public void addFlywheelMotor(String motorName, DcMotorSimple.Direction direction
 ```
 This method is how we will add new motors.  We'll need the name of the motor, and whether it should be reversed or not.  
 
-DcMotorSimple.Direction is a special kind of class called an **enum**, or _enumeration_.  To enumerate is to list all the related things, and an `enum` in Java is a list of **identifiers**.  Each different **identifier** in an `enum` is automatically assigned a different number behind the scenes and is actually a subclass of the enum it belongs to.  You can get that number if you want, even set it if you want, but that's not the point of having an `enum`.  The point is that instead of having a parameter like "isReversed" and then passing in true or false, you can instead pass the enum and have values that look like _REVERSE_ or _FORWARD_ instead.  Since the enum class is called `DcMotorSimple.Direction`, the two enum values we would use here are DcMotorSimple.Direction.REVERSE and DcMotorSimple.Direction.FORWARD, and one of those two `enum` class instances is what `direction` will contain a reference to.
+DcMotorSimple.Direction is a special kind of class called an **`enum`**, or _enumeration_.  To enumerate is to list all the related things, and an `enum` in Java is a special kind of class that contains a list of **identifiers**.  Each different identifier in an `enum` is automatically assigned a different number behind the scenes and is actually an instance of the `enum` it belongs to.  You can get that number if you want, even set it if you want, but that's not the point of having an `enum`.  The point is that instead of having a parameter like "isReversed" and then passing in true or false, you can instead pass the enum and have values that look like _REVERSE_ or _FORWARD_ instead.  Since the enum class is called `DcMotorSimple.Direction`, the two enum values we would use here are DcMotorSimple.Direction.REVERSE and DcMotorSimple.Direction.FORWARD, and one of those two `enum` class instances is what `direction` will contain a reference to.
 
 Write:
 
@@ -75,26 +75,11 @@ Write:
             DcMotorEx motor = hardwareMap.get(DcMotorEx.class, motorName);
 ```
 
-We've seen try-catch blocks before.  When an `Exception` is thrown inside a `try {}` block, instead of crashing right away, we get a chance to do something with the exception.  Inside this `try {}` block, we're going to try to get the motor from `hardwareMap` and store it.  If we can't get it for some reason, an `Exception` will be thrown we need to let the user know what happened.
+We've seen try-catch blocks before.  When an `Exception` is thrown inside a `try {}` block, instead of crashing right away, we get a chance to do something with the exception.  Inside this `try {}` block, we're going to try to get the motor from `hardwareMap` and store it.  If we can't get it for some reason, an `Exception` will be thrown and we need to let the user know what happened.
 
-Now we need to set the direction of the motor to `direction`, set the power to 0 (for safety), and set the mode of the motor to RUN_WITHOUT_ENCODER.  These are all things you might have previously see when using blocks.  On the next line type `motor.`  Notice how a list of functions pops up?  These are all the things we can do with this motor.  It's some prefixes are standard in Java, and `get` and `set` are two of them.  Type `set` and notice how the list is filtered to just those members that start with `set`.
+Now we need to set the direction of the motor to `direction`, set the power to 0 (for safety), and set the mode of the motor to RUN_WITHOUT_ENCODER.  These are all things you might have previously seen when using blocks.  On the next line type `motor.`  Notice how a list of functions pops up?  These are all the things we can do with this motor.  Some prefixes are standard in Java, and `get` and `set` are two of them.  Type `set` and notice how the list is filtered to just those members that start with `set`.
 
-* See if you can figure out on our own how to set the direction, power, and mode.
-
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
+Can you figure out on your own how to set the direction, power, and mode?  If not,
 
 * write:
 ```
