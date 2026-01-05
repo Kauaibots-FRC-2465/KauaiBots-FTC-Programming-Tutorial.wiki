@@ -20,12 +20,12 @@ Let's make a list of desired behaviors.
 * Redefine which way is "forward" for field-oriented control on command
 * Automatically park on command
 
-We also want to see what's going on behind the scenes in the FTC Dashboard.  To some degree these behaviors correspond to the PedroPathing library we intend to use.  But the match isn't perfect.  We want to design a subsystem that makes it possible to execute these behaviors directly without the person who uses the commands needing to understand the underlying library.
+We also want to see what's going on behind the scenes in the Panels dashboard.  To some degree these behaviors correspond to the PedroPathing library we intend to use.  But the match isn't perfect.  We want to design a subsystem that makes it possible to execute these behaviors directly without the person who uses the commands needing to understand the underlying library.
 
 To achieve this, our drive subsystem must be able to:
 
 * Tell PedroPathing when we switch to manual driving mode, since PedroPathing requires us to do that.
-* Send updates from PedroPathing to the FTC Dashboard.
+* Send updates from PedroPathing to the Panels dashboard.
 * Drive the robot forward and to the side relative to either the robot, the player, or the field.
 * Redefine "forward" for the field.
 * Be able to switch between braking and float modes.
@@ -120,7 +120,7 @@ Write:
             Drawing.drawDebug(follower);
             Drawing.sendPacket();
         } catch (Exception e) {
-            Log.e("20311", "Attempting to draw the robot position in FTC Dashboard failed.", e);
+            Log.e("20311", "Attempting to draw the robot position in Panels dashboard failed.", e);
         }
 ```
 
@@ -144,10 +144,10 @@ Instead, we record an error message using `Log.e(...)`.
 * You must be connected to the robot over Wi-Fi to see it.
 * The robot can keep driving even if the dashboard drawing fails.
 
-The `Drawing` class was the one we previously copied and from the PedroPathing website.
+The `Drawing` class was the one we previously copied from the PedroPathing website.
 
 * `Drawing.drawDebug(follower)` draws the robot position, path, and heading.
-* `Drawing.sendPacket()` sends that information to the FTC Dashboard.
+* `Drawing.sendPacket()` sends that information to the Panels dashboard.
 
 This allows us to see what has failed, without crashing the program if the dashboard code has a problem.
 
