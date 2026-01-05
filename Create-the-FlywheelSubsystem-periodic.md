@@ -61,7 +61,7 @@ The motor is controlled by voltage, but we'll still need to get the RPM the flyw
     private DoubleSupplier motorVoltageSupplier = stop; // Commands change this to their own supplier
 ```
 
-We want `stop` to be `final` so nobody changes `stop` to do something different.  We'll require our commands to update the other two variables with their own suppliers in their initialize(), so we made a comment about it to reminder ourselves of that later.
+We want `stop` to be `final` so nobody changes `stop` to do something different.  We'll require our commands to update the other two variables with their own suppliers in their initialize(), so we made a comment about it to remind ourselves of that later.
 
 * Create a `double motorVoltage` in `// motor control` to hold the voltage is currently being applied to the motor.
 
