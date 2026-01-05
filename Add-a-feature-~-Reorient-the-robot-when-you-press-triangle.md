@@ -17,18 +17,18 @@ This adds variables to hold the objects we are going to make.  Create `GamepadEx
 ```
 And now we've populated them with references to actual objects.
 
-# Create an instance of cmdSetFieldForwardDirection
+# Create an instance of `cmdSetFieldForwardDirection`
 Below `Command goFieldOriented...` write:
 ```
         Command reorient = pps.cmdSetFieldForwardDirection();
 ```
 
-# Set field-forward to robot-forward when reorientButton has been pressed
+# Set the field orientation to robot forward when `reorientButton` has been pressed
 * Below  `pps.setDefaultCommand(goFieldOriented);` write:
 ```
         reorientButton.whenPressed(reorient);
 ``` 
-Now every time you press the reorient button, cmdSetFieldForwardDirection will be executed.
+Now every time you press the reorient button, `cmdSetFieldForwardDirection` will be executed.
 
 Deploy and run your robot.
 
