@@ -13,7 +13,7 @@ In the build window (with the blue hammer icon selected at bottom left), you sho
 <img width="350" height="62" alt="image" src="https://github.com/user-attachments/assets/f13678b2-975a-484f-858f-87fc559593dd" />
 
 
-Sometimes ADB will fail to connect or drop an existing connection, in which cas you will need to turn the robot off and on, wait for the Wi-Fi to connect, and then do an ADB connect again.  You will know this if:
+Sometimes ADB will fail to connect or drop an existing connection, in which case you will need to turn the robot off and on, wait for the Wi-Fi to connect, and then do an ADB connect again.  You will know this if:
 * You see "No Devices" in the device dropdown.
 * If you get a message saying the robot couldn't be found when trying to deploy.
 
