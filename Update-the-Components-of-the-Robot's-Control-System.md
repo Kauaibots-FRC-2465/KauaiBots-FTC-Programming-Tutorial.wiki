@@ -7,13 +7,8 @@ Robots have a:
 
 On your _competition robot_ (not the tutorial robot!), each of these needs to be updated for the current season every year. The Microsoft Windows program `REV Hardware Client` is used to perform these updates.
 
-You do *not* need to update the:
-* `Robot Controller App` on the **Control Hub** _**unless**_ you are going to program using Blockly or OnBot Java rather than Android Studio
-  * Provides a robot-served website where you can configure the robot and program it using Blockly or OnBot Java
-  * This tutorial uses Android Studio which results in the replacement of the version on the Robot with our own custom version.
-
 ### Update your competition robot
-For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/ftc_sdk/updating/index.html) instructions on the FIRST website to perform the following upgrades:
+For YOUR CURRENT YEAR NON-TUTORIAL ROBOT ONLY, follow the [Updating Components of the Control System](https://ftc-docs.firstinspires.org/ftc_sdk/updating/index.html) instructions on the FIRST website.  When you reach the Robot Controller App section, skip it as we will install our own build.  Upgrade:
 
 * `REV Hardware Client` on your **computer**
   * Allows your computer to send updates to the hubs
