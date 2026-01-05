@@ -1,4 +1,5 @@
-This no-punches-pulled guide will teach you how to program an _advanced_ FTC robot.  This tutorial covers a _lot_ of material _very quickly_.  You will have difficulty understanding it at times.  Expect to need to reach out to mentors or other students for help.
+
+This no punches pulled guide will teach you how to program an _advanced_ FTC robot.  This tutorial covers a _lot_ of material _very quickly_.  You will have difficulty understanding it at times.  Expect to need to reach out to mentors or other students for help.
 
 You need:
 1. At least a basic ability to program in Java, or a willingness to learn it as you go along.  Just learning Java is a big task.  You will learn some more advanced Java than you have probably seen before.
