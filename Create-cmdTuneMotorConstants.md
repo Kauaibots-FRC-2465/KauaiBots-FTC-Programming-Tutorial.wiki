@@ -1,6 +1,6 @@
-* Add a new public Command cmdFindMotorConstants
+* Add a new public Command cmdTuneMotorConstants
 ```
-    public Command cmdFindMotorConstants() {
+    public Command cmdTuneMotorConstants() {
         return new OverrideCommand(this) {
             
         };
@@ -176,4 +176,4 @@ Not we have to put the `pidP` assignment before the PIDController use of `pidP`,
 ```
 Notice we're using right-associative assignment again.  First we set `pidP` to `kV*8`, and then we pass `pidP` into `basicPID.setP`.
 
-Whew!  That was a lot of work.  Subsystems are a lot to write.  Soon, we're going to test out some of these new commands, but, for now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdFindMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
+Whew!  That was a lot of work.  Subsystems are a lot to write.  Soon, we're going to test out some of these new commands, but, for now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdTuneMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
