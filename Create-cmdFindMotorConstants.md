@@ -1,6 +1,6 @@
-* Add a new public Command cmdTuneMotorConstants
+* Add a new public Command cmdFindMotorConstants
 ```
-    public Command cmdTuneMotorConstants() {
+    public Command cmdFindMotorConstants() {
         return new OverrideCommand(this) {
             
         };
@@ -24,7 +24,7 @@ Now we need to collect data and increase the voltage in `execute`.
 
 * Add an `@Override` for `public void execute()`
 
-We need to know when the flywheel becomes stable before we take a velocity reading.  Velocity readings are naturally a bit noisy, but as the wheel spins up, the velocity will constantly increase.  Once the flywheel reaches full speed, velocity readings will start to bounce around their average value.  We can know that the flywheel is stable simply by watching for the velocity to drop, counting how many times we see the measured RPM peak, and assuming we are stable once we've seen the enough velocity peaks.  It's necessary to see several velocity peaks so we don't accidentally trigger on noise right when the motor starts or when it is almost, but not quite, at equilibrium.  To do this, we'll need variables for holding the last cycle's measured RPM, a peak counter, and a constant to compare it to.
+We need to know when the flywheel becomes stable before we take a velocity reading.  Velocity readings are naturally a bit noisy, but as the wheel spins up, the velocity will constantly increase.  Once the flywheel reaches full speed, velocity readings will start to bounce around their average value.  We can know that the flywheel is stable simply by watching for the velocity to drop, counting how many times we see the measured RPM peak, and assuming we are stable once we've seen enough velocity peaks.  It's necessary to see several velocity peaks so we don't accidentally trigger on noise right when the motor starts or when it is almost, but not quite, at equilibrium.  To do this, we'll need variables for holding the last cycle's measured RPM, a peak counter, and a constant to compare it to.
 
 * Add these variables to top of the anonymous class
 
@@ -34,7 +34,7 @@ We need to know when the flywheel becomes stable before we take a velocity readi
             private final int TUNING_STABILITY_REQUIREMENT = 10;
 ```
 
-Once we believe we the flywheel is stable, we need to take several hundred velocity reading and average them all together.  Add:
+Once we believe the flywheel is stable, we need to take several hundred velocity reading and average them all together.  Add:
 
 ```
             private int measurementCount;
@@ -72,9 +72,9 @@ We also need to `clear()` the regression object to remove any data it had from a
 
 Now we can return to the execute() override and
 
-* Add a new local `double measuredRPM` as set it equal to `getMeasuredRPM()`.
+* Add a new local `double measuredRPM` and set it equal to `getMeasuredRPM()`.
 Note that the `private` is missing.  This is a local variable: it doesn't belong to an instance of anything.  It will only stick around until the enclosing block is done executing, and then it will vanish.  Remember, if you make a local _class_ variable, that the class variable itself will vanish along with the reference it contains, but any object you created and assigned to that variable will only vanish if you didn't pass it out to another function that kept a copy of the reference for itself.
-* Increment `peakCount` if `measuredRPM` is less `lastRPM`.
+* Increment `peakCount` if `measuredRPM` is less than `lastRPM`.
 * set `lastRPM` to `measuredRPM` for the next time through the loop
 
 `peakCount` will now keep rising every time we see a higher velocity reading followed by a lower velocity reading.  We won't be stable until we've reached our counting threshold, so...
@@ -121,7 +121,7 @@ At the top of the logcat window there is a drop-down box to choose what device t
                 Log.i("FTC20311", "recorded (RPM <tab> volts) = " +
                         totalRPM / measurementCount + "\t" + requestedVoltage);
 ```
-The first paramter, `"FTC20311"`, is the **topic** of the log entry.  The Andriod Studio version of logcat can't filter by just the topic, but other log readers can.  `Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
+The first parameter, `"FTC20311"`, is the **topic** of the log entry.  The Andriod Studio version of logcat can't filter by just the topic, but other log readers can.  `Log` is the Java class that sends text to the Android log.  The letter that comes after tells you what kind of message it is.
 * `.i` means **info**
 * `.w` means **warning**
 * `.e` means **error**
@@ -170,10 +170,10 @@ We'll also want to write out a sane guess for the PID's `P` term from this data.
     private double pidP = 0;
     private PIDController basicPID = new PIDController(pidP, 0, 0);
 ```
-Not we have to put the `pidP` assignment before the PIDController use of `pidP`, since field initializers run top-to-bottom.  Back at the bottom of the `end()` override, add 
+and then, back at the bottom of the `end()` override, add 
 ```
                 if (pidP==0) basicPID.setP(pidP = kV*8);
 ```
 Notice we're using right-associative assignment again.  First we set `pidP` to `kV*8`, and then we pass `pidP` into `basicPID.setP`.
 
-Whew!  That was a lot of work.  Subsystems are a lot to write.  Soon, we're going to test out some of these new commands, but, for now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdTuneMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
+Whew!  That was a lot of work.  Subsystems are a lot to write.  Soon, we're going to test out some of these new commands, but, for now, [compare your code to mine.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/22-Create-cmdFindMotorConstants/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
