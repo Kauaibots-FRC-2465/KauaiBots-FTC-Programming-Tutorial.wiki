@@ -22,7 +22,7 @@ If you plot the speed of the flywheel vs the applied voltage, you can draw a mos
 
 <img width="714" height="496" alt="image" src="https://github.com/user-attachments/assets/b38dae78-e0da-4d3b-ab2f-715115cd8a50" />
 
-The slope of this line is what we call `kV` in our code.  It's how much voltage is needed to increase speed of the motor by 1 RPM.  (Note we use volts/RPM, where most libraries would use volts/radian.)  The y-intercept of this line represents how much voltage is needed to counter the constant torque due to friction, and that's what we call `kS`.  `kS` is actually a bit of a misnomer, because the `S` is supposed to stand for _static friction_... but how this value is typically used, it actually represents _kinetic friction_.
+The slope of this line is what we call `kV` in our code.  It's how much voltage is needed to increase speed of the motor by 1 RPM.  (Note we use volts/RPM, where most libraries would use volts/(radians per second).)  The y-intercept of this line represents how much voltage is needed to counter the constant torque due to friction, and that's what we call `kS`.  `kS` is actually a bit of a misnomer, because the `S` is supposed to stand for _static friction_... but how this value is typically used, it actually represents _kinetic friction_.
 
 If we know `kS` and `kV`, we can calculate how much voltage to apply to the motor to get it to spin at a certain speed.  That's just, _voltage = `kS` + `kV` * speed_.  The speed won't be perfect, but it will be close, and we can use a PID to get us the rest of the way to the correct speed.
 
