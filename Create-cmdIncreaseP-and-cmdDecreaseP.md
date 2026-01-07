@@ -129,4 +129,4 @@ We want to be able to increase and decrease `P` so we can tune it.  Rather than 
 
 * And now add a second, parallel, `cmdDecreaseP` that implements `pidP/=1.02;`.
 
-Compare what you've written against [this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-Create-cmdIncreaseP-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
+Compare what you've written against [this](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-Create-cmdIncreaseP%2C-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTuning.java).
