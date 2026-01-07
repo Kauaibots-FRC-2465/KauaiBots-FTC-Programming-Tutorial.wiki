@@ -13,7 +13,7 @@ We're going start by dealing with **I2C spamming**.  Sending the same value to a
 # Create `DcMotorExCache`
 * Create a new `GenericMotorSubsystem` that extends the correct class and is in the correct package.
 * Create the nested private class named `DcMotorExCache`.
-Nested means you just put the class directly inside the parent class.  A nested (non-static) class instance will have access to its parent's member variables.  The parent can have access the nested class's member variables via an instance reference.
+Nested means you just put the class directly inside the parent class.  A nested (non-static) class instance will have access to its parent's member variables.  The parent can access the nested class's member variables via an instance reference.
 
 Example:
 ```
