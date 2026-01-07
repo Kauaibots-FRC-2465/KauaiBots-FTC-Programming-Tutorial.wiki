@@ -6,7 +6,7 @@ We are going to start tuning the flywheel PID.  To tune the PID, it's necessary 
 # Add Panels telemetry support to FlywheelSubsystem
 
 ## Add a new telemetry member variable
-Add a new category comment `// Telemetry` near the other categories at the top of the class, and add a member variable under it to get the Panels telemetry instance:
+Add a new category comment `// Telemetry` under the other categories at the top of the class, and add a member variable under it to get the Panels telemetry instance:
 
 ```
 // Telemetry
@@ -112,7 +112,7 @@ There's no need to calculate anything.  `stableRPM` `stableCount`, `isStable`, a
 
 Telemetry updates are CPU intensive, so you shouldn't send data to Panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely independent of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a "`.sendTelemetry(TelemetryManager panelsTelemetry)`" method in the subsystem that was regularly called from the OpMode.
 
-# Add `cmdIncreaseP`
+# Add `cmdIncreaseP` and `cmdDecreaseP`
 
 We want to be able to increase and decrease `P` so we can tune it.  Rather than increasing or decreasing it by a fixed amount, we'll adjust it by 2% each time the command is called.  This command cannot require the subsystem.  If it did, every time we increased `P` while tuning it would cancel our tuning command.  That's why there's no `, this` in parameter list of `new InstantCommand`. 
 
@@ -129,4 +129,4 @@ We want to be able to increase and decrease `P` so we can tune it.  Rather than 
 
 * And now add a second, parallel, `cmdDecreaseP` that implements `pidP/=1.02;`.
 
-Compare what you've written against [this](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-Create-cmdIncreaseP%2C-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DecodeTuning.java).
+Compare what you've written against [this.](https://github.com/Kauaibots-FRC-2465/KauaiBots-FTC-Programming-Tutorial/blob/26-cmdSetRPM%2C-cmdIncreaseP%2C-and-cmdDecreaseP/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/FlywheelSubsystem.java)
