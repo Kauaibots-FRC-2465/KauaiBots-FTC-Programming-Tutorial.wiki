@@ -31,9 +31,12 @@ This is the same pattern we've been using:
 * We require `this` subsystem so no other flywheel command that alters the speed of the flywheel can run at the same time
 
 ## Override initialize()
-Inside the anonymous class, add:
+* Inside the anonymous class, add:
 
-* `@Override public void initialize()`
+```
+    @Override public void initialize()
+```
+
 In `initialize()`, we need to set the two suppliers that `periodic()` already uses:
 * `stableRPMSupplier` — what RPM we'll consider “stable”
 * `motorVoltageSupplier` — the voltage we want to apply each loop
@@ -57,7 +60,7 @@ We are not directly spinning the motor in this command.  The command only suppli
   3. `kV * rpm` (the main speed-vs-voltage relationship)
 
 ## Override isFinished()
-The caller decides when to stop by providing a `BooleanSupplier`, which we will just pass on.  The command can be ended in three ways: interrupting it (another Command that uses the same subsystem runs), canceling it (you can cancel any command if you have a reference to it or cancel all commands in the subsystem), or by returning `true` this `BooleanSupplier`. 
+The caller decides when to stop by providing a `BooleanSupplier`, which we will just pass on.  The command can be ended in three ways: interrupting it (another Command that uses the same subsystem runs), canceling it (you can cancel any command if you have a reference to it or cancel whatever the current command is using in the subsystem), or by returning `true` from this `BooleanSupplier`. 
 
 Add:
 
@@ -68,11 +71,11 @@ Add:
         }
 ```
 
-That's it.  When this command ends (or is interrupted), either the next command will take over speed control, or the default command (`cmdStop`) will take over and stop the flywheel.
+That's it.  When this command ends (or is interrupted), either the next command will take over speed control, or the default command (`cmdStop()`) will take over and stop the flywheel.
 
 # Add cmdSetIPS
 
-Sometimes it's more convenient to give the flywheel speed as a **surface velocity**.  So we'll write another command that accept inches/second (IPS) and convert to RPM.
+Sometimes it's more convenient to give the flywheel speed as a **surface velocity**.  So we'll write another command that accepts inches/second (IPS) and converts to RPM.
 
 ## Create the method
 Add:
