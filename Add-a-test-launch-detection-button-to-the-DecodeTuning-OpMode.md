@@ -1,4 +1,4 @@
-We don't yet have a BallHandlingSubsystem to handle our new flywheel subsystem, so we’re going to build a quick launch detection test inside DecodeTuning.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we just need to build a command to tie them all together so we can see if our detection logic works.
+We don't yet have a `BallHandlingSubsystem` to handle our new flywheel subsystem, so we’re going to build a quick launch detection test inside `DecodeTuning`.  We already wrote the flywheel-side commands that detect stability, launch start, and launch end.  Now we just need to build a command to tie them all together so we can see if our detection logic works.
 
 # Modify DecodeTuning.java
 
@@ -21,13 +21,13 @@ public Command cmdLog (String info) {
 
 # Create a `detectLaunch` Command
 
-Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run at the moment you decide to launch an object.  In that case, the flywheel is already spinning and you provide cmdWaitLaunchStart.  At the moment we don’t have firing logic yet, so we need to insert a small delay before running these commands, so they don't false trigger from the isStable already being true while stopped.
+Normally, `cmdWaitLaunchStart` and `cmdWaitLaunchEnd` are meant to run at the moment you decide to launch an object.  In that case, the flywheel is already spinning and you provide `cmdWaitLaunchStart`.  At the moment we don’t have firing logic yet, so we need to insert a small delay before running these commands, so they don't false trigger from the `isStable` already being true while stopped.
 
 We want our command to:
-  * Wait 50ms, just long enough for the flywheel's isStable flag to turn false
-  * run cmdWaitUntilStable
+  * Wait 50ms, just long enough for the flywheel's `isStable` flag to turn false
+  * run `cmdWaitUntilStable`
   * Log “stable”
-  * run cmdWaitLaunchStart expecting a 200 RPM drop from 1500 rpm
+  * run `cmdWaitLaunchStart` expecting a 200 RPM drop from 1500 rpm
   * Log “launch started”
   * Wait for launch end (5 cycles of rise)
   * Log “launch ended”
@@ -43,10 +43,10 @@ We'll use function composition to do this.  Write:
         fs.cmdWaitLaunchEnd(5),
         cmdLog("Launch ended at "+System.nanoTime()));
 ```
-.andThen( is the same as writing `new SequentialCommandGroup(cmd1, cmd2, cmd3 ...);`  Each command will be scheduled when the previous command finishes.
+`cmd1.andThen(cmd2, cmd3, ...);` is the same as writing `new SequentialCommandGroup(cmd1, cmd2, cmd3 ...);`  Each command will be scheduled when the previous command finishes.
 
 # Bind `testLaunchDetectionButton` so it runs a **race** between the flywheel spin command and the detection sequence
-We want to spin the flywheel while we run the detection sequence, but we want the whole thing to stop once detection finishes.  This is exactly what `raceWith(...)` is for: it runs both commands at the same time, but as soon as one command ends, the other is canceled.  We can't include `launch` in our `.andThen()` sequence, because it never ends and we'd never even start detectLaunch.  `raceWith` will stop `launch` once `detectLaunch` has completed.  There is a related `.alongWith()` that doesn't cancel the slower Command.
+We want to spin the flywheel while we run the detection sequence, but we want the whole thing to stop once detection finishes.  This is exactly what `raceWith(...)` is for: it runs both commands at the same time, but as soon as one command ends, the other is canceled.  We can't include `launch` in our `.andThen()` sequence, because it never ends and we'd never even start `detectLaunch`.  `raceWith` will stop `launch` once `detectLaunch` has completed.  There is a related `.alongWith()` that doesn't cancel the slower Command.
 
 * write:
 ```
@@ -68,7 +68,7 @@ We could have written this as one very long command, but it would have been hard
                 ));
 ```
 
-Now deploy and run DecodeTuning.
+Now deploy and run `DecodeTuning`.
 1. Preload a ball so it's not quite touching the launcher
 2. Press left bumper to start the test.
 3. Run the injection wheel forward by hand carefully so as not to get your hand caught in the flywheel
