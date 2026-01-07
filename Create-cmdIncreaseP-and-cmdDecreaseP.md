@@ -37,7 +37,7 @@ static TelemetryManager telemetryM;
 telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
 ```
 
-When you know the feature name but not the exact method call, press **shift** twice in a row (Find Eveywhere) and try different keywords.  In this case, you know that the documentation involves `PanelsTelemetry`, and searching for that term takes you straight to the PedroPathing example.
+When you know the feature name but not the exact method call, press **shift** twice in a row (Find Everywhere) and try different keywords.  In this case, you know that the documentation involves `PanelsTelemetry`, and searching for that term takes you straight to the PedroPathing example.
 
 If the docs are missing or unhelpful, you can try finding a working example online, too.  One of the best ways to get help if the documentation fails you is to ask for it from another student, either in real life, the FTC Discord, or on Chief Delphi.  Of course, you can always ask a mentor for help.  When you find an example, don't forget to copy any relevant imports.  If the example wasn't from your own project, you might even need to install a library by adding dependencies and possibly imports to the Gradle files.
 
@@ -106,11 +106,11 @@ We'll put our telemetry code inside the `isFinished` lambda because we expect `S
         });
     }
 ```
-The strings, like "FlywheelSubsystem/stableRPM", don't mean anything.  You could put anything you want there.  I just chose this notation so I nkow what subsystem each value belongs to.
+The strings, like "FlywheelSubsystem/stableRPM", don't mean anything.  You could put anything you want there.  I just chose this notation so I know what subsystem each value belongs to.
 
-There's no need to calculate anythything.  `stableRPM` `stabilityCount`, `isStable`, and `isJammed` are all updated each cycle by periodic().  Panels only updates values a few times each second, so rapidly changing data like stableCount needs to be sent via the log.  However, logging a lot of data can eat up a lot of bandwidth, can even overflow the logs buffer.  It's important not to send unnecessary data, which is why we only send it when we're not stable.  This way we can see show the stableCount evolves and alter STABLE_WHEN_AT_SETPOINT_COUNT if we think it's necessary.  Once we've added everything we want to add, `panelsTelemetry.update()` pushes the data out to Panels.
+There's no need to calculate anything.  `stableRPM` `stabilityCount`, `isStable`, and `isJammed` are all updated each cycle by periodic().  Panels only updates values a few times each second, so rapidly changing data like stableCount needs to be sent via the log.  However, logging a lot of data can eat up a lot of bandwidth, can even overflow the logs buffer.  It's important not to send unnecessary data, which is why we only send it when we're not stable.  This way we can see show the stableCount evolves and alter STABLE_WHEN_AT_SETPOINT_COUNT if we think it's necessary.  Once we've added everything we want to add, `panelsTelemetry.update()` pushes the data out to Panels.
 
-Telemetry updates are CPU intensive, so you shouldn't send data to panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely intendant of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a ".sendTelemetry(TelemetryManager panelsTelemetry)" method in the subsystem that was regularly called from the OpMode.
+Telemetry updates are CPU intensive, so you shouldn't send data to panels unless you really have a use for it.  Try to only call `panelsTelemetry.update()` once per cycle, if possible.  Often programs will call `panelsTelemetry.update()` only once per cycle directly from the OpMode, but we are striving to keep the subsystem completely independent of the OpMode so it can be easily reused in another robot.  Since we only send telemetry during tuning, this is fine.  If we wanted to send telemetry normally, it would be better to have a ".sendTelemetry(TelemetryManager panelsTelemetry)" method in the subsystem that was regularly called from the OpMode.
 
 # Add cmdIncreaseP
 
