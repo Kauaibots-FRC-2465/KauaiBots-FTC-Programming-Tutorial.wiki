@@ -54,7 +54,7 @@ Follow ALL of these steps, in order, for the tutorial:
 1. [Mirror the Flywheel Subsystem additions to DecodeTeleop](Mirror-the-Flywheel-Subsystem-additions-to-DecodeTeleop)
 1. [Find kS and kV](Find-kS-and-kV) 
 1. [Create cmdSetRPM and cmdSetIPS](Create-cmdSetRPM-and-cmdSetIPS)
-1. [Create cmdSetRPM, cmdIncreaseP, and cmdDecreaseP](cmdSetRPM,-cmdIncreaseP,-and-cmdDecreaseP)
+1. [Create cmdIncreaseP and cmdDecreaseP](Create-cmdIncreaseP-and-cmdDecreaseP)
 1. [Add PID Tuning to DecodeTuning OpMode](Add-PID-Tuning-to-DecodeTuning-OpMode)
 1. [Write resetStabilityTolerance, setStabilityTolerance, cmdWaitUntilStable, cmdWaitLaunchStart. and cmdWaitLaunchEnd](Write-resetStabilityTolerance,-setStabilityTolerance,-cmdWaitUntilStable,-cmdWaitLaunchStart.-and-cmdWaitLaunchEnd)
 1. [Add a test launch detection button to the DecodeTuning OpMode](Add-a-test-launch-detection-button-to-the-DecodeTuning-OpMode)
