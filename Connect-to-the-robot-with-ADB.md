@@ -19,7 +19,7 @@ Since we will want to use the internet at the same time we are working with the 
 * Click **Connect automatically** so the computer reconnects if the robot is power-cycled, and then click **Connect**.
 <img width="298" height="81" alt="image" src="https://github.com/user-attachments/assets/eefde0ab-e016-4460-9261-512d8e1da351" />
 
-* Enter the Wi-Fi password `Voyagers`
+* Enter the Wi-Fi password `Voyagers` (or whatever password your robot has (TBD note: is it 'voyagers' or 'Voyagers'?  Double check).
 * After connecting, you will get an **Internet unavailable** message for the connection.  This is normal.
 * In the bottom left corner of Android Studio, click the **Terminal** (console) button.
 
