@@ -1,6 +1,6 @@
 In order to **build** the **FtcRobotController** program from its source files and **deploy** them to your robot, you must connect to the robot via Wi-Fi and run the Android Debug Bridge program on Windows.  If you are setting up a new robot, you'll need to [configure its Control Hub](https://ftc-docs.firstinspires.org/programming_resources/shared/managing_control_hub/Managing-a-Control-Hub.html#) before you can connect to it.
 
-Since we will want to use the internet at the same time we are working with the robot, it's best to use an external Wi-Fi adapter to connect to the robot.
+Since we will want to use the internet at the same time we are working with the robot, it's best to use an external Wi-Fi adapter to connect to the internet while you use your main wifi to connect to the robot.
 
 * Make sure your USB Wi-Fi adapter is installed and the robot has a battery and is turned on.
 * In the bottom right corner of Windows, click the Wi-Fi icon
@@ -9,7 +9,7 @@ Since we will want to use the internet at the same time we are working with the 
 * Click the blue right arrow next to the Wi-Fi name.  (Windows 11)
 <img width="175" height="120" alt="image" src="https://github.com/user-attachments/assets/c9eac6d4-c7e6-4fb5-b461-a2b7c9729fde" />
 
-* Click the dropdown menu and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi 2. 
+* Click the dropdown menu and select the second Wi-Fi adapter.  It is usually named something like Wi-Fi. 
 <img width="365" height="114" alt="image" src="https://github.com/user-attachments/assets/31ef5ad8-3ad7-4b30-a0f0-7e0406c3fdee" />
 <img width="373" height="116" alt="image" src="https://github.com/user-attachments/assets/42452663-3feb-462c-bb42-2f081c5df323" />
 
